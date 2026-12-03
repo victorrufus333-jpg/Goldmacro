@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T10:48:18.349278+00:00",
+  "generated_at": "2026-12-03T15:03:22.183610+00:00",
   "method": "Point-in-time confidence engine using historical FRED-vintage votes and the existing post-release GC=F reaction measure.",
   "limitations": [
     "Spearman p-values use a deterministic large-sample normal approximation; small samples are marked underpowered.",
@@ -4035,7 +4035,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 7,
       "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_candidates": 6,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 0,
       "similar_losses": 0,
@@ -4076,7 +4076,44 @@
           "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2026-04-29",
+          "release_date": "2026-04-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-06-17",
+          "release_date": "2026-06-17",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-07-29",
+          "release_date": "2026-07-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-01-28",
+          "release_date": "2026-01-28",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-03-18",
+          "release_date": "2026-03-18",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-09-16",
+          "release_date": "2026-09-16",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        }
+      ],
       "method": "Walk-forward historical cases only for historical records; all completed historical cases for upcoming records. Reliability weights use signed indicator deltas and GC=F reaction returns."
     },
     "cpi-2026-12-10": {
@@ -4710,7 +4747,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 7,
       "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_candidates": 6,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 0,
       "similar_losses": 0,
@@ -4751,7 +4788,44 @@
           "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2026-04-29",
+          "release_date": "2026-04-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-06-17",
+          "release_date": "2026-06-17",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-07-29",
+          "release_date": "2026-07-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-01-28",
+          "release_date": "2026-01-28",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-03-18",
+          "release_date": "2026-03-18",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-09-16",
+          "release_date": "2026-09-16",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        }
+      ],
       "method": "Walk-forward historical cases only for historical records; all completed historical cases for upcoming records. Reliability weights use signed indicator deltas and GC=F reaction returns."
     },
     "nfp-2027-02-05": {
@@ -5490,7 +5564,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 7,
       "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_candidates": 6,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 0,
       "similar_losses": 0,
@@ -5531,7 +5605,44 @@
           "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2026-04-29",
+          "release_date": "2026-04-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-06-17",
+          "release_date": "2026-06-17",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-07-29",
+          "release_date": "2026-07-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-01-28",
+          "release_date": "2026-01-28",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-03-18",
+          "release_date": "2026-03-18",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-09-16",
+          "release_date": "2026-09-16",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        }
+      ],
       "method": "Walk-forward historical cases only for historical records; all completed historical cases for upcoming records. Reliability weights use signed indicator deltas and GC=F reaction returns."
     },
     "nfp-2027-04-02": {
@@ -5906,7 +6017,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 7,
       "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_candidates": 6,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 0,
       "similar_losses": 0,
@@ -5947,7 +6058,44 @@
           "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2026-04-29",
+          "release_date": "2026-04-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-06-17",
+          "release_date": "2026-06-17",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-07-29",
+          "release_date": "2026-07-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-01-28",
+          "release_date": "2026-01-28",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-03-18",
+          "release_date": "2026-03-18",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-09-16",
+          "release_date": "2026-09-16",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        }
+      ],
       "method": "Walk-forward historical cases only for historical records; all completed historical cases for upcoming records. Reliability weights use signed indicator deltas and GC=F reaction returns."
     },
     "nfp-2027-05-07": {
@@ -6427,7 +6575,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 7,
       "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_candidates": 6,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 0,
       "similar_losses": 0,
@@ -6468,7 +6616,44 @@
           "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2026-04-29",
+          "release_date": "2026-04-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-06-17",
+          "release_date": "2026-06-17",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-07-29",
+          "release_date": "2026-07-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-01-28",
+          "release_date": "2026-01-28",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-03-18",
+          "release_date": "2026-03-18",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-09-16",
+          "release_date": "2026-09-16",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        }
+      ],
       "method": "Walk-forward historical cases only for historical records; all completed historical cases for upcoming records. Reliability weights use signed indicator deltas and GC=F reaction returns."
     },
     "cpi-2027-06-10": {
@@ -7102,7 +7287,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 7,
       "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_candidates": 6,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 0,
       "similar_losses": 0,
@@ -7143,7 +7328,44 @@
           "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2026-04-29",
+          "release_date": "2026-04-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-06-17",
+          "release_date": "2026-06-17",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-07-29",
+          "release_date": "2026-07-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-01-28",
+          "release_date": "2026-01-28",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-03-18",
+          "release_date": "2026-03-18",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-09-16",
+          "release_date": "2026-09-16",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        }
+      ],
       "method": "Walk-forward historical cases only for historical records; all completed historical cases for upcoming records. Reliability weights use signed indicator deltas and GC=F reaction returns."
     },
     "nfp-2027-08-06": {
@@ -7882,7 +8104,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 7,
       "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_candidates": 6,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 0,
       "similar_losses": 0,
@@ -7923,7 +8145,44 @@
           "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2026-04-29",
+          "release_date": "2026-04-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-06-17",
+          "release_date": "2026-06-17",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-07-29",
+          "release_date": "2026-07-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-01-28",
+          "release_date": "2026-01-28",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-03-18",
+          "release_date": "2026-03-18",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-09-16",
+          "release_date": "2026-09-16",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        }
+      ],
       "method": "Walk-forward historical cases only for historical records; all completed historical cases for upcoming records. Reliability weights use signed indicator deltas and GC=F reaction returns."
     },
     "nfp-2027-10-08": {
@@ -8298,7 +8557,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 7,
       "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_candidates": 6,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 0,
       "similar_losses": 0,
@@ -8339,7 +8598,44 @@
           "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2026-04-29",
+          "release_date": "2026-04-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-06-17",
+          "release_date": "2026-06-17",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-07-29",
+          "release_date": "2026-07-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-01-28",
+          "release_date": "2026-01-28",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-03-18",
+          "release_date": "2026-03-18",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-09-16",
+          "release_date": "2026-09-16",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        }
+      ],
       "method": "Walk-forward historical cases only for historical records; all completed historical cases for upcoming records. Reliability weights use signed indicator deltas and GC=F reaction returns."
     },
     "nfp-2027-11-05": {
@@ -8714,7 +9010,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 7,
       "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_candidates": 6,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 0,
       "similar_losses": 0,
@@ -8755,7 +9051,44 @@
           "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2026-04-29",
+          "release_date": "2026-04-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-06-17",
+          "release_date": "2026-06-17",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-07-29",
+          "release_date": "2026-07-29",
+          "similarity": 1.0,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-01-28",
+          "release_date": "2026-01-28",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-03-18",
+          "release_date": "2026-03-18",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "fomc-2026-09-16",
+          "release_date": "2026-09-16",
+          "similarity": 0.667,
+          "grade": "UNSURE-skipped"
+        }
+      ],
       "method": "Walk-forward historical cases only for historical records; all completed historical cases for upcoming records. Reliability weights use signed indicator deltas and GC=F reaction returns."
     },
     "nfp-2027-12-03": {
