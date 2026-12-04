@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T09:21:22.654875+00:00",
+  "generated_at": "2026-12-04T20:46:14.470705+00:00",
   "engine_version": 1,
   "lock_minutes_before_release": 60,
   "historical_vintage_rule": "For historical reconstruction, request the FRED vintage from the calendar day before the release to avoid using same-day release information.",
   "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
   "summary": {
-    "historical": 41,
-    "upcoming": 48,
+    "historical": 42,
+    "upcoming": 47,
     "by_signal": {
       "UNSURE": 41,
       "BUY": 33,
       "SELL": 15
     },
     "by_lock_state": {
-      "historical_reconstruction": 41,
-      "candidate_before_lock": 48
+      "historical_reconstruction": 42,
+      "candidate_before_lock": 47
     },
     "track_record": {
       "cpi": {
@@ -35,11 +35,11 @@
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "nfp": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "ppi": {
@@ -188,15 +188,15 @@
       "missing_fraction": 0.0,
       "reason": "Score 1 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -205,7 +205,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 0,
         "similar_case_candidates": 0,
         "similar_hit_rate_shrunk": 50.0,
@@ -406,7 +406,7 @@
       "missing_fraction": 0.4,
       "reason": "Score 1 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
@@ -602,7 +602,7 @@
       "missing_fraction": 0.5,
       "reason": "Only 2 of 4 indicator votes are usable; minimum is 3. Missing or stale indicators are 50%; maximum allowed is 40%.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
@@ -767,7 +767,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 1 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
@@ -943,7 +943,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 2 cleared the configured threshold with 4 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "WIN",
       "grade_reason": "Signal direction matched the measured gold direction.",
       "historical_context": {
@@ -1159,15 +1159,15 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -1176,7 +1176,7 @@
         "confidence_label": "directional evidence",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 0,
         "similar_case_candidates": 0,
         "similar_hit_rate_shrunk": 50.0,
@@ -1379,7 +1379,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 4 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
@@ -1584,7 +1584,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 4 cleared the configured threshold with 4 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "WIN",
       "grade_reason": "Signal direction matched the measured gold direction.",
       "historical_context": {
@@ -1799,15 +1799,15 @@
       "missing_fraction": 0.2,
       "reason": "Score -2 cleared the configured threshold with 4 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -1816,7 +1816,7 @@
         "confidence_label": "directional evidence",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 0,
         "similar_case_candidates": 0,
         "similar_hit_rate_shrunk": 50.0,
@@ -2019,7 +2019,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 5 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "WIN",
       "grade_reason": "Signal direction matched the measured gold direction.",
       "historical_context": {
@@ -2230,7 +2230,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 4 cleared the configured threshold with 4 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
@@ -2408,7 +2408,7 @@
       "missing_fraction": 0.0,
       "reason": "Score -1 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
@@ -2606,15 +2606,15 @@
       "missing_fraction": 0.0,
       "reason": "Score 2 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -2623,7 +2623,7 @@
         "confidence_label": "directional evidence",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 2,
         "similar_case_candidates": 3,
         "similar_hit_rate_shrunk": 33.33,
@@ -2845,7 +2845,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 5 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "WIN",
       "grade_reason": "Signal direction matched the measured gold direction.",
       "historical_context": {
@@ -3062,7 +3062,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 4 cleared the configured threshold with 4 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "WIN",
       "grade_reason": "Signal direction matched the measured gold direction.",
       "historical_context": {
@@ -3246,7 +3246,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
@@ -3457,15 +3457,15 @@
       "missing_fraction": 0.0,
       "reason": "Score -2 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "WIN",
       "grade_reason": "Signal direction matched the measured gold direction.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -3474,7 +3474,7 @@
         "confidence_label": "directional evidence",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 1,
         "similar_case_candidates": 1,
         "similar_hit_rate_shrunk": 40.0,
@@ -3684,7 +3684,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 5 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
@@ -3907,7 +3907,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 2 cleared the configured threshold with 4 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
@@ -4141,15 +4141,15 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -4158,7 +4158,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 2,
         "similar_case_candidates": 2,
         "similar_hit_rate_shrunk": 33.33,
@@ -4374,7 +4374,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
@@ -4603,7 +4603,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
@@ -4805,7 +4805,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
@@ -5022,15 +5022,15 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -5039,7 +5039,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 2,
         "similar_case_candidates": 3,
         "similar_hit_rate_shrunk": 50.0,
@@ -5261,7 +5261,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "WIN",
       "grade_reason": "Signal direction matched the measured gold direction.",
       "historical_context": {
@@ -5496,7 +5496,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
@@ -5704,7 +5704,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
@@ -5927,15 +5927,15 @@
       "missing_fraction": 0.0,
       "reason": "Score 1 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -5944,7 +5944,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 3,
         "similar_case_candidates": 4,
         "similar_hit_rate_shrunk": 28.57,
@@ -6172,7 +6172,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 5 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
@@ -6413,7 +6413,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 4 cleared the configured threshold with 4 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
@@ -6665,15 +6665,15 @@
       "missing_fraction": 0.0,
       "reason": "Score -1 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -6682,7 +6682,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 0,
         "similar_case_candidates": 0,
         "similar_hit_rate_shrunk": 50.0,
@@ -6863,7 +6863,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 4 cleared the configured threshold with 4 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "WIN",
       "grade_reason": "Signal direction matched the measured gold direction.",
       "historical_context": {
@@ -7121,7 +7121,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 5 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
@@ -7346,7 +7346,7 @@
       "missing_fraction": 0.0,
       "reason": "Score -1 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
@@ -7569,15 +7569,15 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -7586,7 +7586,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 4,
         "similar_case_candidates": 7,
         "similar_hit_rate_shrunk": 37.5,
@@ -7832,7 +7832,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 5 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
@@ -8085,7 +8085,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 2 cleared the configured threshold with 4 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "WIN",
       "grade_reason": "Signal direction matched the measured gold direction.",
       "historical_context": {
@@ -8311,7 +8311,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
@@ -8509,15 +8509,15 @@
       "missing_fraction": 0.0,
       "reason": "Score 1 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -8526,7 +8526,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 1,
         "similar_case_candidates": 1,
         "similar_hit_rate_shrunk": 40.0,
@@ -8736,7 +8736,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
@@ -8995,7 +8995,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
@@ -9139,7 +9139,7 @@
       "release_date": "2026-12-04",
       "release_time_et": "08:30",
       "release_time_wat": "2026-12-04T14:30:00+01:00",
-      "mode": "live_candidate",
+      "mode": "historical_reconstruction",
       "data_vintage": "2026-12-03",
       "indicator_source": "FRED series observations with vintage_dates",
       "leading_indicators": [
@@ -9256,8 +9256,8 @@
       ],
       "model_score": -3,
       "signal": "SELL",
-      "signal_locked": false,
-      "lock_state": "candidate_before_lock",
+      "signal_locked": true,
+      "lock_state": "historical_reconstruction",
       "lock_time_et": "2026-12-04T07:30:00-05:00",
       "lock_minutes_before_release": 60,
       "available_votes": 5,
@@ -9265,22 +9265,24 @@
       "missing_fraction": 0.0,
       "reason": "Score -3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
+      "grade": "LOSS",
+      "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
         "confidence_pct": 50.0,
         "conviction_pct": 0.0,
         "confidence_label": "directional evidence",
-        "walk_forward": false,
+        "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 2,
         "similar_case_candidates": 4,
         "similar_hit_rate_shrunk": 50.0,
@@ -9464,7 +9466,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 0,
         "wins": 0,
@@ -9697,7 +9699,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 10,
         "wins": 3,
@@ -9954,7 +9956,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 8,
         "wins": 5,
@@ -10222,27 +10224,27 @@
       "missing_fraction": 0.0,
       "reason": "Score -3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
-        "confidence_pct": 50.0,
+        "confidence_pct": 45.36,
         "conviction_pct": 0.0,
         "confidence_label": "directional evidence",
         "walk_forward": false,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
-        "similar_case_N": 2,
-        "similar_case_candidates": 4,
-        "similar_hit_rate_shrunk": 50.0,
+        "prior_case_N": 12,
+        "similar_case_N": 3,
+        "similar_case_candidates": 5,
+        "similar_hit_rate_shrunk": 42.86,
         "similar_wins": 1,
-        "similar_losses": 1,
+        "similar_losses": 2,
         "weighted_vote_net": 0.0,
         "weighted_vote_support_pct": 0.0,
         "reliability": [
@@ -10306,6 +10308,12 @@
           {
             "event_id": "nfp-2026-03-06",
             "release_date": "2026-03-06",
+            "similarity": 1.0,
+            "grade": "LOSS"
+          },
+          {
+            "event_id": "nfp-2026-12-04",
+            "release_date": "2026-12-04",
             "similarity": 1.0,
             "grade": "LOSS"
           },
@@ -10465,7 +10473,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 10,
         "wins": 3,
@@ -10722,7 +10730,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 8,
         "wins": 5,
@@ -10946,7 +10954,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 0,
         "wins": 0,
@@ -11179,27 +11187,27 @@
       "missing_fraction": 0.0,
       "reason": "Score -3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
-        "confidence_pct": 50.0,
+        "confidence_pct": 45.36,
         "conviction_pct": 0.0,
         "confidence_label": "directional evidence",
         "walk_forward": false,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
-        "similar_case_N": 2,
-        "similar_case_candidates": 4,
-        "similar_hit_rate_shrunk": 50.0,
+        "prior_case_N": 12,
+        "similar_case_N": 3,
+        "similar_case_candidates": 5,
+        "similar_hit_rate_shrunk": 42.86,
         "similar_wins": 1,
-        "similar_losses": 1,
+        "similar_losses": 2,
         "weighted_vote_net": 0.0,
         "weighted_vote_support_pct": 0.0,
         "reliability": [
@@ -11263,6 +11271,12 @@
           {
             "event_id": "nfp-2026-03-06",
             "release_date": "2026-03-06",
+            "similarity": 1.0,
+            "grade": "LOSS"
+          },
+          {
+            "event_id": "nfp-2026-12-04",
+            "release_date": "2026-12-04",
             "similarity": 1.0,
             "grade": "LOSS"
           },
@@ -11422,7 +11436,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 10,
         "wins": 3,
@@ -11679,7 +11693,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 8,
         "wins": 5,
@@ -11947,27 +11961,27 @@
       "missing_fraction": 0.0,
       "reason": "Score -3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
-        "confidence_pct": 50.0,
+        "confidence_pct": 45.36,
         "conviction_pct": 0.0,
         "confidence_label": "directional evidence",
         "walk_forward": false,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
-        "similar_case_N": 2,
-        "similar_case_candidates": 4,
-        "similar_hit_rate_shrunk": 50.0,
+        "prior_case_N": 12,
+        "similar_case_N": 3,
+        "similar_case_candidates": 5,
+        "similar_hit_rate_shrunk": 42.86,
         "similar_wins": 1,
-        "similar_losses": 1,
+        "similar_losses": 2,
         "weighted_vote_net": 0.0,
         "weighted_vote_support_pct": 0.0,
         "reliability": [
@@ -12031,6 +12045,12 @@
           {
             "event_id": "nfp-2026-03-06",
             "release_date": "2026-03-06",
+            "similarity": 1.0,
+            "grade": "LOSS"
+          },
+          {
+            "event_id": "nfp-2026-12-04",
+            "release_date": "2026-12-04",
             "similarity": 1.0,
             "grade": "LOSS"
           },
@@ -12190,7 +12210,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 10,
         "wins": 3,
@@ -12447,7 +12467,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 8,
         "wins": 5,
@@ -12671,7 +12691,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 0,
         "wins": 0,
@@ -12904,27 +12924,27 @@
       "missing_fraction": 0.0,
       "reason": "Score -3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
-        "confidence_pct": 50.0,
+        "confidence_pct": 45.36,
         "conviction_pct": 0.0,
         "confidence_label": "directional evidence",
         "walk_forward": false,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
-        "similar_case_N": 2,
-        "similar_case_candidates": 4,
-        "similar_hit_rate_shrunk": 50.0,
+        "prior_case_N": 12,
+        "similar_case_N": 3,
+        "similar_case_candidates": 5,
+        "similar_hit_rate_shrunk": 42.86,
         "similar_wins": 1,
-        "similar_losses": 1,
+        "similar_losses": 2,
         "weighted_vote_net": 0.0,
         "weighted_vote_support_pct": 0.0,
         "reliability": [
@@ -12988,6 +13008,12 @@
           {
             "event_id": "nfp-2026-03-06",
             "release_date": "2026-03-06",
+            "similarity": 1.0,
+            "grade": "LOSS"
+          },
+          {
+            "event_id": "nfp-2026-12-04",
+            "release_date": "2026-12-04",
             "similarity": 1.0,
             "grade": "LOSS"
           },
@@ -13147,7 +13173,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 10,
         "wins": 3,
@@ -13404,7 +13430,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 8,
         "wins": 5,
@@ -13628,7 +13654,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 0,
         "wins": 0,
@@ -13861,27 +13887,27 @@
       "missing_fraction": 0.0,
       "reason": "Score -3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
-        "confidence_pct": 50.0,
+        "confidence_pct": 45.36,
         "conviction_pct": 0.0,
         "confidence_label": "directional evidence",
         "walk_forward": false,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
-        "similar_case_N": 2,
-        "similar_case_candidates": 4,
-        "similar_hit_rate_shrunk": 50.0,
+        "prior_case_N": 12,
+        "similar_case_N": 3,
+        "similar_case_candidates": 5,
+        "similar_hit_rate_shrunk": 42.86,
         "similar_wins": 1,
-        "similar_losses": 1,
+        "similar_losses": 2,
         "weighted_vote_net": 0.0,
         "weighted_vote_support_pct": 0.0,
         "reliability": [
@@ -13945,6 +13971,12 @@
           {
             "event_id": "nfp-2026-03-06",
             "release_date": "2026-03-06",
+            "similarity": 1.0,
+            "grade": "LOSS"
+          },
+          {
+            "event_id": "nfp-2026-12-04",
+            "release_date": "2026-12-04",
             "similarity": 1.0,
             "grade": "LOSS"
           },
@@ -14104,7 +14136,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 10,
         "wins": 3,
@@ -14361,7 +14393,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 8,
         "wins": 5,
@@ -14629,27 +14661,27 @@
       "missing_fraction": 0.0,
       "reason": "Score -3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
-        "confidence_pct": 50.0,
+        "confidence_pct": 45.36,
         "conviction_pct": 0.0,
         "confidence_label": "directional evidence",
         "walk_forward": false,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
-        "similar_case_N": 2,
-        "similar_case_candidates": 4,
-        "similar_hit_rate_shrunk": 50.0,
+        "prior_case_N": 12,
+        "similar_case_N": 3,
+        "similar_case_candidates": 5,
+        "similar_hit_rate_shrunk": 42.86,
         "similar_wins": 1,
-        "similar_losses": 1,
+        "similar_losses": 2,
         "weighted_vote_net": 0.0,
         "weighted_vote_support_pct": 0.0,
         "reliability": [
@@ -14713,6 +14745,12 @@
           {
             "event_id": "nfp-2026-03-06",
             "release_date": "2026-03-06",
+            "similarity": 1.0,
+            "grade": "LOSS"
+          },
+          {
+            "event_id": "nfp-2026-12-04",
+            "release_date": "2026-12-04",
             "similarity": 1.0,
             "grade": "LOSS"
           },
@@ -14828,7 +14866,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 0,
         "wins": 0,
@@ -15061,7 +15099,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 10,
         "wins": 3,
@@ -15318,7 +15356,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 8,
         "wins": 5,
@@ -15586,27 +15624,27 @@
       "missing_fraction": 0.0,
       "reason": "Score -3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
-        "confidence_pct": 50.0,
+        "confidence_pct": 45.36,
         "conviction_pct": 0.0,
         "confidence_label": "directional evidence",
         "walk_forward": false,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
-        "similar_case_N": 2,
-        "similar_case_candidates": 4,
-        "similar_hit_rate_shrunk": 50.0,
+        "prior_case_N": 12,
+        "similar_case_N": 3,
+        "similar_case_candidates": 5,
+        "similar_hit_rate_shrunk": 42.86,
         "similar_wins": 1,
-        "similar_losses": 1,
+        "similar_losses": 2,
         "weighted_vote_net": 0.0,
         "weighted_vote_support_pct": 0.0,
         "reliability": [
@@ -15670,6 +15708,12 @@
           {
             "event_id": "nfp-2026-03-06",
             "release_date": "2026-03-06",
+            "similarity": 1.0,
+            "grade": "LOSS"
+          },
+          {
+            "event_id": "nfp-2026-12-04",
+            "release_date": "2026-12-04",
             "similarity": 1.0,
             "grade": "LOSS"
           },
@@ -15829,7 +15873,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 10,
         "wins": 3,
@@ -16086,7 +16130,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 8,
         "wins": 5,
@@ -16310,7 +16354,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 0,
         "wins": 0,
@@ -16543,27 +16587,27 @@
       "missing_fraction": 0.0,
       "reason": "Score -3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
-        "confidence_pct": 50.0,
+        "confidence_pct": 45.36,
         "conviction_pct": 0.0,
         "confidence_label": "directional evidence",
         "walk_forward": false,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
-        "similar_case_N": 2,
-        "similar_case_candidates": 4,
-        "similar_hit_rate_shrunk": 50.0,
+        "prior_case_N": 12,
+        "similar_case_N": 3,
+        "similar_case_candidates": 5,
+        "similar_hit_rate_shrunk": 42.86,
         "similar_wins": 1,
-        "similar_losses": 1,
+        "similar_losses": 2,
         "weighted_vote_net": 0.0,
         "weighted_vote_support_pct": 0.0,
         "reliability": [
@@ -16627,6 +16671,12 @@
           {
             "event_id": "nfp-2026-03-06",
             "release_date": "2026-03-06",
+            "similarity": 1.0,
+            "grade": "LOSS"
+          },
+          {
+            "event_id": "nfp-2026-12-04",
+            "release_date": "2026-12-04",
             "similarity": 1.0,
             "grade": "LOSS"
           },
@@ -16764,7 +16814,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 8,
         "wins": 5,
@@ -17032,7 +17082,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 10,
         "wins": 3,
@@ -17311,27 +17361,27 @@
       "missing_fraction": 0.0,
       "reason": "Score -3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
-        "confidence_pct": 50.0,
+        "confidence_pct": 45.36,
         "conviction_pct": 0.0,
         "confidence_label": "directional evidence",
         "walk_forward": false,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
-        "similar_case_N": 2,
-        "similar_case_candidates": 4,
-        "similar_hit_rate_shrunk": 50.0,
+        "prior_case_N": 12,
+        "similar_case_N": 3,
+        "similar_case_candidates": 5,
+        "similar_hit_rate_shrunk": 42.86,
         "similar_wins": 1,
-        "similar_losses": 1,
+        "similar_losses": 2,
         "weighted_vote_net": 0.0,
         "weighted_vote_support_pct": 0.0,
         "reliability": [
@@ -17395,6 +17445,12 @@
           {
             "event_id": "nfp-2026-03-06",
             "release_date": "2026-03-06",
+            "similarity": 1.0,
+            "grade": "LOSS"
+          },
+          {
+            "event_id": "nfp-2026-12-04",
+            "release_date": "2026-12-04",
             "similarity": 1.0,
             "grade": "LOSS"
           },
@@ -17532,7 +17588,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 8,
         "wins": 5,
@@ -17800,7 +17856,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 10,
         "wins": 3,
@@ -18035,7 +18091,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 0,
         "wins": 0,
@@ -18268,27 +18324,27 @@
       "missing_fraction": 0.0,
       "reason": "Score -3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
-        "confidence_pct": 50.0,
+        "confidence_pct": 45.36,
         "conviction_pct": 0.0,
         "confidence_label": "directional evidence",
         "walk_forward": false,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
-        "similar_case_N": 2,
-        "similar_case_candidates": 4,
-        "similar_hit_rate_shrunk": 50.0,
+        "prior_case_N": 12,
+        "similar_case_N": 3,
+        "similar_case_candidates": 5,
+        "similar_hit_rate_shrunk": 42.86,
         "similar_wins": 1,
-        "similar_losses": 1,
+        "similar_losses": 2,
         "weighted_vote_net": 0.0,
         "weighted_vote_support_pct": 0.0,
         "reliability": [
@@ -18352,6 +18408,12 @@
           {
             "event_id": "nfp-2026-03-06",
             "release_date": "2026-03-06",
+            "similarity": 1.0,
+            "grade": "LOSS"
+          },
+          {
+            "event_id": "nfp-2026-12-04",
+            "release_date": "2026-12-04",
             "similarity": 1.0,
             "grade": "LOSS"
           },
@@ -18511,7 +18573,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 10,
         "wins": 3,
@@ -18768,7 +18830,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 8,
         "wins": 5,
@@ -18992,7 +19054,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 0,
         "wins": 0,
@@ -19225,27 +19287,27 @@
       "missing_fraction": 0.0,
       "reason": "Score -3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
-        "confidence_pct": 50.0,
+        "confidence_pct": 45.36,
         "conviction_pct": 0.0,
         "confidence_label": "directional evidence",
         "walk_forward": false,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
-        "similar_case_N": 2,
-        "similar_case_candidates": 4,
-        "similar_hit_rate_shrunk": 50.0,
+        "prior_case_N": 12,
+        "similar_case_N": 3,
+        "similar_case_candidates": 5,
+        "similar_hit_rate_shrunk": 42.86,
         "similar_wins": 1,
-        "similar_losses": 1,
+        "similar_losses": 2,
         "weighted_vote_net": 0.0,
         "weighted_vote_support_pct": 0.0,
         "reliability": [
@@ -19309,6 +19371,12 @@
           {
             "event_id": "nfp-2026-03-06",
             "release_date": "2026-03-06",
+            "similarity": 1.0,
+            "grade": "LOSS"
+          },
+          {
+            "event_id": "nfp-2026-12-04",
+            "release_date": "2026-12-04",
             "similarity": 1.0,
             "grade": "LOSS"
           },
@@ -19468,7 +19536,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 10,
         "wins": 3,
@@ -19725,7 +19793,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 8,
         "wins": 5,
@@ -19949,7 +20017,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 0,
         "wins": 0,
@@ -20182,27 +20250,27 @@
       "missing_fraction": 0.0,
       "reason": "Score -3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
-        "confidence_pct": 50.0,
+        "confidence_pct": 45.36,
         "conviction_pct": 0.0,
         "confidence_label": "directional evidence",
         "walk_forward": false,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
-        "similar_case_N": 2,
-        "similar_case_candidates": 4,
-        "similar_hit_rate_shrunk": 50.0,
+        "prior_case_N": 12,
+        "similar_case_N": 3,
+        "similar_case_candidates": 5,
+        "similar_hit_rate_shrunk": 42.86,
         "similar_wins": 1,
-        "similar_losses": 1,
+        "similar_losses": 2,
         "weighted_vote_net": 0.0,
         "weighted_vote_support_pct": 0.0,
         "reliability": [
@@ -20266,6 +20334,12 @@
           {
             "event_id": "nfp-2026-03-06",
             "release_date": "2026-03-06",
+            "similarity": 1.0,
+            "grade": "LOSS"
+          },
+          {
+            "event_id": "nfp-2026-12-04",
+            "release_date": "2026-12-04",
             "similarity": 1.0,
             "grade": "LOSS"
           },
@@ -20425,7 +20499,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 3 cleared the configured threshold with 5 usable votes.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 10,
         "wins": 3,
@@ -20682,7 +20756,7 @@
       "missing_fraction": 0.0,
       "reason": "Score 0 did not clear BUY 2 or SELL -2.",
       "revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
-      "generated_at": "2026-12-04T09:20:25.775749+00:00",
+      "generated_at": "2026-12-04T20:46:09.313156+00:00",
       "historical_context": {
         "N": 8,
         "wins": 5,
@@ -20817,7 +20891,7 @@
       }
     }
   ],
-  "bundle_generated_at": "2026-12-04T09:15:38Z",
-  "bundle_run_id": "task1-14286-20261204T091538Z",
+  "bundle_generated_at": "2026-12-04T20:43:48Z",
+  "bundle_run_id": "47421486755-1",
   "confidence_version": 1
 }

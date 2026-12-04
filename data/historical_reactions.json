@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T09:21:22.654875+00:00",
+  "generated_at": "2026-12-04T20:46:14.470705+00:00",
   "history_window": {
     "start_date": "2026-01-01",
     "end_date": "2026-12-04"
@@ -10,11 +10,11 @@
     "symbol": "GC=F",
     "instrument_label": "COMEX gold futures front-month proxy; not spot XAUUSD",
     "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-    "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+    "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
     "adjustment": "unadjusted OHLC close",
     "hourly_interval": "1h",
     "daily_interval": "1d",
-    "hourly_rows": 13750,
+    "hourly_rows": 13761,
     "daily_rows": 237
   },
   "measure_definitions": {
@@ -23,15 +23,15 @@
     "unavailable": "No usable source observations; never converted to a zero or a guessed result."
   },
   "summary": {
-    "records": 41,
+    "records": 42,
     "by_release_type": {
-      "nfp": 11,
+      "nfp": 12,
       "cpi": 11,
       "ppi": 12,
       "fomc": 7
     },
     "by_measure": {
-      "hourly_60m": 41
+      "hourly_60m": 42
     }
   },
   "records": [
@@ -176,7 +176,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -189,11 +189,11 @@
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -202,7 +202,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 0,
         "similar_case_candidates": 0,
         "similar_hit_rate_shrunk": 50.0,
@@ -410,7 +410,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -622,7 +622,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -803,7 +803,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -995,7 +995,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -1227,7 +1227,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -1240,11 +1240,11 @@
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -1253,7 +1253,7 @@
         "confidence_label": "directional evidence",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 0,
         "similar_case_candidates": 0,
         "similar_hit_rate_shrunk": 50.0,
@@ -1463,7 +1463,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -1684,7 +1684,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -1915,7 +1915,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -1928,11 +1928,11 @@
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -1941,7 +1941,7 @@
         "confidence_label": "directional evidence",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 0,
         "similar_case_candidates": 0,
         "similar_hit_rate_shrunk": 50.0,
@@ -2151,7 +2151,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -2378,7 +2378,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -2572,7 +2572,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -2786,7 +2786,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -2799,11 +2799,11 @@
       "grade": "LOSS",
       "grade_reason": "Signal direction did not match the measured gold direction.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -2812,7 +2812,7 @@
         "confidence_label": "directional evidence",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 2,
         "similar_case_candidates": 3,
         "similar_hit_rate_shrunk": 33.33,
@@ -3041,7 +3041,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -3274,7 +3274,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -3474,7 +3474,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -3701,7 +3701,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -3714,11 +3714,11 @@
       "grade": "WIN",
       "grade_reason": "Signal direction matched the measured gold direction.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -3727,7 +3727,7 @@
         "confidence_label": "directional evidence",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 1,
         "similar_case_candidates": 1,
         "similar_hit_rate_shrunk": 40.0,
@@ -3944,7 +3944,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -4183,7 +4183,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -4433,7 +4433,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -4446,11 +4446,11 @@
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -4459,7 +4459,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 2,
         "similar_case_candidates": 2,
         "similar_hit_rate_shrunk": 33.33,
@@ -4682,7 +4682,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -4927,7 +4927,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -5145,7 +5145,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -5378,7 +5378,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -5391,11 +5391,11 @@
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -5404,7 +5404,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 2,
         "similar_case_candidates": 3,
         "similar_hit_rate_shrunk": 50.0,
@@ -5633,7 +5633,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -5884,7 +5884,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -6108,7 +6108,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -6347,7 +6347,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -6360,11 +6360,11 @@
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -6373,7 +6373,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 3,
         "similar_case_candidates": 4,
         "similar_hit_rate_shrunk": 28.57,
@@ -6608,7 +6608,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -6865,7 +6865,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -7133,7 +7133,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -7146,11 +7146,11 @@
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -7159,7 +7159,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 0,
         "similar_case_candidates": 0,
         "similar_hit_rate_shrunk": 50.0,
@@ -7347,7 +7347,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -7621,7 +7621,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -7862,7 +7862,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -8101,7 +8101,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -8114,11 +8114,11 @@
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -8127,7 +8127,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 4,
         "similar_case_candidates": 7,
         "similar_hit_rate_shrunk": 37.5,
@@ -8380,7 +8380,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -8649,7 +8649,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -8891,7 +8891,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -9105,7 +9105,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -9118,11 +9118,11 @@
       "grade": "UNSURE-skipped",
       "grade_reason": "Signal was UNSURE and is excluded from win-rate N.",
       "historical_context": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "confidence": {
@@ -9131,7 +9131,7 @@
         "confidence_label": "evidence strength only; action remains UNSURE",
         "walk_forward": true,
         "walk_forward_eligible": true,
-        "prior_case_N": 11,
+        "prior_case_N": 12,
         "similar_case_N": 1,
         "similar_case_candidates": 1,
         "similar_hit_rate_shrunk": 40.0,
@@ -9348,7 +9348,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -9623,7 +9623,7 @@
           "provider": "Yahoo Finance via yfinance",
           "symbol": "GC=F",
           "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-          "retrieved_at": "2026-12-04T09:20:14.449510+00:00",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
           "adjustment": "unadjusted OHLC close"
         }
       },
@@ -9767,24 +9767,285 @@
         ],
         "method": "Walk-forward historical cases only for historical records; all completed historical cases for upcoming records. Reliability weights use signed indicator deltas and GC=F reaction returns."
       }
+    },
+    {
+      "event_id": "nfp-2026-12-04",
+      "release_type": "nfp",
+      "release_label": "NFP",
+      "release_name": "Employment Situation",
+      "release_date": "2026-12-04",
+      "release_time_et": "08:30",
+      "release_time_wat": "2026-12-04T14:30:00+01:00",
+      "leading_indicators": [
+        {
+          "series_id": "PAYEMS",
+          "label": "Payroll growth cooled",
+          "method": "delta",
+          "lookback": 1,
+          "threshold": 100,
+          "buy_when": "negative",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "source_url": "https://api.stlouisfed.org/fred/series/observations",
+          "cutoff_vintage": "2026-12-03",
+          "status": "ok",
+          "observation_date": "2026-10-01",
+          "value": 159293.0,
+          "prior_observation_date": "2026-09-01",
+          "prior_value": 159128.0,
+          "delta": 165.0,
+          "staleness_days": 63,
+          "direction": "positive",
+          "vote": -1,
+          "vote_label": "SELL"
+        },
+        {
+          "series_id": "UNRATE",
+          "label": "Unemployment rose",
+          "method": "delta",
+          "lookback": 1,
+          "threshold": 0.1,
+          "buy_when": "positive",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "source_url": "https://api.stlouisfed.org/fred/series/observations",
+          "cutoff_vintage": "2026-12-03",
+          "status": "ok",
+          "observation_date": "2026-10-01",
+          "value": 4.1,
+          "prior_observation_date": "2026-09-01",
+          "prior_value": 4.2,
+          "delta": -0.10000000000000053,
+          "staleness_days": 63,
+          "direction": "negative",
+          "vote": -1,
+          "vote_label": "SELL"
+        },
+        {
+          "series_id": "CES0500000003",
+          "label": "Hourly earnings rose",
+          "method": "delta",
+          "lookback": 1,
+          "threshold": 0.05,
+          "buy_when": "positive",
+          "units": "Dollars per Hour",
+          "frequency": "Monthly",
+          "source_url": "https://api.stlouisfed.org/fred/series/observations",
+          "cutoff_vintage": "2026-12-03",
+          "status": "ok",
+          "observation_date": "2026-10-01",
+          "value": 38.0,
+          "prior_observation_date": "2026-09-01",
+          "prior_value": 37.86,
+          "delta": 0.14000000000000057,
+          "staleness_days": 63,
+          "direction": "positive",
+          "vote": 1,
+          "vote_label": "BUY"
+        },
+        {
+          "series_id": "ICSA",
+          "label": "Claims pressure rose",
+          "method": "delta",
+          "lookback": 4,
+          "threshold": 10000,
+          "buy_when": "positive",
+          "units": "Number",
+          "frequency": "Weekly, Ending Saturday",
+          "source_url": "https://api.stlouisfed.org/fred/series/observations",
+          "cutoff_vintage": "2026-12-03",
+          "status": "ok",
+          "observation_date": "2026-11-28",
+          "value": 181000.0,
+          "prior_observation_date": "2026-10-31",
+          "prior_value": 191000.0,
+          "delta": -10000.0,
+          "staleness_days": 5,
+          "direction": "negative",
+          "vote": -1,
+          "vote_label": "SELL"
+        },
+        {
+          "series_id": "JTSJOL",
+          "label": "Job openings fell",
+          "method": "delta",
+          "lookback": 1,
+          "threshold": 100,
+          "buy_when": "negative",
+          "units": "Level in Thousands",
+          "frequency": "Monthly",
+          "source_url": "https://api.stlouisfed.org/fred/series/observations",
+          "cutoff_vintage": "2026-12-03",
+          "status": "ok",
+          "observation_date": "2026-10-01",
+          "value": 7739.0,
+          "prior_observation_date": "2026-09-01",
+          "prior_value": 7525.0,
+          "delta": 214.0,
+          "staleness_days": 63,
+          "direction": "positive",
+          "vote": -1,
+          "vote_label": "SELL"
+        }
+      ],
+      "model_score": -3,
+      "phase_note": "Phase 3 signal reconstruction uses FRED vintage_dates and is not a licensed real-time consensus backtest.",
+      "price_reaction": {
+        "measure": "hourly_60m",
+        "definition": "Last Yahoo hourly Close timestamped before the release to the first Yahoo hourly Close timestamped at or after release + 60 minutes.",
+        "pre_release": {
+          "timestamp": "2026-12-04T13:00:00+00:00",
+          "price": 3731.89990234375
+        },
+        "post_release": {
+          "timestamp": "2026-12-04T15:00:00+00:00",
+          "price": 3756.89990234375
+        },
+        "change": 25.0,
+        "return_pct": 0.6699000684423293,
+        "direction": "up",
+        "interval": "1h",
+        "source": {
+          "provider": "Yahoo Finance via yfinance",
+          "symbol": "GC=F",
+          "source_url": "https://finance.yahoo.com/quote/GC=F/history",
+          "retrieved_at": "2026-12-04T20:46:08.499506+00:00",
+          "adjustment": "unadjusted OHLC close"
+        }
+      },
+      "reaction_status": "hourly_primary",
+      "signal": "SELL",
+      "signal_state": "historical_reconstruction",
+      "signal_reason": "Score -3 cleared the configured threshold with 5 usable votes.",
+      "signal_data_vintage": "2026-12-03",
+      "signal_revised_data_warning": "A vintage is used when FRED supplies it, but FRED vintages and release timestamps are not a substitute for a licensed real-time consensus feed.",
+      "grade": "LOSS",
+      "grade_reason": "Signal direction did not match the measured gold direction.",
+      "historical_context": {
+        "N": 5,
+        "wins": 1,
+        "losses": 4,
+        "skipped": 7,
+        "win_rate": 20.0,
+        "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
+      },
+      "confidence": {
+        "confidence_pct": 50.0,
+        "conviction_pct": 0.0,
+        "confidence_label": "directional evidence",
+        "walk_forward": true,
+        "walk_forward_eligible": true,
+        "prior_case_N": 12,
+        "similar_case_N": 2,
+        "similar_case_candidates": 4,
+        "similar_hit_rate_shrunk": 50.0,
+        "similar_wins": 1,
+        "similar_losses": 1,
+        "weighted_vote_net": 0.0,
+        "weighted_vote_support_pct": 0.0,
+        "reliability": [
+          {
+            "release_type": "nfp",
+            "series_id": "PAYEMS",
+            "label": "Payroll growth cooled",
+            "N": 0,
+            "spearman_rho": null,
+            "p_value": null,
+            "weight_raw": 0.0,
+            "status": "underpowered",
+            "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
+          },
+          {
+            "release_type": "nfp",
+            "series_id": "UNRATE",
+            "label": "Unemployment rose",
+            "N": 0,
+            "spearman_rho": null,
+            "p_value": null,
+            "weight_raw": 0.0,
+            "status": "underpowered",
+            "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
+          },
+          {
+            "release_type": "nfp",
+            "series_id": "CES0500000003",
+            "label": "Hourly earnings rose",
+            "N": 0,
+            "spearman_rho": null,
+            "p_value": null,
+            "weight_raw": 0.0,
+            "status": "underpowered",
+            "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
+          },
+          {
+            "release_type": "nfp",
+            "series_id": "ICSA",
+            "label": "Claims pressure rose",
+            "N": 0,
+            "spearman_rho": null,
+            "p_value": null,
+            "weight_raw": 0.0,
+            "status": "underpowered",
+            "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
+          },
+          {
+            "release_type": "nfp",
+            "series_id": "JTSJOL",
+            "label": "Job openings fell",
+            "N": 0,
+            "spearman_rho": null,
+            "p_value": null,
+            "weight_raw": 0.0,
+            "status": "underpowered",
+            "note": "Positive rho means the configured BUY direction historically aligned with a positive GC=F reaction. p_value is a normal approximation; it is not a guarantee of predictive power."
+          }
+        ],
+        "similar_cases": [
+          {
+            "event_id": "nfp-2026-03-06",
+            "release_date": "2026-03-06",
+            "similarity": 1.0,
+            "grade": "LOSS"
+          },
+          {
+            "event_id": "nfp-2026-05-08",
+            "release_date": "2026-05-08",
+            "similarity": 0.8,
+            "grade": "WIN"
+          },
+          {
+            "event_id": "nfp-2026-06-05",
+            "release_date": "2026-06-05",
+            "similarity": 0.6,
+            "grade": "UNSURE-skipped"
+          },
+          {
+            "event_id": "nfp-2026-10-02",
+            "release_date": "2026-10-02",
+            "similarity": 0.6,
+            "grade": "UNSURE-skipped"
+          }
+        ],
+        "method": "Walk-forward historical cases only for historical records; all completed historical cases for upcoming records. Reliability weights use signed indicator deltas and GC=F reaction returns."
+      }
     }
   ],
-  "bundle_generated_at": "2026-12-04T09:15:38Z",
-  "bundle_run_id": "task1-14286-20261204T091538Z",
+  "bundle_generated_at": "2026-12-04T20:43:48Z",
+  "bundle_run_id": "47421486755-1",
   "signal_engine_version": 1,
   "signal_summary": {
     "by_signal": {
       "UNSURE": 19,
       "BUY": 20,
-      "SELL": 2
+      "SELL": 3
     },
     "by_release_type": {
-      "nfp": 11,
+      "nfp": 12,
       "cpi": 11,
       "ppi": 12,
       "fomc": 7
     },
-    "historical_records": 41,
+    "historical_records": 42,
     "track_record": {
       "cpi": {
         "N": 10,
@@ -9803,11 +10064,11 @@
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "nfp": {
-        "N": 4,
+        "N": 5,
         "wins": 1,
-        "losses": 3,
+        "losses": 4,
         "skipped": 7,
-        "win_rate": 25.0,
+        "win_rate": 20.0,
         "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
       },
       "ppi": {
