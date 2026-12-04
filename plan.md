@@ -1,5 +1,9 @@
 # Gold Macro Signal — Phase 1 Plan
 
+## Current status
+
+**Task 1 / correctness fixes.** Phases 1–4 and final hardening are complete. Task 2 is under audit. Tasks 3 and 4 are not started. The public ledger remains append-only and historical reconstructions remain separate from live locked calls.
+
 ## Scope
 
 Phase 1 delivers repository setup, a static mobile-first dashboard, a calendar refresh pipeline for NFP/CPI/PPI/FOMC, a manual FOMC fallback, and a source-health Status page. Later signal, indicator, backtest, track-record, locking, grading, and chaining features remain explicitly unavailable until their later phases.
@@ -96,3 +100,7 @@ The client adds a Methodology page and Track Record filters for all release type
 ## Task 2 extension — confidence and conviction
 
 Task 2 adds `scripts/build_confidence.py` and `data/confidence.json`. It calculates per-release, per-indicator Spearman rank reliability between the configured signed indicator delta and the post-release GC=F reaction, reports sample N and an explicitly approximate p-value, and converts only positive measured relationships into data-derived weights with small-sample shrinkage. For each signal it calculates a weighted vote conviction percentage and a shrunk similar-case hit rate. Historical record contexts use only chronologically prior cases; upcoming contexts use completed historical cases. The output also reports in-sample validation, walk-forward out-of-sample validation, and confidence calibration buckets. The engine never changes BUY/SELL/UNSURE rules and labels confidence as evidence strength, not a probability guarantee.
+
+## Task 3 and Task 4 boundary
+
+Task 3 will diagnose FOMC and PPI UNSURE outcomes, verify fixed indicator coverage, implement deterministic FOMC statement-tone evidence, and add a separate daily history measure when the primary hourly sample is underpowered. Task 4 will add official post-release actual/previous data, honest forecast-unavailable states, separate reaction statistics and first-60-minute excursion fields, DGS10 verification, and PWA support. Neither task has started.

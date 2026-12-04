@@ -25,6 +25,7 @@ const SOURCE_URLS = {
   historical_reactions: "./data/historical_reactions.json",
   fred_indicators: "https://api.stlouisfed.org/fred/series/observations",
   signal_engine: "./data/signals.json",
+  confidence_engine: "./data/confidence.json",
 };
 
 const app = document.querySelector("#app");
@@ -82,14 +83,14 @@ function nav(view) {
 }
 
 function phaseNotice() {
-  return `<aside class="phase-notice"><span class="phase-number">02</span><div><strong>Confidence layer / pre-release research</strong><p>Signals use configurable FRED indicator votes and a one-hour pre-release lock. Confidence and conviction use historical evidence strength, not guaranteed probabilities or real-time consensus.</p></div><span class="notice-mark">/ /</span></aside>`;
+  return `<aside class="phase-notice"><span class="phase-number">01</span><div><strong>Task 1 / correctness fixes</strong><p>Phases 1–4 and final hardening are complete. Task 2 is under audit; Tasks 3 and 4 are not started. Signals use the GC=F COMEX gold-futures proxy, not spot XAUUSD.</p></div><span class="notice-mark">/ /</span></aside>`;
 }
 
 function sourceSummary() {
   const sourceList = Object.entries(status.sources || {});
   const healthy = sourceList.filter(([, item]) => item.state === "ok").length;
   const total = sourceList.length;
-  return `<div class="source-summary"><span class="summary-label">SOURCE HEALTH</span><strong>${healthy}/${total || 2} verified</strong><span class="summary-detail">Last checked ${status.generated_at ? formatDate(status.generated_at, "Africa/Lagos") : "not yet"}</span></div>`;
+  return `<div class="source-summary"><span class="summary-label">SOURCE HEALTH</span><strong>${healthy}/${total || 2} verified</strong><span class="summary-detail">Bundle ${esc(status.bundle_run_id || "not stamped")} · generated ${status.bundle_generated_at ? esc(formatDate(status.bundle_generated_at, "Africa/Lagos")) : "not yet"}</span></div>`;
 }
 
 function nextEvent() {
@@ -151,9 +152,9 @@ function homeView() {
   const signal = signalFor(event);
   return `${nav("home")}${phaseNotice()}${sourceSummary()}
     <section class="hero-grid">
-      <div class="hero-copy"><p class="eyebrow">PRE-RELEASE MACRO MONITOR / XAUUSD</p><h1>The next verified release.</h1><p class="lede">A source-first calendar for the events that move the gold conversation. Dates are collected before the release; nothing is inferred when a source is missing.</p></div>
+      <div class="hero-copy"><p class="eyebrow">GOLD MACRO MONITOR / GC=F PROXY</p><h1>The next verified release.</h1><p class="lede">A source-first calendar for the events that move the gold conversation. Price data is GC=F COMEX gold futures, not spot XAUUSD. Dates are collected before the release; nothing is inferred when a source is missing.</p></div>
       <div class="next-card ${event ? "has-event" : "empty"}">
-        <div class="card-top"><span>NEXT RELEASE</span><span class="lock-label">TASK 2 / ${esc(signal?.lock_state?.replaceAll("_", " ") || "SIGNAL ENGINE")}</span></div>
+        <div class="card-top"><span>NEXT RELEASE</span><span class="lock-label">TASK 1 / ${esc(signal?.lock_state?.replaceAll("_", " ") || "SIGNAL ENGINE")}</span></div>
         ${event ? `<div class="next-type">${esc(event.label)} <span>/</span> ${esc(event.name)}</div><div class="countdown" data-countdown>${esc(countdown(event))}</div><div class="next-meta"><span>${esc(formatDate(event.times?.et, "America/New_York"))}</span>${timePair(event)}</div><div class="signal-callout ${signalClass(signal)}"><strong>${esc(signal?.signal || "UNSURE")}</strong><span>${esc(signal ? `${signal.lock_state.replaceAll("_", " ")} · score ${signal.model_score ?? "—"} · ${trackRecordLabel(signal)}` : "No signal record is available; the engine stays UNSURE.")}</span></div>${signal?.confidence ? `<div class="confidence-strip"><span>CONFIDENCE <strong>${Number(signal.confidence.confidence_pct).toFixed(1)}%</strong></span><span>CONVICTION <strong>${Number(signal.confidence.conviction_pct).toFixed(1)}%</strong></span></div>` : ""}` : `<div class="empty-title">No verified upcoming release data</div><p class="empty-copy">The dashboard will not invent dates. Add the FRED API key in GitHub Actions, or inspect Status for the exact source condition.</p>`}
       </div>
     </section>
@@ -209,7 +210,7 @@ function releaseDetailView() {
   const confidenceData = signal?.confidence || confidence.records?.[id];
   return `${nav("release")}<section class="page-heading"><p class="eyebrow">RELEASE DETAIL / ${esc(label)}</p><h1>${esc(title)}</h1><p>${event ? `${esc(formatDate(event.times?.et || event.date, "America/New_York"))} · ${esc(formatTime(event.times?.et, "America/New_York"))} ET · ${esc(formatTime(event.times?.wat, "Africa/Lagos"))} WAT` : "No verified calendar record is available for this ID."}</p></section>
     <section class="detail-grid"><article class="detail-card"><div class="detail-card-top"><span class="eyebrow">SIGNAL STATE</span>${badge}</div><h2>${esc(signal?.lock_state?.replaceAll("_", " ") || record?.grade || historical?.signal_state || "Not recorded")}</h2><p>${esc(signal?.reason || record?.grade_reason || historical?.signal_reason || "This release has no live locked record.")}</p><dl><div><dt>SCORE</dt><dd>${esc(signal?.model_score ?? record?.model_score ?? historical?.model_score ?? "—")}</dd></div><div><dt>VINTAGE</dt><dd>${esc(signal?.data_vintage || record?.data_vintage || historical?.signal_data_vintage || "—")}</dd></div><div><dt>HISTORICAL N</dt><dd>${esc(context?.N ?? "—")}</dd></div><div><dt>WIN RATE</dt><dd>${context?.win_rate == null ? "—" : `${Number(context.win_rate).toFixed(1)}%`}</dd></div><div><dt>CONFIDENCE</dt><dd>${confidenceData ? `${Number(confidenceData.confidence_pct).toFixed(1)}%` : "—"}</dd></div><div><dt>CONVICTION</dt><dd>${confidenceData ? `${Number(confidenceData.conviction_pct).toFixed(1)}%` : "—"}</dd></div></dl></article><article class="detail-card"><div class="detail-card-top"><span class="eyebrow">POST-RELEASE REACTION</span><span class="status-count">${esc(reaction?.measure || "not graded")}</span></div><h2>${esc(record?.grade || historical?.grade || "UNSURE-skipped")}</h2><p>${reaction ? `Direction ${esc(reaction.direction || "—")} · return ${reaction.return_pct == null ? "—" : `${Number(reaction.return_pct).toFixed(3)}%`}` : "A reaction is only added after the release and a usable gold observation."}</p><a class="source-link" href="./?view=track">Open immutable track record ↗</a></article></section>
-    <section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">INDICATOR EVIDENCE</p><h2>Votes at the cutoff</h2></div><span class="status-count">${esc(signal?.data_vintage || historical?.signal_data_vintage || "No vintage")}</span></div>${confidenceData ? `<div class="method-note"><div><p class="eyebrow">TASK 2 / EVIDENCE STRENGTH</p><p>Confidence ${Number(confidenceData.confidence_pct).toFixed(1)}% · conviction ${Number(confidenceData.conviction_pct).toFixed(1)}% · similar directional cases N ${esc(confidenceData.similar_case_N)}. ${esc(confidenceData.confidence_label)}</p></div></div>` : ""}<div class="indicator-list">${indicators.map((item) => `<article class="indicator-row"><div><strong>${esc(item.series_id)}</strong><span>${esc(item.label || "Indicator")}</span></div><div><span class="indicator-value">${item.value == null ? "—" : esc(item.value)}</span><small>${esc(item.vote_label || item.status || "unavailable")} · ${esc(item.observation_date || "no observation")}</small></div></article>`).join("") || `<div class="empty-panel">No indicator votes are recorded for this release.</div>`}</div></section>`;
+    <section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">INDICATOR EVIDENCE</p><h2>Votes at the cutoff</h2></div><span class="status-count">${esc(signal?.data_vintage || historical?.signal_data_vintage || "No vintage")}</span></div>${confidenceData ? `<div class="method-note"><div><p class="eyebrow">TASK 2 / UNDER AUDIT</p><p>Confidence ${Number(confidenceData.confidence_pct).toFixed(1)}% · conviction ${Number(confidenceData.conviction_pct).toFixed(1)}% · similar directional cases N ${esc(confidenceData.similar_case_N)}. ${esc(confidenceData.confidence_label)}</p></div></div>` : ""}<div class="indicator-list">${indicators.map((item) => `<article class="indicator-row"><div><strong>${esc(item.series_id)}</strong><span>${esc(item.label || "Indicator")}</span></div><div><span class="indicator-value">${item.value == null ? "—" : esc(item.value)}</span><small>${esc(item.vote_label || item.status || "unavailable")} · ${esc(item.observation_date || "no observation")}</small></div></article>`).join("") || `<div class="empty-panel">No indicator votes are recorded for this release.</div>`}</div></section>`;
 }
 
 function trackRecordView() {

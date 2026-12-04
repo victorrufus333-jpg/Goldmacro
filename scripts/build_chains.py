@@ -7,6 +7,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from update_calendar import read_json, write_json_atomic
+from bundle_meta import add_bundle_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -67,7 +68,7 @@ def main() -> int:
             "definition": "Directional only when both adjacent immutable records are WIN or LOSS; current record determines chain result.",
         })
     summary = chain_summary(chains)
-    candidate = {"schema_version": 1, "append_only_source": "track_record.json", "max_gap_days": max_gap, "summary": summary, "records": chains}
+    candidate = add_bundle_metadata({"schema_version": 1, "append_only_source": "track_record.json", "max_gap_days": max_gap, "summary": summary, "records": chains})
     old_signature = (existing.get("records"), existing.get("summary"), existing.get("max_gap_days")) if isinstance(existing, dict) else None
     new_signature = (candidate["records"], candidate["summary"], candidate["max_gap_days"])
     if old_signature == new_signature:

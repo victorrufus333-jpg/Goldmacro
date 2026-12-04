@@ -7,12 +7,13 @@ import os
 import sys
 import urllib.parse
 from collections import Counter
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
 from update_calendar import SourceError, fetch_json, read_json, write_json_atomic
+from bundle_meta import add_bundle_metadata, bundle_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -46,6 +47,10 @@ def event_cutoff(event: dict, today: date) -> tuple[date, str]:
 
 def event_datetime(event: dict) -> datetime:
     return datetime.fromisoformat(event["times"]["et"])
+
+
+def canonical_mode(event: dict, as_of: datetime) -> str:
+    return "historical_reconstruction" if event_datetime(event) < as_of else "live_candidate"
 
 
 def build_query(series_id: str, vintage_dates: list[date], observation_start: date, observation_end: date, api_key: str) -> str:
@@ -147,10 +152,10 @@ def evaluate_event(event: dict, config: dict, series_cache: dict[str, dict[date,
     engine = config["signal_engine"]
     release_type = event["release_type"]
     rules = engine["rules"].get(release_type, [])
-    cutoff, inferred_mode = event_cutoff(event, today)
+    cutoff, _ = event_cutoff(event, today)
     if mode == "upcoming":
         cutoff = min(cutoff, today)
-        inferred_mode = "live_candidate"
+    inferred_mode = "historical_reconstruction" if mode == "historical" else "live_candidate"
     catalog = engine.get("indicator_catalog", {})
     max_staleness = int(engine["data"].get("max_staleness_days", 90))
     indicators: list[dict] = []
@@ -291,6 +296,18 @@ def source_status(name: str, url: str, state: str, checked_at: str, detail: str,
     return result
 
 
+def assert_classification(signals: list[dict], as_of: datetime) -> None:
+    violations = []
+    for item in signals:
+        local_time = time.fromisoformat(f"{item['release_time_et']}:00")
+        event_dt = datetime.combine(parse_date(item["release_date"]), local_time, tzinfo=ET_ZONE)
+        expected = "historical_reconstruction" if event_dt < as_of else "live_candidate"
+        if item.get("mode") != expected:
+            violations.append(f"{item.get('event_id')}: mode={item.get('mode')} expected={expected}")
+    if violations:
+        raise IndicatorError("Canonical event classification failed: " + "; ".join(violations))
+
+
 def main() -> int:
     config = read_json(CONFIG_PATH, {})
     history = read_json(HISTORY_PATH, {})
@@ -301,6 +318,7 @@ def main() -> int:
     api_key = os.environ.get("FRED_API_KEY", "").strip()
     checked_at = datetime.now(timezone.utc)
     today = checked_at.date()
+    bundle = bundle_metadata()
     if not api_key:
         print("FRED_API_KEY is not configured; signals cannot be built honestly", file=sys.stderr)
         return 1
@@ -345,6 +363,7 @@ def main() -> int:
     for item in historical_signals + upcoming_signals:
         item["historical_context"] = metrics.get(item["release_type"], {"N": 0, "wins": 0, "losses": 0, "skipped": 0, "win_rate": None})
     all_signals = historical_signals + upcoming_signals
+    assert_classification(all_signals, checked_at)
 
     signal_by_id = {item["event_id"]: item for item in all_signals}
     updated_history = dict(history)
@@ -366,6 +385,7 @@ def main() -> int:
             updated["phase_note"] = "Phase 3 signal reconstruction uses FRED vintage_dates and is not a licensed real-time consensus backtest."
         updated_records.append(updated)
     updated_history["generated_at"] = checked_at.isoformat()
+    updated_history.update(bundle)
     updated_history["signal_engine_version"] = config["signal_engine"]["version"]
     updated_history["records"] = updated_records
     updated_history["signal_summary"] = {
@@ -393,6 +413,7 @@ def main() -> int:
         "source_errors": source_errors,
         "records": all_signals,
     }
+    signal_output.update(bundle)
     write_json_atomic(SIGNALS_PATH, signal_output)
 
     prior_status = read_json(STATUS_PATH, {})
@@ -403,7 +424,7 @@ def main() -> int:
         "signal_engine": source_status("Configurable signal engine", "data/signals.json", source_state, checked_at.isoformat(), f"Built {len(historical_signals)} historical reconstructions and {len(upcoming_signals)} upcoming signal records.", records=len(all_signals), mode="phase3"),
     }
     merged_sources = {**(prior_sources if isinstance(prior_sources, dict) else {}), **phase_status}
-    write_json_atomic(STATUS_PATH, {"schema_version": 1, "generated_at": checked_at.isoformat(), "sources": merged_sources})
+    write_json_atomic(STATUS_PATH, add_bundle_metadata({"schema_version": 1, "generated_at": checked_at.isoformat(), "sources": merged_sources}, bundle))
     print(json.dumps({"generated_at": checked_at.isoformat(), "series": len(series_ids), "source_errors": source_errors, "historical": len(historical_signals), "upcoming": len(upcoming_signals), "by_signal": dict(Counter(item["signal"] for item in all_signals))}, indent=2))
     return 0
 

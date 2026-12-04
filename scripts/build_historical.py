@@ -25,6 +25,7 @@ from update_calendar import (
     read_json,
     write_json_atomic,
 )
+from bundle_meta import add_bundle_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -284,6 +285,11 @@ def main() -> int:
     end = now.date()
     start = parse_config_date(str(config.get("history", {}).get("start_date")), "history.start_date")
     checked_at = now.isoformat()
+    prior_output = read_json(OUTPUT_PATH, {})
+    prior_records = prior_output.get("records", []) if isinstance(prior_output, dict) and isinstance(prior_output.get("records"), list) else []
+    prior_status = read_json(STATUS_PATH, {})
+    prior_sources = prior_status.get("sources") if isinstance(prior_status, dict) else {}
+    stale_types: set[str] = set()
     source_status: dict[str, dict] = {}
 
     try:
@@ -293,7 +299,12 @@ def main() -> int:
     except SourceError as exc:
         fred_events = []
         source = config["sources"]["fred_releases"]
-        source_status["fred_history"] = make_source_status(name=source["name"], url=source["url"], state="unavailable", checked_at=checked_at, detail=str(exc), mode="unavailable")
+        stale_types.update({"nfp", "cpi", "ppi"})
+        previous = prior_sources.get("fred_history", {}) if isinstance(prior_sources, dict) else {}
+        retained = any(item.get("release_type") in stale_types for item in prior_records if isinstance(item, dict))
+        source_status["fred_history"] = make_source_status(name=source["name"], url=source["url"], state="stale" if retained else "unavailable", checked_at=checked_at, detail=f"{exc}. {'Prior historical reactions were retained.' if retained else 'No prior historical reactions are available.'}", mode="stale" if retained else "unavailable")
+        source_status["fred_history"]["failure_reason"] = str(exc)
+        source_status["fred_history"]["last_successful_retrieval"] = previous.get("last_checked") or prior_output.get("generated_at")
 
     try:
         fomc_events, fomc_info = historical_fomc_events(config, start, end)
@@ -302,9 +313,22 @@ def main() -> int:
     except SourceError as exc:
         fomc_events = []
         source = config["sources"]["federal_reserve_fomc"]
-        source_status["fomc_history"] = make_source_status(name=source["name"], url=source["url"], state="unavailable", checked_at=checked_at, detail=str(exc), mode="unavailable")
+        stale_types.add("fomc")
+        previous = prior_sources.get("fomc_history", {}) if isinstance(prior_sources, dict) else {}
+        retained = any(item.get("release_type") == "fomc" for item in prior_records if isinstance(item, dict))
+        source_status["fomc_history"] = make_source_status(name=source["name"], url=source["url"], state="stale" if retained else "unavailable", checked_at=checked_at, detail=f"{exc}. {'Prior historical reactions were retained.' if retained else 'No prior historical reactions are available.'}", mode="stale" if retained else "unavailable")
+        source_status["fomc_history"]["failure_reason"] = str(exc)
+        source_status["fomc_history"]["last_successful_retrieval"] = previous.get("last_checked") or prior_output.get("generated_at")
 
-    all_events = sorted(fred_events + fomc_events, key=lambda item: (item["date"], item["time_et"], item["release_type"]))
+    all_events = sorted(
+        (event for event in fred_events + fomc_events if datetime.fromisoformat(event["times"]["et"]) < now),
+        key=lambda item: (item["date"], item["time_et"], item["release_type"]),
+    )
+    if not all_events and prior_records:
+        merged_sources = {**(prior_sources if isinstance(prior_sources, dict) else {}), **source_status}
+        write_json_atomic(STATUS_PATH, add_bundle_metadata({"schema_version": 1, "generated_at": checked_at, "sources": merged_sources}))
+        print(json.dumps({"generated_at": checked_at, "records": len(prior_records), "retained": True, "reason": "No fresh historical release events; prior reactions retained.", "sources": source_status}, indent=2))
+        return 0
     if not all_events:
         print("No historical release events were available; no reaction database was written.", file=sys.stderr)
         return 1
@@ -326,15 +350,26 @@ def main() -> int:
             "hourly_rows": 0,
             "daily_rows": 0,
         }
-        source_status["gold_price_hourly"] = make_source_status(name=config["gold_price"]["provider"], url=config["gold_price"]["source_url"], state="unavailable", checked_at=checked_at, detail=f"Hourly data unavailable: {exc}", mode="unavailable")
-        source_status["gold_price_daily"] = make_source_status(name=config["gold_price"]["provider"], url=config["gold_price"]["source_url"], state="unavailable", checked_at=checked_at, detail=f"Daily data unavailable: {exc}", mode="unavailable")
+        for key, label in (("gold_price_hourly", "Hourly"), ("gold_price_daily", "Daily")):
+            previous = prior_sources.get(key, {}) if isinstance(prior_sources, dict) else {}
+            retained = bool(prior_records)
+            source_status[key] = make_source_status(name=config["gold_price"]["provider"], url=config["gold_price"]["source_url"], state="stale" if retained else "unavailable", checked_at=checked_at, detail=f"{label} data unavailable: {exc}. {'Prior historical reactions were retained.' if retained else 'No prior historical reactions are available.'}", mode="stale" if retained else "unavailable")
+            source_status[key]["failure_reason"] = str(exc)
+            source_status[key]["last_successful_retrieval"] = previous.get("last_checked") or prior_output.get("generated_at")
+        if prior_records:
+            merged_sources = {**(prior_sources if isinstance(prior_sources, dict) else {}), **source_status}
+            write_json_atomic(STATUS_PATH, add_bundle_metadata({"schema_version": 1, "generated_at": checked_at, "sources": merged_sources}))
+            print(json.dumps({"generated_at": checked_at, "records": len(prior_records), "retained": True, "reason": "Gold refresh failed; prior reactions retained.", "sources": source_status}, indent=2))
+            return 0
 
-    records = [make_record(event, hourly, daily, gold_manifest) for event in all_events]
+    records = [make_record(event, hourly, daily, gold_manifest) for event in all_events if event.get("release_type") not in stale_types]
+    existing_ids = {record.get("event_id") for record in records}
+    records.extend(item for item in prior_records if isinstance(item, dict) and item.get("release_type") in stale_types and item.get("event_id") not in existing_ids)
     measures = Counter(record["price_reaction"]["measure"] for record in records)
     by_type = Counter(record["release_type"] for record in records)
     source_status["historical_reactions"] = make_source_status(name="Historical reaction database", url="data/historical_reactions.json", state="ok" if any(value > 0 for key, value in measures.items() if key != "unavailable") else "unavailable", checked_at=checked_at, detail=f"Built {len(records)} records across all configured release types using explicit measure labels.", records=len(records), mode="phase2")
 
-    output = {
+    output = add_bundle_metadata({
         "schema_version": 1,
         "generated_at": checked_at,
         "history_window": {"start_date": start.isoformat(), "end_date": end.isoformat()},
@@ -346,13 +381,11 @@ def main() -> int:
         },
         "summary": {"records": len(records), "by_release_type": dict(by_type), "by_measure": dict(measures)},
         "records": records,
-    }
+    })
     write_json_atomic(OUTPUT_PATH, output)
 
-    prior_status = read_json(STATUS_PATH, {})
-    prior_sources = prior_status.get("sources") if isinstance(prior_status, dict) else {}
     merged_sources = {**(prior_sources if isinstance(prior_sources, dict) else {}), **source_status}
-    write_json_atomic(STATUS_PATH, {"schema_version": 1, "generated_at": checked_at, "sources": merged_sources})
+    write_json_atomic(STATUS_PATH, add_bundle_metadata({"schema_version": 1, "generated_at": checked_at, "sources": merged_sources}))
     print(json.dumps({"generated_at": checked_at, "records": len(records), "by_release_type": dict(by_type), "by_measure": dict(measures), "sources": source_status}, indent=2))
     return 0
 

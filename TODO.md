@@ -1,4 +1,6 @@
-# Gold Macro Signal — Phase 1 Outcomes
+# Gold Macro Signal — Task 1 / Correctness Fixes
+
+Current status: Phases 1–4 and final hardening are complete; Task 2 is under audit; Tasks 3 and 4 are not started.
 
 ## Phase 1 — Repository setup and calendar health
 
@@ -66,3 +68,16 @@
 - [x] Enforce walk-forward historical contexts using only chronologically prior cases, while upcoming contexts use completed historical cases; report in-sample and walk-forward out-of-sample validation separately.
 - [x] Report calibration buckets and explicit limitations: GC=F is a futures proxy, FRED vintages are not licensed real-time consensus, approximate p-values are not guarantees, and small samples/regime shifts can make reliability unstable.
 - [x] Run Task 2 from both the daily refresh workflow and the lock-window workflow, include generated confidence data in the static build, and show confidence-engine health on Status.
+
+## Task 3 — FOMC and PPI signal diagnosis and indicator coverage
+
+- [ ] Diagnose every UNSURE reason by release type before changing any thresholds.
+- [ ] Verify the fixed FRED indicator coverage and document the deterministic FOMC statement-tone method.
+- [ ] Add separate daily history where the primary hourly measure is underpowered, without blending measures.
+
+## Task 4 — additional features
+
+- [ ] Add official actual/previous data and honest forecast-unavailable states.
+- [ ] Add separate hourly/daily gold reaction statistics and first-60-minute OHLC excursions.
+- [ ] Verify and integrate DGS10 only with documented rationale and correlation treatment.
+- [ ] Add a base-path-safe PWA manifest, service worker, offline banner, and stale-data behavior.

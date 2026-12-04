@@ -15,6 +15,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from bundle_meta import add_bundle_metadata
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 CONFIG_PATH = DATA / "release_config.json"
@@ -372,20 +374,20 @@ def main() -> int:
             unique_events[key] = event
     merged_events = sorted(unique_events.values(), key=lambda item: (item.get("date", ""), item.get("time_et", ""), item.get("release_type", "")))
     source_status["calendar_coverage"] = coverage_status(config, merged_events, today, checked_at)
-    calendar = {
+    calendar = add_bundle_metadata({
         "schema_version": 1,
         "generated_at": checked_at,
         "events": merged_events,
         "source_status": source_status,
-    }
+    })
     prior_status = read_json(STATUS_PATH, {})
     prior_sources = prior_status.get("sources") if isinstance(prior_status, dict) else {}
     retained_sources = {key: value for key, value in prior_sources.items() if key not in {"fred_releases", "bls_schedules", "federal_reserve_fomc", "calendar_coverage"}} if isinstance(prior_sources, dict) else {}
-    status = {
+    status = add_bundle_metadata({
         "schema_version": 1,
         "generated_at": checked_at,
         "sources": {**retained_sources, **source_status},
-    }
+    })
     write_json_atomic(CALENDAR_PATH, calendar)
     write_json_atomic(STATUS_PATH, status)
     print(json.dumps({"generated_at": checked_at, "events": len(merged_events), "sources": source_status}, indent=2))

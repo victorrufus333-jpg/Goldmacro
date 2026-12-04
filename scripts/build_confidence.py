@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from update_calendar import read_json, write_json_atomic
+from bundle_meta import add_bundle_metadata, bundle_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -241,6 +242,7 @@ def main() -> int:
     upcoming = [item for item in signals.get("records", []) if isinstance(item, dict) and item.get("mode") != "historical_reconstruction"]
     rule_map = series_rule_map(config)
     generated_at = datetime.now(timezone.utc).isoformat()
+    bundle = {key: signals.get(key) for key in ("bundle_generated_at", "bundle_run_id") if signals.get(key)} or bundle_metadata()
     contexts: dict[str, dict] = {}
     in_sample_contexts: dict[str, dict] = {}
     for record in sorted(historical, key=lambda item: str(item.get("release_date", ""))):
@@ -256,6 +258,7 @@ def main() -> int:
         updated_records.append(updated)
     updated_signals = dict(signals)
     updated_signals["generated_at"] = generated_at
+    updated_signals.update(bundle)
     updated_signals["confidence_version"] = config["confidence"]["version"]
     updated_signals["records"] = updated_records
     write_json_atomic(SIGNALS_PATH, updated_signals)
@@ -270,6 +273,7 @@ def main() -> int:
         updated_history_records.append(updated)
     updated_history = dict(history)
     updated_history["generated_at"] = generated_at
+    updated_history.update(bundle)
     updated_history["confidence_version"] = config["confidence"]["version"]
     updated_history["records"] = updated_history_records
     write_json_atomic(HISTORY_PATH, updated_history)
@@ -279,7 +283,7 @@ def main() -> int:
         enriched_rule = dict(rule)
         enriched_rule["_minimum_reliability_N"] = config["confidence"]["minimum_reliability_N"]
         reliability_table.append(reliability(historical, release_type, series_id, enriched_rule, rule_map))
-    confidence_output = {
+    confidence_output = add_bundle_metadata({
         "schema_version": 1,
         "generated_at": generated_at,
         "method": "Point-in-time confidence engine using historical FRED-vintage votes and the existing post-release GC=F reaction measure.",
@@ -291,14 +295,14 @@ def main() -> int:
             "calibration": calibration(historical, contexts),
         },
         "records": contexts,
-    }
+    }, bundle)
     write_json_atomic(CONFIDENCE_PATH, confidence_output)
 
     status = read_json(STATUS_PATH, {})
     prior_sources = status.get("sources") if isinstance(status, dict) else {}
     sources = dict(prior_sources) if isinstance(prior_sources, dict) else {}
     sources["confidence_engine"] = {"name": "Confidence and conviction engine", "url": "data/confidence.json", "state": "ok" if contexts else "unavailable", "last_checked": generated_at, "records": len(contexts), "detail": f"Built confidence contexts for {len(contexts)} signals with reliability, similar-case, walk-forward, and calibration outputs.", "mode": "task2"}
-    write_json_atomic(STATUS_PATH, {"schema_version": 1, "generated_at": generated_at, "sources": sources})
+    write_json_atomic(STATUS_PATH, add_bundle_metadata({"schema_version": 1, "generated_at": generated_at, "sources": sources}, bundle))
     print(json.dumps({"generated_at": generated_at, "historical": len(historical), "upcoming": len(upcoming), "contexts": len(contexts), "in_sample": confidence_output["validation"]["in_sample"], "walk_forward": confidence_output["validation"]["walk_forward_out_of_sample"]}, indent=2))
     return 0
 

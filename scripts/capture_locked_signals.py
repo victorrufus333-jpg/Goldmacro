@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from update_calendar import read_json, write_json_atomic
+from bundle_meta import add_bundle_metadata, bundle_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -79,14 +80,14 @@ def main() -> int:
         print(json.dumps({"added": 0, "existing": len(existing)}))
         return 0
     records = existing + additions
-    payload = {
+    payload = add_bundle_metadata({
         "schema_version": 1,
         "append_only": True,
         "eligibility": "Only live locked_pre_release snapshots are included; historical reconstructions are excluded.",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "summary": {"records": len(records)},
         "records": records,
-    }
+    })
     write_json_atomic(LOCKED_PATH, payload)
     print(json.dumps({"added": len(additions), "records": len(records)}))
     return 0

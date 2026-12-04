@@ -1,5 +1,7 @@
 # Gold Macro Signal — Task 2 Confidence and Conviction Report
 
+**Current status:** Task 2 is under audit. Task 1 correctness fixes are in progress; Tasks 3 and 4 have not started.
+
 ## Delivered
 
 Task 2 adds `scripts/build_confidence.py` and `data/confidence.json`. The engine reads the existing vintage-aware signal records and post-release GC=F reaction records. It does not fetch a new consensus feed, alter the existing BUY/SELL/UNSURE thresholds, or place trades.
