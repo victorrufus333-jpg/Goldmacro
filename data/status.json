@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T09:21:22.654875+00:00",
+  "generated_at": "2026-12-04T19:52:41.594365+00:00",
   "sources": {
     "fred_history": {
       "name": "FRED release dates API",
@@ -51,7 +51,7 @@
       "name": "FRED indicator observations",
       "url": "https://api.stlouisfed.org/fred/series/observations",
       "state": "ok",
-      "last_checked": "2026-12-04T09:20:25.775749+00:00",
+      "last_checked": "2026-12-04T19:52:35.916928+00:00",
       "records": 2846,
       "detail": "Retrieved 15 of 15 configured indicator series using vintage_dates.",
       "mode": "vintage"
@@ -60,18 +60,18 @@
       "name": "Configurable signal engine",
       "url": "data/signals.json",
       "state": "ok",
-      "last_checked": "2026-12-04T09:20:25.775749+00:00",
-      "records": 89,
-      "detail": "Built 41 historical reconstructions and 48 upcoming signal records.",
+      "last_checked": "2026-12-04T19:52:35.916928+00:00",
+      "records": 88,
+      "detail": "Built 41 historical reconstructions and 47 upcoming signal records.",
       "mode": "phase3"
     },
     "confidence_engine": {
       "name": "Confidence and conviction engine",
       "url": "data/confidence.json",
       "state": "ok",
-      "last_checked": "2026-12-04T09:21:22.654875+00:00",
-      "records": 89,
-      "detail": "Built confidence contexts for 89 signals with reliability, similar-case, walk-forward, and calibration outputs.",
+      "last_checked": "2026-12-04T19:52:41.594365+00:00",
+      "records": 88,
+      "detail": "Built confidence contexts for 88 signals with reliability, similar-case, walk-forward, and calibration outputs.",
       "mode": "task2"
     },
     "fred_releases": {
@@ -111,6 +111,6 @@
       "mode": "automatic_check"
     }
   },
-  "bundle_generated_at": "2026-12-04T09:15:38Z",
-  "bundle_run_id": "task1-14286-20261204T091538Z"
+  "bundle_generated_at": "2026-12-04T19:52:35Z",
+  "bundle_run_id": "47412785247-1"
 }
