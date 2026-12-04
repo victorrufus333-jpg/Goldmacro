@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T09:14:20.516944+00:00",
+  "generated_at": "2026-12-03T15:03:22.183610+00:00",
   "method": "Point-in-time confidence engine using historical FRED-vintage votes and the existing post-release GC=F reaction measure.",
   "limitations": [
     "Spearman p-values use a deterministic large-sample normal approximation; small samples are marked underpowered.",
@@ -3930,7 +3930,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 11,
       "similar_case_N": 2,
-      "similar_case_candidates": 4,
+      "similar_case_candidates": 5,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 1,
       "similar_losses": 1,
@@ -3997,13 +3997,13 @@
         {
           "event_id": "nfp-2026-03-06",
           "release_date": "2026-03-06",
-          "similarity": 1.0,
+          "similarity": 0.75,
           "grade": "LOSS"
         },
         {
           "event_id": "nfp-2026-05-08",
           "release_date": "2026-05-08",
-          "similarity": 0.8,
+          "similarity": 0.6,
           "grade": "WIN"
         },
         {
@@ -4013,8 +4013,14 @@
           "grade": "UNSURE-skipped"
         },
         {
-          "event_id": "nfp-2026-10-02",
-          "release_date": "2026-10-02",
+          "event_id": "nfp-2026-07-02",
+          "release_date": "2026-07-02",
+          "similarity": 0.6,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "nfp-2026-11-06",
+          "release_date": "2026-11-06",
           "similarity": 0.6,
           "grade": "UNSURE-skipped"
         }
@@ -4377,7 +4383,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 11,
       "similar_case_N": 2,
-      "similar_case_candidates": 4,
+      "similar_case_candidates": 5,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 1,
       "similar_losses": 1,
@@ -4444,13 +4450,13 @@
         {
           "event_id": "nfp-2026-03-06",
           "release_date": "2026-03-06",
-          "similarity": 1.0,
+          "similarity": 0.75,
           "grade": "LOSS"
         },
         {
           "event_id": "nfp-2026-05-08",
           "release_date": "2026-05-08",
-          "similarity": 0.8,
+          "similarity": 0.6,
           "grade": "WIN"
         },
         {
@@ -4460,8 +4466,14 @@
           "grade": "UNSURE-skipped"
         },
         {
-          "event_id": "nfp-2026-10-02",
-          "release_date": "2026-10-02",
+          "event_id": "nfp-2026-07-02",
+          "release_date": "2026-07-02",
+          "similarity": 0.6,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "nfp-2026-11-06",
+          "release_date": "2026-11-06",
           "similarity": 0.6,
           "grade": "UNSURE-skipped"
         }
@@ -4824,7 +4836,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 11,
       "similar_case_N": 2,
-      "similar_case_candidates": 4,
+      "similar_case_candidates": 5,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 1,
       "similar_losses": 1,
@@ -4891,13 +4903,13 @@
         {
           "event_id": "nfp-2026-03-06",
           "release_date": "2026-03-06",
-          "similarity": 1.0,
+          "similarity": 0.75,
           "grade": "LOSS"
         },
         {
           "event_id": "nfp-2026-05-08",
           "release_date": "2026-05-08",
-          "similarity": 0.8,
+          "similarity": 0.6,
           "grade": "WIN"
         },
         {
@@ -4907,8 +4919,14 @@
           "grade": "UNSURE-skipped"
         },
         {
-          "event_id": "nfp-2026-10-02",
-          "release_date": "2026-10-02",
+          "event_id": "nfp-2026-07-02",
+          "release_date": "2026-07-02",
+          "similarity": 0.6,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "nfp-2026-11-06",
+          "release_date": "2026-11-06",
           "similarity": 0.6,
           "grade": "UNSURE-skipped"
         }
@@ -5182,7 +5200,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 11,
       "similar_case_N": 2,
-      "similar_case_candidates": 4,
+      "similar_case_candidates": 5,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 1,
       "similar_losses": 1,
@@ -5249,13 +5267,13 @@
         {
           "event_id": "nfp-2026-03-06",
           "release_date": "2026-03-06",
-          "similarity": 1.0,
+          "similarity": 0.75,
           "grade": "LOSS"
         },
         {
           "event_id": "nfp-2026-05-08",
           "release_date": "2026-05-08",
-          "similarity": 0.8,
+          "similarity": 0.6,
           "grade": "WIN"
         },
         {
@@ -5265,8 +5283,14 @@
           "grade": "UNSURE-skipped"
         },
         {
-          "event_id": "nfp-2026-10-02",
-          "release_date": "2026-10-02",
+          "event_id": "nfp-2026-07-02",
+          "release_date": "2026-07-02",
+          "similarity": 0.6,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "nfp-2026-11-06",
+          "release_date": "2026-11-06",
           "similarity": 0.6,
           "grade": "UNSURE-skipped"
         }
@@ -5629,7 +5653,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 11,
       "similar_case_N": 2,
-      "similar_case_candidates": 4,
+      "similar_case_candidates": 5,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 1,
       "similar_losses": 1,
@@ -5696,13 +5720,13 @@
         {
           "event_id": "nfp-2026-03-06",
           "release_date": "2026-03-06",
-          "similarity": 1.0,
+          "similarity": 0.75,
           "grade": "LOSS"
         },
         {
           "event_id": "nfp-2026-05-08",
           "release_date": "2026-05-08",
-          "similarity": 0.8,
+          "similarity": 0.6,
           "grade": "WIN"
         },
         {
@@ -5712,8 +5736,14 @@
           "grade": "UNSURE-skipped"
         },
         {
-          "event_id": "nfp-2026-10-02",
-          "release_date": "2026-10-02",
+          "event_id": "nfp-2026-07-02",
+          "release_date": "2026-07-02",
+          "similarity": 0.6,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "nfp-2026-11-06",
+          "release_date": "2026-11-06",
           "similarity": 0.6,
           "grade": "UNSURE-skipped"
         }
@@ -6076,7 +6106,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 11,
       "similar_case_N": 2,
-      "similar_case_candidates": 4,
+      "similar_case_candidates": 5,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 1,
       "similar_losses": 1,
@@ -6143,13 +6173,13 @@
         {
           "event_id": "nfp-2026-03-06",
           "release_date": "2026-03-06",
-          "similarity": 1.0,
+          "similarity": 0.75,
           "grade": "LOSS"
         },
         {
           "event_id": "nfp-2026-05-08",
           "release_date": "2026-05-08",
-          "similarity": 0.8,
+          "similarity": 0.6,
           "grade": "WIN"
         },
         {
@@ -6159,8 +6189,14 @@
           "grade": "UNSURE-skipped"
         },
         {
-          "event_id": "nfp-2026-10-02",
-          "release_date": "2026-10-02",
+          "event_id": "nfp-2026-07-02",
+          "release_date": "2026-07-02",
+          "similarity": 0.6,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "nfp-2026-11-06",
+          "release_date": "2026-11-06",
           "similarity": 0.6,
           "grade": "UNSURE-skipped"
         }
@@ -6434,7 +6470,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 11,
       "similar_case_N": 2,
-      "similar_case_candidates": 4,
+      "similar_case_candidates": 5,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 1,
       "similar_losses": 1,
@@ -6501,13 +6537,13 @@
         {
           "event_id": "nfp-2026-03-06",
           "release_date": "2026-03-06",
-          "similarity": 1.0,
+          "similarity": 0.75,
           "grade": "LOSS"
         },
         {
           "event_id": "nfp-2026-05-08",
           "release_date": "2026-05-08",
-          "similarity": 0.8,
+          "similarity": 0.6,
           "grade": "WIN"
         },
         {
@@ -6517,8 +6553,14 @@
           "grade": "UNSURE-skipped"
         },
         {
-          "event_id": "nfp-2026-10-02",
-          "release_date": "2026-10-02",
+          "event_id": "nfp-2026-07-02",
+          "release_date": "2026-07-02",
+          "similarity": 0.6,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "nfp-2026-11-06",
+          "release_date": "2026-11-06",
           "similarity": 0.6,
           "grade": "UNSURE-skipped"
         }
@@ -6881,7 +6923,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 11,
       "similar_case_N": 2,
-      "similar_case_candidates": 4,
+      "similar_case_candidates": 5,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 1,
       "similar_losses": 1,
@@ -6948,13 +6990,13 @@
         {
           "event_id": "nfp-2026-03-06",
           "release_date": "2026-03-06",
-          "similarity": 1.0,
+          "similarity": 0.75,
           "grade": "LOSS"
         },
         {
           "event_id": "nfp-2026-05-08",
           "release_date": "2026-05-08",
-          "similarity": 0.8,
+          "similarity": 0.6,
           "grade": "WIN"
         },
         {
@@ -6964,8 +7006,14 @@
           "grade": "UNSURE-skipped"
         },
         {
-          "event_id": "nfp-2026-10-02",
-          "release_date": "2026-10-02",
+          "event_id": "nfp-2026-07-02",
+          "release_date": "2026-07-02",
+          "similarity": 0.6,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "nfp-2026-11-06",
+          "release_date": "2026-11-06",
           "similarity": 0.6,
           "grade": "UNSURE-skipped"
         }
@@ -7328,7 +7376,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 11,
       "similar_case_N": 2,
-      "similar_case_candidates": 4,
+      "similar_case_candidates": 5,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 1,
       "similar_losses": 1,
@@ -7395,13 +7443,13 @@
         {
           "event_id": "nfp-2026-03-06",
           "release_date": "2026-03-06",
-          "similarity": 1.0,
+          "similarity": 0.75,
           "grade": "LOSS"
         },
         {
           "event_id": "nfp-2026-05-08",
           "release_date": "2026-05-08",
-          "similarity": 0.8,
+          "similarity": 0.6,
           "grade": "WIN"
         },
         {
@@ -7411,8 +7459,14 @@
           "grade": "UNSURE-skipped"
         },
         {
-          "event_id": "nfp-2026-10-02",
-          "release_date": "2026-10-02",
+          "event_id": "nfp-2026-07-02",
+          "release_date": "2026-07-02",
+          "similarity": 0.6,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "nfp-2026-11-06",
+          "release_date": "2026-11-06",
           "similarity": 0.6,
           "grade": "UNSURE-skipped"
         }
@@ -7686,7 +7740,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 11,
       "similar_case_N": 2,
-      "similar_case_candidates": 4,
+      "similar_case_candidates": 5,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 1,
       "similar_losses": 1,
@@ -7753,13 +7807,13 @@
         {
           "event_id": "nfp-2026-03-06",
           "release_date": "2026-03-06",
-          "similarity": 1.0,
+          "similarity": 0.75,
           "grade": "LOSS"
         },
         {
           "event_id": "nfp-2026-05-08",
           "release_date": "2026-05-08",
-          "similarity": 0.8,
+          "similarity": 0.6,
           "grade": "WIN"
         },
         {
@@ -7769,8 +7823,14 @@
           "grade": "UNSURE-skipped"
         },
         {
-          "event_id": "nfp-2026-10-02",
-          "release_date": "2026-10-02",
+          "event_id": "nfp-2026-07-02",
+          "release_date": "2026-07-02",
+          "similarity": 0.6,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "nfp-2026-11-06",
+          "release_date": "2026-11-06",
           "similarity": 0.6,
           "grade": "UNSURE-skipped"
         }
@@ -8133,7 +8193,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 11,
       "similar_case_N": 2,
-      "similar_case_candidates": 4,
+      "similar_case_candidates": 5,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 1,
       "similar_losses": 1,
@@ -8200,13 +8260,13 @@
         {
           "event_id": "nfp-2026-03-06",
           "release_date": "2026-03-06",
-          "similarity": 1.0,
+          "similarity": 0.75,
           "grade": "LOSS"
         },
         {
           "event_id": "nfp-2026-05-08",
           "release_date": "2026-05-08",
-          "similarity": 0.8,
+          "similarity": 0.6,
           "grade": "WIN"
         },
         {
@@ -8216,8 +8276,14 @@
           "grade": "UNSURE-skipped"
         },
         {
-          "event_id": "nfp-2026-10-02",
-          "release_date": "2026-10-02",
+          "event_id": "nfp-2026-07-02",
+          "release_date": "2026-07-02",
+          "similarity": 0.6,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "nfp-2026-11-06",
+          "release_date": "2026-11-06",
           "similarity": 0.6,
           "grade": "UNSURE-skipped"
         }
@@ -8580,7 +8646,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 11,
       "similar_case_N": 2,
-      "similar_case_candidates": 4,
+      "similar_case_candidates": 5,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 1,
       "similar_losses": 1,
@@ -8647,13 +8713,13 @@
         {
           "event_id": "nfp-2026-03-06",
           "release_date": "2026-03-06",
-          "similarity": 1.0,
+          "similarity": 0.75,
           "grade": "LOSS"
         },
         {
           "event_id": "nfp-2026-05-08",
           "release_date": "2026-05-08",
-          "similarity": 0.8,
+          "similarity": 0.6,
           "grade": "WIN"
         },
         {
@@ -8663,8 +8729,14 @@
           "grade": "UNSURE-skipped"
         },
         {
-          "event_id": "nfp-2026-10-02",
-          "release_date": "2026-10-02",
+          "event_id": "nfp-2026-07-02",
+          "release_date": "2026-07-02",
+          "similarity": 0.6,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "nfp-2026-11-06",
+          "release_date": "2026-11-06",
           "similarity": 0.6,
           "grade": "UNSURE-skipped"
         }
@@ -9027,7 +9099,7 @@
       "walk_forward_eligible": true,
       "prior_case_N": 11,
       "similar_case_N": 2,
-      "similar_case_candidates": 4,
+      "similar_case_candidates": 5,
       "similar_hit_rate_shrunk": 50.0,
       "similar_wins": 1,
       "similar_losses": 1,
@@ -9094,13 +9166,13 @@
         {
           "event_id": "nfp-2026-03-06",
           "release_date": "2026-03-06",
-          "similarity": 1.0,
+          "similarity": 0.75,
           "grade": "LOSS"
         },
         {
           "event_id": "nfp-2026-05-08",
           "release_date": "2026-05-08",
-          "similarity": 0.8,
+          "similarity": 0.6,
           "grade": "WIN"
         },
         {
@@ -9110,8 +9182,14 @@
           "grade": "UNSURE-skipped"
         },
         {
-          "event_id": "nfp-2026-10-02",
-          "release_date": "2026-10-02",
+          "event_id": "nfp-2026-07-02",
+          "release_date": "2026-07-02",
+          "similarity": 0.6,
+          "grade": "UNSURE-skipped"
+        },
+        {
+          "event_id": "nfp-2026-11-06",
+          "release_date": "2026-11-06",
           "similarity": 0.6,
           "grade": "UNSURE-skipped"
         }
@@ -9377,7 +9455,5 @@
       ],
       "method": "Walk-forward historical cases only for historical records; all completed historical cases for upcoming records. Reliability weights use signed indicator deltas and GC=F reaction returns."
     }
-  },
-  "bundle_generated_at": "2026-12-04T09:08:34Z",
-  "bundle_run_id": "task1-6471-20261204T090834Z"
+  }
 }
