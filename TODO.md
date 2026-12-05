@@ -1,6 +1,6 @@
-# Gold Macro Signal — Task 1 / Correctness Fixes
+# Gold Macro Signal — Task 2 / Confidence-Engine Audit
 
-Current status: Phases 1–4 and final hardening are complete; Task 2 is under audit; Tasks 3 and 4 are not started.
+Current status: Phases 1–4 and final hardening are complete; Task 2 confidence-engine audit is in progress; Tasks 3 and 4 are not started.
 
 ## Phase 1 — Repository setup and calendar health
 
@@ -62,11 +62,12 @@ Current status: Phases 1–4 and final hardening are complete; Task 2 is under a
 
 ## Task 2 — confidence and conviction analytics
 
-- [x] Calculate per-release, per-indicator historical reliability from the configured signed indicator delta and the existing post-release gold reaction, preserving source, sample N, and the approximate p-value method.
-- [x] Convert measured positive reliability into data-derived indicator weights with small-sample shrinkage; do not invent weights when the sample is underpowered.
-- [x] Calculate a confidence percentage from shrunk similar-case outcomes and a conviction percentage from the weighted vote net; expose both on signal and Release Detail records without changing BUY, SELL, or UNSURE rules.
-- [x] Enforce walk-forward historical contexts using only chronologically prior cases, while upcoming contexts use completed historical cases; report in-sample and walk-forward out-of-sample validation separately.
-- [x] Report calibration buckets and explicit limitations: GC=F is a futures proxy, FRED vintages are not licensed real-time consensus, approximate p-values are not guarantees, and small samples/regime shifts can make reliability unstable.
+- [x] Calculate per-release, per-indicator Spearman reliability after joining the existing post-release gold reaction, with sample N, p-value, weight, and explicit treatment status.
+- [x] Feed positive measured correlation weights into the directional score while preserving the original unweighted integer as `vote_strength`; keep the configured thresholds unchanged.
+- [x] Apply the exact p/edge/sufficiency/conviction formula to same-type, same-direction, score-window cases; expose direction, hit rate, conviction, N, and measure on every signal.
+- [x] Enforce point-in-time walk-forward cases and correlation weights; report in-sample and walk-forward validation separately with binomial p-values.
+- [x] Report 0–10 conviction calibration buckets with `too_few_cases` labels and explicit GC=F/FRED/sample-size limitations.
+- [x] Add automated Task 2 test vectors and show their raw output in the Task 2 report.
 - [x] Run Task 2 from both the daily refresh workflow and the lock-window workflow, include generated confidence data in the static build, and show confidence-engine health on Status.
 
 ## Task 3 — FOMC and PPI signal diagnosis and indicator coverage

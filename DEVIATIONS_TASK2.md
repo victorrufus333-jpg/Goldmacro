@@ -1,28 +1,52 @@
 # Gold Macro Signal — Task 2 Confidence and Conviction Report
 
-**Current status:** Task 2 is under audit. Task 1 correctness fixes are in progress; Tasks 3 and 4 have not started.
+**Current status:** Task 2 audit is in progress. Phases 1–4 and final hardening are complete. Tasks 3 and 4 are not started.
 
-## Delivered
+## What the audit found
 
-Task 2 adds `scripts/build_confidence.py` and `data/confidence.json`. The engine reads the existing vintage-aware signal records and post-release GC=F reaction records. It does not fetch a new consensus feed, alter the existing BUY/SELL/UNSURE thresholds, or place trades.
+The earlier Task 2 implementation calculated correlation rows but did not join `data/historical_reactions.json` into the signal records before correlation. As a result, the previous live output showed `N=0` for every indicator. It also used a blended weighted-vote confidence formula rather than the required exact conviction formula, and its correlation weights affected only the displayed evidence rather than the directional score.
 
-For each release type and configured indicator, the engine calculates the Spearman rank relationship between the indicator delta, signed so the configured BUY direction is positive, and the measured post-release GC=F return. It records indicator sample N, rho, an explicitly approximate two-sided p-value, status, and a reliability weight. The weight is positive only when the measured relationship is positive and is shrunk for small N; underpowered rows remain visible and are not presented as validated predictors.
+## What is now corrected
 
-For each historical or upcoming signal, the engine calculates a weighted-vote conviction percentage and a confidence percentage blended from weighted vote support and a shrunk similar-case hit rate. Historical contexts use only chronologically prior cases. Upcoming contexts use completed historical cases. Similar cases require a configured minimum vote-pattern similarity and are capped at the configured top K.
+- `scripts/confidence_core.py` is the shared deterministic calculation layer for Spearman rank correlation, p-values, indicator treatment, directional weighting, and the exact confidence formula.
+- `scripts/build_signals.py` uses correlation-derived directional multipliers before applying the unchanged BUY/SELL thresholds. The previous unweighted integer is retained as `vote_strength`.
+- Positive validated relationships receive a positive correlation weight. A validated but non-positive relationship is explicitly labeled `no_demonstrated_positive_relationship` and uses a zero correlation weight with neutral multiplier `1.0`. Underpowered rows are labeled `unvalidated` and also use the documented neutral default multiplier `1.0`.
+- `scripts/build_confidence.py` joins each historical signal to its official generated GC=F reaction before calculating correlations.
+- Similar cases are restricted to the same release type, same BUY/SELL direction, and model score within the configured score range.
+- The exact formula is now emitted for every signal, including UNSURE:
+  - `p = (wins + 5) / (N + 10)`
+  - `edge = max(0, p - 0.5) x 200`
+  - `sufficiency = min(1, N / 20)`
+  - `conviction = edge x sufficiency`
+- Release Detail now shows direction, conviction, hit rate, N, win measure, and the full per-release correlation table.
+- Track Record and Methodology show the walk-forward hit rate, N, binomial p-value versus 50%, and the plain-language chance conclusion.
+- Calibration is emitted in 0–10 conviction buckets with `too_few_cases` labels when N is below the configured minimum.
 
-## Live run evidence
+## Current live evidence
 
-The live run generated confidence contexts for 40 historical reconstructions and 13 upcoming signals, covering 17 release-indicator rule pairs.
+The corrected bundle generated 42 historical reconstructions and 47 upcoming candidates, with 89 confidence contexts. It contains 17 correlation rows. All 17 have enough observations for a measured sample; positive rows receive positive weights, while non-positive rows remain visibly labeled and receive zero correlation weight.
 
-- In-sample directional validation: N 22, wins 9, losses 13, observed win rate 40.91%.
-- Walk-forward out-of-sample validation: eligible records 40; directional N 22, wins 9, losses 13, observed win rate 40.91%; 18 eligible cases were skipped because they were UNSURE or lacked a directional grade.
-- Calibration buckets were emitted for 0–39, 40–59, 60–74, 75–89, and 90–100 confidence percentages. Most observed cases fall in the 40–59 bucket; the current sample is too small to claim calibrated probabilities.
-- Status now includes `confidence_engine` with the generated record count and last-checked time.
+The current directional validation is:
+
+- In-sample: N 23, wins 8, losses 15, hit rate 34.78%, binomial p-value 0.21004.
+- Walk-forward out-of-sample: N 23, wins 8, losses 15, hit rate 34.78%, binomial p-value 0.21004.
+- Both summaries are identical because the same historical BUY/SELL grades and eligibility set produce the same aggregate outcomes. The underlying contexts are not identical: 17 historical records have different in-sample versus walk-forward case/weight contexts. Walk-forward uses only releases strictly earlier than each release for both similar cases and correlation weights.
+- Plain-language result: **No demonstrated edge yet at this sample size.**
+
+Current signal counts are BUY 33, SELL 3, and UNSURE 53. These counts result from the existing thresholds and the corrected weighted score; no threshold was loosened.
+
+## Test vectors
+
+`tests/test_confidence_engine.py` passes all required vectors:
+
+- wins=15, N=20: p=66.67%, conviction=33.33%.
+- wins=6, N=8: p=61.11%, conviction=8.89%.
+- wins=3, N=5: p=53.33%, conviction=1.67%, an underpowered near-zero conviction result.
 
 ## Automation and hosting
 
-The daily GitHub Action now runs the confidence engine after signal generation and commits `data/confidence.json` when generated data changes. The lock-window Action also runs the engine so a captured live lock has confidence fields. The GitHub Pages deployment Action rebuilds `dist/` after every main-branch push. The confirmed public host is `https://victorrufus333-jpg.github.io/Goldmacro/`.
+The daily GitHub Action and lock-window Action run the signal and confidence pipeline. The generated files carry one shared bundle timestamp and run ID. The confirmed public host is `https://victorrufus333-jpg.github.io/Goldmacro/`.
 
-## Honest limitations
+## Limitations and deviations
 
-The p-values use a deterministic large-sample normal approximation and are not exact permutation p-values. The historical sample is small and spans limited regimes, so reliability can change materially as new releases arrive. FRED vintage observations are not a licensed real-time consensus feed. Gold is measured with the free `GC=F` COMEX futures front-month proxy, not spot XAUUSD. Confidence is evidence strength, not a probability guarantee or financial advice. The immutable public ledger remains separate and is not backfilled with reconstructed history.
+Spearman p-values use a deterministic large-sample normal approximation because no scientific Python dependency is installed; they are not exact permutation p-values. The sample remains small and regime-sensitive. FRED vintages are not a licensed real-time consensus feed. Gold is measured with the free `GC=F` COMEX futures front-month proxy, not spot XAUUSD. **Estimated from historical data. Not a guarantee.** The immutable public ledger remains separate and is not backfilled with reconstructed history.

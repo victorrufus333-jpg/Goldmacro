@@ -1,6 +1,6 @@
 # Gold Macro Signal
 
-A free, calendar-driven research site for US macro releases that may matter to gold. Current status: **Task 1 / correctness fixes**. Phases 1–4 and final hardening are complete; Task 2 is under audit; Tasks 3 and 4 are not started. Missing or underpowered data remains UNSURE.
+A free, calendar-driven research site for US macro releases that may matter to gold. Current status: **Task 2 / confidence-engine audit in progress**. Phases 1–4 and final hardening are complete; Tasks 3 and 4 are not started. Missing or underpowered data remains UNSURE.
 
 ## What Phase 1 and Phase 2 do
 
@@ -20,7 +20,7 @@ Phase 4 adds **Track Record** and **Release Detail** views. Only a signal captur
 
 Final hardening adds the **Methodology** page and Track Record filters for all, NFP, CPI, PPI, and FOMC. The live ledger and reconstructed research archive are deliberately separate. Every generated JSON file carries a shared `bundle_generated_at` and `bundle_run_id` when produced by one workflow run.
 
-Task 2 adds `data/confidence.json` through `scripts/build_confidence.py`. It reports indicator reliability, sample N, approximate Spearman p-values, data-derived weights, similar-case hit rates, confidence percentage, conviction percentage, in-sample validation, walk-forward out-of-sample validation, and calibration buckets. Historical confidence contexts use only earlier release cases; upcoming contexts use completed historical cases. These are evidence-strength measures, not guaranteed probabilities, and do not alter the BUY/SELL/UNSURE decision rules.
+Task 2 adds `data/confidence.json` through `scripts/build_confidence.py` and shares calculations with `scripts/build_signals.py`. Positive correlation-derived weights feed the directional score; the original unweighted integer remains as `vote_strength`. Non-positive relationships and underpowered indicators are labeled explicitly and use a neutral multiplier of 1.0. Similar cases use the same release type, same direction, and configured model-score range. The exact formula is `p=(wins+5)/(N+10)`, `edge=max(0,p-0.5)x200`, `sufficiency=min(1,N/20)`, and `conviction=edgexsufficiency`. Release Detail shows direction, conviction, hit rate, N, win measure, and the correlation table. Historical walk-forward contexts use only earlier releases for outcomes and weights. These are estimated from historical data, not guarantees.
 
 ## Owner setup from a phone
 

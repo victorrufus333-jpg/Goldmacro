@@ -35,6 +35,7 @@ jobs:
         run: |
           before=$(python3 -c 'import json; print(len(json.load(open("data/locked_signals.json"))["records"]))')
           python3 scripts/build_signals.py
+          python3 tests/test_confidence_engine.py
           python3 scripts/build_confidence.py
           python3 scripts/capture_locked_signals.py
           after=$(python3 -c 'import json; print(len(json.load(open("data/locked_signals.json"))["records"]))')

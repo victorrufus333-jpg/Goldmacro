@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 
 from update_calendar import SourceError, fetch_json, read_json, write_json_atomic
 from bundle_meta import add_bundle_metadata, bundle_metadata
+from confidence_core import directional_score, reliability_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -148,7 +149,7 @@ def score_indicator(rule: dict, series_values: list[tuple[date, float]], cutoff:
     return base
 
 
-def evaluate_event(event: dict, config: dict, series_cache: dict[str, dict[date, list[tuple[date, float]]]], today: date, now: datetime, mode: str) -> dict:
+def evaluate_event(event: dict, config: dict, series_cache: dict[str, dict[date, list[tuple[date, float]]]], today: date, now: datetime, mode: str, prior_records: list[dict]) -> dict:
     engine = config["signal_engine"]
     release_type = event["release_type"]
     rules = engine["rules"].get(release_type, [])
@@ -182,7 +183,12 @@ def evaluate_event(event: dict, config: dict, series_cache: dict[str, dict[date,
 
     numeric_votes = [item["vote"] for item in indicators if isinstance(item.get("vote"), int)]
     missing = len(indicators) - len(numeric_votes)
-    score = sum(numeric_votes)
+    score_record = {"release_type": release_type, "leading_indicators": indicators}
+    rule_map = {(release_type, rule["series_id"]): rule for rule in rules}
+    reliability = reliability_rows(prior_records, release_type, rules, rule_map, int(config["confidence"]["minimum_reliability_N"]))
+    weights = {item["series_id"]: item for item in reliability}
+    weighted_score, vote_strength = directional_score(score_record, weights)
+    score = weighted_score
     minimum_votes = int(engine["score"]["minimum_votes"])
     maximum_missing_fraction = float(engine["score"]["maximum_missing_fraction"])
     missing_fraction = missing / len(indicators) if indicators else 1.0
@@ -199,9 +205,9 @@ def evaluate_event(event: dict, config: dict, series_cache: dict[str, dict[date,
         signal = "SELL"
     else:
         signal = "UNSURE"
-        reasons.append(f"Score {score} did not clear BUY {engine['score']['buy_min']} or SELL {engine['score']['sell_max']}.")
+        reasons.append(f"Weighted score {score:.3f} did not clear BUY {engine['score']['buy_min']} or SELL {engine['score']['sell_max']}.")
     if not reasons:
-        reasons.append(f"Score {score} cleared the configured threshold with {len(numeric_votes)} usable votes.")
+        reasons.append(f"Weighted score {score:.3f} cleared the configured threshold with {len(numeric_votes)} usable votes.")
 
     release_dt = event_datetime(event)
     lock_minutes = int(engine["lock"]["minutes_before_release"])
@@ -231,7 +237,9 @@ def evaluate_event(event: dict, config: dict, series_cache: dict[str, dict[date,
         "data_vintage": cutoff.isoformat(),
         "indicator_source": "FRED series observations with vintage_dates",
         "leading_indicators": indicators,
-        "model_score": score if numeric_votes else None,
+        "model_score": round(score, 6) if numeric_votes else None,
+        "vote_strength": vote_strength if numeric_votes else None,
+        "correlation_weights": reliability,
         "signal": signal,
         "signal_locked": locked,
         "lock_state": lock_state,
@@ -352,8 +360,11 @@ def main() -> int:
             source_errors[series_id] = str(exc)
             series_cache[series_id] = {}
 
-    historical_signals = [evaluate_event(event, config, series_cache, today, checked_at, "historical") for event in historical_events]
-    upcoming_signals = [evaluate_event(event, config, series_cache, today, checked_at, "upcoming") for event in upcoming_events]
+    historical_signals = [
+        evaluate_event(event, config, series_cache, today, checked_at, "historical", [record for record in historical_records if str(record.get("release_date", "")) < event["date"]])
+        for event in historical_events
+    ]
+    upcoming_signals = [evaluate_event(event, config, series_cache, today, checked_at, "upcoming", historical_records) for event in upcoming_events]
     history_by_id = {record["event_id"]: record for record in historical_records}
     for item in historical_signals:
         grade, reason = grade_signal(item["signal"], history_by_id[item["event_id"]].get("price_reaction", {}).get("direction"))

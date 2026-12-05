@@ -43,6 +43,9 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python3 scripts/build_signals.py
 
+      - name: Test Task 2 confidence vectors
+        run: python3 tests/test_confidence_engine.py
+
       - name: Build Task 2 confidence and conviction
         run: python3 scripts/build_confidence.py
 

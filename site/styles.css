@@ -74,6 +74,15 @@ h2 { margin-bottom: 0; font-size: 20px; letter-spacing: -.03em; }
 .signal-callout span { color: var(--muted); font: 11px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
 .confidence-strip { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font: 10px var(--mono); letter-spacing: .05em; }
 .confidence-strip strong { color: var(--gold); font-weight: 500; }
+.confidence-evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.confidence-evidence div { border: 1px solid var(--line); padding: 10px; background: rgba(255,255,255,.02); }
+.confidence-evidence span, .evidence-table th { display: block; color: var(--muted); font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.confidence-evidence strong { display: block; margin-top: 5px; color: var(--gold); font: 15px var(--mono); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+.evidence-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 12px; }
+.evidence-table th, .evidence-table td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.evidence-table td { color: var(--text); font-family: var(--mono); }
+.evidence-table td small { display: block; margin-top: 4px; color: var(--muted); font: 10px var(--sans); }
 .signal-callout.buy strong, .signal-pill.buy { color: var(--mint); }.signal-callout.sell strong, .signal-pill.sell { color: var(--red); }.signal-callout.unsure strong, .signal-pill.unsure { color: var(--muted); }
 .signal-pill { display: inline-block; width: fit-content; margin-top: 9px; padding: 4px 6px; border: 1px solid currentColor; font: 10px var(--mono); letter-spacing: .08em; }
 .signal-state { color: var(--muted-2); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .04em; }

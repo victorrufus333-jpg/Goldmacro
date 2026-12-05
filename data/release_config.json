@@ -112,14 +112,14 @@
     }
   },
   "confidence": {
-    "version": 1,
+    "version": 2,
     "minimum_reliability_N": 5,
     "similar_case_top_k": 10,
-    "similar_case_min_similarity": 0.5,
-    "prior_strength": 4,
+    "similar_case_score_range": 1,
+    "calibration_min_cases": 5,
     "confidence_floor": 0,
     "confidence_ceiling": 100,
-    "p_value_note": "Spearman p-values use a deterministic large-sample normal approximation; small samples are marked underpowered.",
+    "p_value_note": "Spearman p-values use a deterministic large-sample normal approximation; small samples are marked unvalidated.",
     "walk_forward": {
       "minimum_prior_cases": 3,
       "outcome_horizon": "existing post-release reaction measure"

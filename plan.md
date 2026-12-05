@@ -99,7 +99,7 @@ The client adds a Methodology page and Track Record filters for all release type
 
 ## Task 2 extension — confidence and conviction
 
-Task 2 adds `scripts/build_confidence.py` and `data/confidence.json`. It calculates per-release, per-indicator Spearman rank reliability between the configured signed indicator delta and the post-release GC=F reaction, reports sample N and an explicitly approximate p-value, and converts only positive measured relationships into data-derived weights with small-sample shrinkage. For each signal it calculates a weighted vote conviction percentage and a shrunk similar-case hit rate. Historical record contexts use only chronologically prior cases; upcoming contexts use completed historical cases. The output also reports in-sample validation, walk-forward out-of-sample validation, and confidence calibration buckets. The engine never changes BUY/SELL/UNSURE rules and labels confidence as evidence strength, not a probability guarantee.
+Task 2 / confidence-engine audit is in progress. `scripts/confidence_core.py` is shared by `build_signals.py` and `build_confidence.py`. Historical reaction records are joined before correlation research. Positive measured relationships feed the directional score; non-positive and underpowered rows are labeled and use neutral multiplier 1.0. Similar cases are same release type, same BUY/SELL direction, and within the configured score range. The exact formula is `p=(wins+5)/(N+10)`, `edge=max(0,p-0.5)x200`, `sufficiency=min(1,N/20)`, and `conviction=edgexsufficiency`. The output reports in-sample and walk-forward validation separately, binomial tests versus 50%, and conviction calibration buckets. Thresholds remain unchanged. Tasks 3 and 4 have not started.
 
 ## Task 3 and Task 4 boundary
 
