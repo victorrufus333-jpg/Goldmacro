@@ -10,20 +10,22 @@ const SOURCE_LABELS = {
   gold_price_daily: "Yahoo daily",
   historical_reactions: "Reaction database",
   fred_indicators: "FRED indicators",
+  fomc_tone: "FOMC tone terms",
   signal_engine: "Signal engine",
   confidence_engine: "Confidence engine",
 };
 const SOURCE_URLS = {
-  fred_releases: "https://api.stlouisfed.org/fred/releases/dates",
+  fred_releases: "https://api.stlouisfed.org/fred/release/dates",
   bls_schedules: "https://www.bls.gov/schedule/news_release/",
   federal_reserve_fomc: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
   calendar_coverage: "https://www.bls.gov/schedule/news_release/",
-  fred_history: "https://api.stlouisfed.org/fred/releases/dates",
+  fred_history: "https://api.stlouisfed.org/fred/release/dates",
   fomc_history: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
   gold_price_hourly: "https://finance.yahoo.com/quote/GC=F/history",
   gold_price_daily: "https://finance.yahoo.com/quote/GC=F/history",
   historical_reactions: "./data/historical_reactions.json",
   fred_indicators: "https://api.stlouisfed.org/fred/series/observations",
+  fomc_tone: "./data/fomc_tone_terms.json",
   signal_engine: "./data/signals.json",
   confidence_engine: "./data/confidence.json",
 };
@@ -83,7 +85,7 @@ function nav(view) {
 }
 
 function phaseNotice() {
-  return `<aside class="phase-notice"><span class="phase-number">02</span><div><strong>Task 2 / confidence-engine audit</strong><p>Phases 1–4 and final hardening are complete. Task 2 audit is in progress; Tasks 3 and 4 are not started. Signals use the GC=F COMEX gold-futures proxy, not spot XAUUSD.</p></div><span class="notice-mark">/ /</span></aside>`;
+  return `<aside class="phase-notice"><span class="phase-number">03</span><div><strong>Task 3 / FOMC + PPI signal diagnosis</strong><p>Phases 1–4 and final hardening are complete. Task 3 is in progress; Task 4 is not started. Signals use the GC=F COMEX gold-futures proxy, not spot XAUUSD.</p></div><span class="notice-mark">/ /</span></aside>`;
 }
 
 function sourceSummary() {
@@ -168,7 +170,7 @@ function calendarView() {
 }
 
 function statusView() {
-  const sourceKeys = ["fred_releases", "bls_schedules", "federal_reserve_fomc", "calendar_coverage", "fred_history", "fomc_history", "gold_price_hourly", "gold_price_daily", "historical_reactions", "fred_indicators", "signal_engine", "confidence_engine"];
+  const sourceKeys = ["fred_releases", "bls_schedules", "federal_reserve_fomc", "calendar_coverage", "fred_history", "fomc_history", "gold_price_hourly", "gold_price_daily", "historical_reactions", "fred_indicators", "fomc_tone", "signal_engine", "confidence_engine"];
   return `${nav("status")}<section class="page-heading"><p class="eyebrow">DATA PROVENANCE</p><h1>Status</h1><p>Health is reported per source. Stale means the last known data was kept after a failed refresh; unavailable means no verified records exist.</p></section><div class="status-grid">${sourceKeys.map((key) => {
     const item = status.sources?.[key] || { name: SOURCE_LABELS[key], state: "unavailable", detail: "No status has been recorded yet.", records: 0 };
     const sourceUrl = item.url || SOURCE_URLS[key];
@@ -191,6 +193,37 @@ function historyById(id) {
 function confidenceSummary(confidenceData) {
   if (!confidenceData) return `<div class="empty-panel">No confidence context is available. Direction remains UNSURE.</div>`;
   return `<div class="confidence-evidence"><div><span>DIRECTION</span><strong>${esc(confidenceData.direction || "UNSURE")}</strong></div><div><span>CONVICTION</span><strong>${Number(confidenceData.conviction_pct ?? 0).toFixed(1)}%</strong></div><div><span>HIT RATE p</span><strong>${Number(confidenceData.hit_rate_pct ?? confidenceData.confidence_pct ?? 0).toFixed(1)}%</strong></div><div><span>N</span><strong>${esc(confidenceData.similar_case_N ?? 0)}</strong></div><div><span>MEASURE</span><strong>${esc(confidenceData.win_measure || "not graded")}</strong></div></div><p class="detail-copy">Estimated from historical data. Not a guarantee. ${esc(confidenceData.method || "")}</p>`;
+}
+
+function task3Breakdown() {
+  const rows = (signals.records || []).reduce((all, item) => {
+    const type = item.release_type;
+    if (!all[type]) all[type] = { total: 0, BUY: 0, SELL: 0, UNSURE: 0, neutral: 0, votes: 0, missing: 0, nBelow8: 0, band: 0 };
+    const row = all[type];
+    row.total += 1;
+    row[item.signal] = (row[item.signal] || 0) + 1;
+    row.votes += Number(item.available_votes || 0);
+    row.missing += Number(item.missing_indicators || 0);
+    if (item.signal === "UNSURE") {
+      if (Number(item.available_votes || 0) < 3) row.votesCause = (row.votesCause || 0) + 1;
+      else if (Number(item.missing_fraction || 0) > 0.4) row.missingCause = (row.missingCause || 0) + 1;
+      else if (Number(item.model_score) > -2 && Number(item.model_score) < 2) row.neutral += 1;
+    }
+    const n = Number(item.confidence?.prior_case_N || 0);
+    const hit = Number(item.confidence?.similar_hit_rate_shrunk);
+    if (n < 8) row.nBelow8 += 1;
+    if (Number.isFinite(hit) && hit >= 45 && hit <= 55) row.band += 1;
+    return all;
+  }, {});
+  return RELEASE_ORDER.map((type) => {
+    const row = rows[type] || { total: 0, BUY: 0, SELL: 0, UNSURE: 0, neutral: 0, votesCause: 0, missingCause: 0, nBelow8: 0, band: 0, votes: 0 };
+    const avgVotes = row.total ? (row.votes / row.total).toFixed(1) : "—";
+    return `<tr><td>${esc(type.toUpperCase())}</td><td>${row.BUY}</td><td>${row.SELL}</td><td>${row.UNSURE}</td><td>${row.votesCause || 0}</td><td>${row.missingCause || 0}</td><td>${row.neutral}</td><td>${row.nBelow8}</td><td>${row.band}</td><td>${avgVotes}</td></tr>`;
+  }).join("");
+}
+
+function task3Table() {
+  return `<div class="table-wrap"><table class="evidence-table"><thead><tr><th>Type</th><th>BUY</th><th>SELL</th><th>UNSURE</th><th>&lt;3 votes</th><th>&gt;40% missing</th><th>Neutral score</th><th>N&lt;8</th><th>45–55% hit</th><th>Avg usable</th></tr></thead><tbody>${task3Breakdown()}</tbody></table></div><p class="detail-copy">N&lt;8 and 45–55% are reported diagnostics, not new signal gates. Existing score, vote, and missing-data thresholds remain unchanged.</p>`;
 }
 
 function reliabilityTable(confidenceData) {
@@ -225,9 +258,11 @@ function releaseDetailView() {
   const context = signal?.historical_context || historical?.historical_context || record?.historical_context_at_lock;
   const badge = signal ? `<span class="signal-pill ${signalClass(signal)}">${esc(signal.signal)}</span>` : record ? `<span class="signal-pill ${signalClass(record)}">${esc(record.signal)}</span>` : `<span class="signal-pill unsure">UNSURE</span>`;
   const confidenceData = signal?.confidence || confidence.records?.[id];
-  return `${nav("release")}<section class="page-heading"><p class="eyebrow">RELEASE DETAIL / ${esc(label)}</p><h1>${esc(title)}</h1><p>${event ? `${esc(formatDate(event.times?.et || event.date, "America/New_York"))} · ${esc(formatTime(event.times?.et, "America/New_York"))} ET · ${esc(formatTime(event.times?.wat, "Africa/Lagos"))} WAT` : "No verified calendar record is available for this ID."}</p></section>
-    <section class="detail-grid"><article class="detail-card"><div class="detail-card-top"><span class="eyebrow">SIGNAL STATE</span>${badge}</div><h2>${esc(signal?.lock_state?.replaceAll("_", " ") || record?.grade || historical?.signal_state || "Not recorded")}</h2><p>${esc(signal?.reason || record?.grade_reason || historical?.signal_reason || "This release has no live locked record.")}</p><dl><div><dt>SCORE</dt><dd>${esc(signal?.model_score ?? record?.model_score ?? historical?.model_score ?? "—")}</dd></div><div><dt>VOTE STRENGTH</dt><dd>${esc(signal?.vote_strength ?? confidenceData?.vote_strength ?? "—")}</dd></div><div><dt>VINTAGE</dt><dd>${esc(signal?.data_vintage || record?.data_vintage || historical?.signal_data_vintage || "—")}</dd></div><div><dt>HISTORICAL N</dt><dd>${esc(context?.N ?? "—")}</dd></div></dl></article><article class="detail-card"><div class="detail-card-top"><span class="eyebrow">POST-RELEASE REACTION</span><span class="status-count">${esc(reaction?.measure || "not graded")}</span></div><h2>${esc(record?.grade || historical?.grade || "UNSURE-skipped")}</h2><p>${reaction ? `Direction ${esc(reaction.direction || "—")} · return ${reaction.return_pct == null ? "—" : `${Number(reaction.return_pct).toFixed(3)}%`}` : "A reaction is only added after the release and a usable gold observation."}</p><a class="source-link" href="./?view=track">Open immutable track record ↗</a></article></section>
-    <section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">TASK 2 / CONFIDENCE EVIDENCE</p><h2>Directional context</h2></div></div>${confidenceSummary(confidenceData)}</section><section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">CORRELATION RESEARCH</p><h2>Indicator reliability for ${esc(label)}</h2></div><span class="status-count">same reaction measure</span></div>${reliabilityTable(confidenceData)}</section><section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">INDICATOR EVIDENCE</p><h2>Votes at the cutoff</h2></div><span class="status-count">${esc(signal?.data_vintage || historical?.signal_data_vintage || "No vintage")}</span></div><div class="indicator-list">${indicators.map((item) => `<article class="indicator-row"><div><strong>${esc(item.series_id)}</strong><span>${esc(item.label || "Indicator")}</span></div><div><span class="indicator-value">${item.value == null ? "—" : esc(item.value)}</span><small>${esc(item.vote_label || item.status || "unavailable")} · ${esc(item.observation_date || "no observation")}</small></div></article>`).join("") || `<div class="empty-panel">No indicator votes are recorded for this release.</div>`}</div></section>`;
+  const measureSummary = confidence.measure_summary?.[signal?.release_type || historical?.release_type || ""];
+  const unsurenote = signal?.signal === "UNSURE" ? `<p class="detail-copy"><strong>Why UNSURE:</strong> ${esc(signal.reason || "No directional score cleared the unchanged thresholds.")} Usable votes: ${esc(signal.available_votes ?? "—")}/${esc(signal.leading_indicators?.length ?? "—")}; missing or stale: ${esc(signal.missing_indicators ?? "—")}.</p>` : "";
+  return `${nav("release")}<section class="page-heading"><p class="eyebrow">RELEASE DETAIL / ${esc(label)}</p><h1>${esc(title)}</h1><p>${event ? `${esc(formatDate(event.times?.et || event.date, "America/New_York"))} · ${esc(formatTime(event.times?.et, "America/New_York"))} ET · ${esc(formatTime(event.times?.wat, "Africa/Lagos"))} WAT` : "No verified calendar record is available for this ID."}</p><p class="detail-copy">Price data is GC=F COMEX gold futures, not spot XAUUSD.</p></section>
+    <section class="detail-grid"><article class="detail-card"><div class="detail-card-top"><span class="eyebrow">SIGNAL STATE</span>${badge}</div><h2>${esc(signal?.lock_state?.replaceAll("_", " ") || record?.grade || historical?.signal_state || "Not recorded")}</h2><p>${esc(signal?.reason || record?.grade_reason || historical?.signal_reason || "This release has no live locked record.")}</p>${unsurenote}<dl><div><dt>SCORE</dt><dd>${esc(signal?.model_score ?? record?.model_score ?? historical?.model_score ?? "—")}</dd></div><div><dt>VOTE STRENGTH</dt><dd>${esc(signal?.vote_strength ?? confidenceData?.vote_strength ?? "—")}</dd></div><div><dt>VINTAGE</dt><dd>${esc(signal?.data_vintage || record?.data_vintage || historical?.signal_data_vintage || "—")}</dd></div><div><dt>HISTORICAL N</dt><dd>${esc(context?.N ?? "—")}</dd></div></dl></article><article class="detail-card"><div class="detail-card-top"><span class="eyebrow">POST-RELEASE REACTION</span><span class="status-count">${esc(reaction?.measure || "not graded")}</span></div><h2>${esc(record?.grade || historical?.grade || "UNSURE-skipped")}</h2><p>${reaction ? `Direction ${esc(reaction.direction || "—")} · return ${reaction.return_pct == null ? "—" : `${Number(reaction.return_pct).toFixed(3)}%`}` : "A reaction is only added after the release and a usable gold observation."}</p><p class="detail-copy">Hourly and daily reactions are kept separate. ${measureSummary ? `Type counts: hourly N ${esc(measureSummary.hourly_N)}, daily N ${esc(measureSummary.daily_N)}; selected ${esc(measureSummary.selected_measure)}.` : ""}</p><a class="source-link" href="./?view=track">Open immutable track record ↗</a></article></section>
+    <section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">TASK 3 / CONFIDENCE + COVERAGE EVIDENCE</p><h2>Directional context</h2></div></div>${confidenceSummary(confidenceData)}</section><section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">CORRELATION RESEARCH</p><h2>Indicator reliability for ${esc(label)}</h2></div><span class="status-count">same reaction measure</span></div>${reliabilityTable(confidenceData)}</section><section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">INDICATOR EVIDENCE</p><h2>Votes at the cutoff</h2></div><span class="status-count">${esc(signal?.data_vintage || historical?.signal_data_vintage || "No vintage")}</span></div><div class="indicator-list">${indicators.map((item) => `<article class="indicator-row"><div><strong>${esc(item.series_id)}</strong><span>${esc(item.label || "Indicator")}</span></div><div><span class="indicator-value">${item.value == null ? "—" : esc(item.value)}</span><small>${esc(item.vote_label || item.status || "unavailable")} · ${esc(item.observation_date || "no observation")}</small></div></article>`).join("") || `<div class="empty-panel">No indicator votes are recorded for this release.</div>`}</div></section>`;
 }
 
 function trackRecordView() {
@@ -255,7 +290,7 @@ function trackRecordViewFinal() {
 }
 
 function methodologyView() {
-  return `${nav("methodology")}<section class="page-heading"><p class="eyebrow">METHOD / CONFIGURATION</p><h1>Methodology</h1><p>Gold Macro Signal is a source-first educational research tool. It refuses to fill missing inputs with guesses.</p></section>${validationBanner()}<section class="method-grid"><article class="method-card"><span class="eyebrow">01 / CALENDAR</span><h2>Release timing</h2><p>NFP, CPI, and PPI use verified FRED release dates at 8:30 AM ET. FOMC uses the Federal Reserve calendar at 2:00 PM ET. Every page shows ET and WAT.</p></article><article class="method-card"><span class="eyebrow">02 / VOTES</span><h2>Indicator rules</h2><p>Each release has configured FRED series, lookbacks, native-unit thresholds, and a gold-bias direction. Every vote carries its vintage and observation date.</p></article><article class="method-card"><span class="eyebrow">03 / SIGNAL</span><h2>BUY / SELL / UNSURE</h2><p>BUY requires weighted score at least 2. SELL requires weighted score at most -2. The original unweighted integer is retained as vote strength. Correlation-derived weights feed the directional score; unvalidated indicators use neutral default multiplier 1.0.</p></article><article class="method-card"><span class="eyebrow">04 / CONFIDENCE</span><h2>Exact conviction formula</h2><p>For same-type, same-direction, score-window cases: p=(wins+5)/(N+10); edge=max(0,p−0.5)×200; sufficiency=min(1,N/20); conviction=edge×sufficiency. Hit rate p, direction, N, and the win measure are shown even for UNSURE.</p></article><article class="method-card"><span class="eyebrow">05 / CORRELATION</span><h2>Indicator research</h2><p>Each release detail shows Spearman rho, p-value, N, weight, and validation treatment for every configured indicator. Positive validated relationships increase the directional multiplier; underpowered rows are marked unvalidated.</p></article><article class="method-card"><span class="eyebrow">06 / WALK-FORWARD</span><h2>Point-in-time validation</h2><p>Historical walk-forward contexts use only earlier releases for both case outcomes and correlation weights. In-sample results use the full historical sample for comparison. A binomial two-sided test against 50% is shown separately.</p></article><article class="method-card"><span class="eyebrow">07 / REACTION</span><h2>Gold measurement</h2><p>The primary reaction is the last hourly GC=F close before release to the first hourly close at or after 60 minutes. If hourly data is unavailable, the record uses daily close-to-close and says so.</p></article></section><section class="method-note"><span class="notice-mark">/ /</span><div><p class="eyebrow">LIMITS</p><h2>Research, not advice.</h2><p>Estimated from historical data. Not a guarantee. FRED vintages are not a licensed real-time consensus feed. GC=F is a COMEX futures proxy, not spot XAUUSD. Thresholds remain unchanged.</p></div></section>`;
+  return `${nav("methodology")}<section class="page-heading"><p class="eyebrow">METHOD / CONFIGURATION</p><h1>Methodology</h1><p>Gold Macro Signal is a source-first educational research tool. It refuses to fill missing inputs with guesses.</p></section>${validationBanner()}<section class="method-grid"><article class="method-card"><span class="eyebrow">01 / CALENDAR</span><h2>Release timing</h2><p>NFP, CPI, and PPI use verified FRED release dates at 8:30 AM ET. FOMC uses the Federal Reserve calendar at 2:00 PM ET. Every page shows ET and WAT.</p></article><article class="method-card"><span class="eyebrow">02 / VOTES</span><h2>Indicator rules</h2><p>Each release has configured FRED series, lookbacks, native-unit thresholds, and a gold-bias direction. Every vote carries its vintage and observation date. FOMC also uses a derived DGS2−DFF spread and a deterministic statement-tone change when official statements are available.</p></article><article class="method-card"><span class="eyebrow">03 / SIGNAL</span><h2>BUY / SELL / UNSURE</h2><p>BUY requires weighted score at least 2. SELL requires weighted score at most -2. At least 3 usable votes are required and missing or stale indicators must not exceed 40%. The original unweighted integer is retained as vote strength. These thresholds were not loosened.</p></article><article class="method-card"><span class="eyebrow">04 / CONFIDENCE</span><h2>Exact conviction formula</h2><p>For same-type, same-direction, score-window cases: p=(wins+5)/(N+10); edge=max(0,p−0.5)×200; sufficiency=min(1,N/20); conviction=edge×sufficiency. Hit rate p, direction, N, and the win measure are shown even for UNSURE.</p></article><article class="method-card"><span class="eyebrow">05 / CORRELATION</span><h2>Indicator research</h2><p>Each release detail shows Spearman rho, p-value, N, weight, and validation treatment for every configured indicator. Positive validated relationships increase the directional multiplier; underpowered rows are marked unvalidated.</p></article><article class="method-card"><span class="eyebrow">06 / WALK-FORWARD</span><h2>Point-in-time validation</h2><p>Historical walk-forward contexts use only earlier releases for both case outcomes and correlation weights. In-sample results use the full historical sample for comparison. A binomial two-sided test against 50% is shown separately.</p></article><article class="method-card"><span class="eyebrow">07 / REACTION</span><h2>Gold measurement</h2><p>Hourly 60-minute and daily close-to-close reactions are stored separately. The signal uses hourly when that release type has at least 8 directional hourly cases; otherwise it uses daily and labels that choice. GC=F is a COMEX gold-futures proxy, not spot XAUUSD.</p></article></section><section class="section-block"><div class="section-heading"><div><p class="eyebrow">TASK 3 / DIAGNOSTIC EVIDENCE</p><h2>Why signals are UNSURE</h2></div><span class="status-count">thresholds unchanged</span></div>${task3Table()}</section><section class="method-note"><span class="notice-mark">/ /</span><div><p class="eyebrow">LIMITS</p><h2>Research, not advice.</h2><p>Estimated from historical data. Not a guarantee. FRED vintages are not a licensed real-time consensus feed. GC=F is a COMEX futures proxy, not spot XAUUSD. The recent NFP miss is retained as a loss and is not used as a hand-tuned exception.</p></div></section>`;
 }
 
 function getView() {

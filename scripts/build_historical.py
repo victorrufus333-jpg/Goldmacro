@@ -51,48 +51,50 @@ def fred_history_events(config: dict, start: date, end: date) -> tuple[list[dict
     history_cfg = config.get("history", {})
     page_size = int(history_cfg.get("fred_page_size", 1000))
     max_pages = int(history_cfg.get("max_fred_pages", 20))
-    params_base = {
-        "api_key": key,
-        "file_type": "json",
-        "realtime_start": start.isoformat(),
-        "realtime_end": end.isoformat(),
-        "include_release_dates_with_no_data": "true",
-        "limit": str(page_size),
-        "order_by": "release_date",
-        "sort_order": "asc",
-    }
     target_releases = [item for item in config["releases"] if item["source_key"] == "fred_releases"]
     by_id = {int(item["fred_release_id"]): item for item in target_releases}
     rows_by_key: dict[tuple[int, str], dict] = {}
-    offset = 0
-    total: int | None = None
     pages = 0
+    total_count = 0
 
-    while total is None or offset < total:
-        if pages >= max_pages:
-            raise SourceError(f"FRED history requires more than {max_pages} pages; increase history.max_fred_pages explicitly")
-        params = dict(params_base, offset=str(offset))
-        url = source["url"] + "?" + urllib.parse.urlencode(params)
-        payload = fetch_json(url)
-        rows = payload.get("release_dates")
-        if not isinstance(rows, list):
-            raise SourceError("FRED historical response has no release_dates list")
-        total = int(payload.get("count", offset + len(rows)))
-        pages += 1
-        for row in rows:
-            try:
-                release_id = int(row.get("release_id"))
-                release = by_id.get(release_id)
-                if not release or not row.get("date"):
+    for release_id in by_id:
+        offset = 0
+        release_total: int | None = None
+        release_pages = 0
+        while release_total is None or offset < release_total:
+            if release_pages >= max_pages:
+                raise SourceError(f"FRED release {release_id} requires more than {max_pages} pages; increase history.max_fred_pages explicitly")
+            params = {
+                "api_key": key,
+                "file_type": "json",
+                "release_id": str(release_id),
+                "realtime_start": start.isoformat(),
+                "realtime_end": end.isoformat(),
+                "include_release_dates_with_no_data": "true",
+                "limit": str(page_size),
+                "order_by": "release_date",
+                "sort_order": "asc",
+                "offset": str(offset),
+            }
+            url = source["url"] + "?" + urllib.parse.urlencode(params)
+            payload = fetch_json(url)
+            rows = payload.get("release_dates")
+            if not isinstance(rows, list):
+                raise SourceError(f"FRED release {release_id} response has no release_dates list")
+            release_total = int(payload.get("count", offset + len(rows)))
+            total_count += release_total if release_pages == 0 else 0
+            pages += 1
+            release_pages += 1
+            for row in rows:
+                try:
+                    event_date = parse_iso_date(str(row["date"]))
+                    if start <= event_date <= end:
+                        rows_by_key[(release_id, event_date.isoformat())] = row
+                except (TypeError, ValueError, SourceError):
                     continue
-                event_date = parse_iso_date(str(row["date"]))
-                if start <= event_date <= end:
-                    rows_by_key[(release_id, event_date.isoformat())] = row
-            except (TypeError, ValueError, SourceError):
-                continue
-        offset += len(rows)
-        if not rows:
-            break
+            offset += len(rows)
+            if not rows:
+                break
 
     events: list[dict] = []
     for (release_id, _), row in sorted(rows_by_key.items(), key=lambda item: (item[0][1], item[0][0])):
@@ -101,7 +103,7 @@ def fred_history_events(config: dict, start: date, end: date) -> tuple[list[dict
         events.append(event_record(release, event_date, source_name=source["name"], source_url=source["url"], source_kind="fred_api_history", raw_label=str(row.get("release_name") or release["name"])))
     if not events:
         raise SourceError("FRED returned no historical NFP, CPI, or PPI records in the configured window")
-    return events, {"records": len(events), "pages": pages, "count": total, "request_url": source["url"]}
+    return events, {"records": len(events), "pages": pages, "count": total_count, "request_url": source["url"], "release_specific": True}
 
 
 def historical_fomc_events(config: dict, start: date, end: date) -> tuple[list[dict], dict]:
@@ -229,13 +231,10 @@ def daily_reaction(event: dict, daily: pd.Series) -> dict | None:
 
 
 def make_record(event: dict, hourly: pd.Series, daily: pd.Series, gold_manifest: dict) -> dict:
-    reaction = hourly_reaction(event, hourly)
-    used_fallback = False
-    if reaction is None:
-        reaction = daily_reaction(event, daily)
-        used_fallback = reaction is not None
-    if reaction is None:
-        reaction = {
+    hourly_measure = hourly_reaction(event, hourly)
+    daily_measure = daily_reaction(event, daily)
+    if hourly_measure is None and daily_measure is None:
+        fallback = {
             "measure": "unavailable",
             "definition": "No usable Yahoo hourly or daily observations covered this event.",
             "pre_release": None,
@@ -246,13 +245,20 @@ def make_record(event: dict, hourly: pd.Series, daily: pd.Series, gold_manifest:
             "interval": None,
             "reason": "data unavailable",
         }
-    reaction["source"] = {
+    else:
+        fallback = hourly_measure or daily_measure
+    source = {
         "provider": gold_manifest["provider"],
         "symbol": gold_manifest["symbol"],
         "source_url": gold_manifest["source_url"],
         "retrieved_at": gold_manifest["retrieved_at"],
         "adjustment": gold_manifest["adjustment"],
     }
+    if hourly_measure:
+        hourly_measure["source"] = source
+    if daily_measure:
+        daily_measure["source"] = source
+    fallback["source"] = source
     return {
         "event_id": event["id"],
         "release_type": event["release_type"],
@@ -264,8 +270,10 @@ def make_record(event: dict, hourly: pd.Series, daily: pd.Series, gold_manifest:
         "leading_indicators": None,
         "model_score": None,
         "phase_note": "Leading indicators and model score are intentionally unavailable until Phase 3.",
-        "price_reaction": reaction,
-        "reaction_status": "daily_fallback" if used_fallback else "hourly_primary" if reaction["measure"] == "hourly_60m" else "unavailable",
+        "price_reaction": fallback,
+        "hourly_reaction": hourly_measure,
+        "daily_reaction": daily_measure,
+        "reaction_status": "hourly_primary" if hourly_measure else "daily_only" if daily_measure else "unavailable",
     }
 
 
@@ -375,8 +383,8 @@ def main() -> int:
         "history_window": {"start_date": start.isoformat(), "end_date": end.isoformat()},
         "data_manifest": gold_manifest,
         "measure_definitions": {
-            "hourly_60m": "Primary: last hourly Close before the release to the first hourly Close at or after 60 minutes after the release.",
-            "daily_close_to_close": "Fallback: previous available trading-day Close to release-day Close.",
+            "hourly_60m": "Primary measure: last hourly Close before the release to the first hourly Close at or after 60 minutes after the release.",
+            "daily_close_to_close": "Separate daily measure: previous available trading-day Close to the release-day Close; never blended with hourly results.",
             "unavailable": "No usable source observations; never converted to a zero or a guessed result.",
         },
         "summary": {"records": len(records), "by_release_type": dict(by_type), "by_measure": dict(measures)},

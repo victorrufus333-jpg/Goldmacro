@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "method": "Case-insensitive whole-word and phrase counts; hawkish terms contribute positive weight and dovish terms contribute negative weight. The event indicator is the score change from the two prior available statements.",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "terms": [
+    {"term": "inflation", "stance": "hawkish", "weight": 1.0},
+    {"term": "elevated", "stance": "hawkish", "weight": 0.8},
+    {"term": "persistent", "stance": "hawkish", "weight": 0.8},
+    {"term": "restrictive", "stance": "hawkish", "weight": 1.0},
+    {"term": "higher for longer", "stance": "hawkish", "weight": 1.2},
+    {"term": "additional firming", "stance": "hawkish", "weight": 1.0},
+    {"term": "tightening", "stance": "hawkish", "weight": 1.0},
+    {"term": "upside risks", "stance": "hawkish", "weight": 0.8},
+    {"term": "disinflation", "stance": "dovish", "weight": -1.0},
+    {"term": "moderated", "stance": "dovish", "weight": -0.8},
+    {"term": "slowing", "stance": "dovish", "weight": -0.8},
+    {"term": "downside risks", "stance": "dovish", "weight": -0.8},
+    {"term": "accommodative", "stance": "dovish", "weight": -1.0},
+    {"term": "rate cuts", "stance": "dovish", "weight": -1.2},
+    {"term": "easing", "stance": "dovish", "weight": -1.0},
+    {"term": "labor market conditions have generally eased", "stance": "dovish", "weight": -1.0}
+  ]
+}

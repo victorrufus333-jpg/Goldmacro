@@ -1,6 +1,6 @@
-# Gold Macro Signal — Task 2 / Confidence-Engine Audit
+# Gold Macro Signal — Task 3 / FOMC + PPI Coverage
 
-Current status: Phases 1–4 and final hardening are complete; Task 2 confidence-engine audit is in progress; Tasks 3 and 4 are not started.
+Current status: Phases 1–4 and final hardening are complete; Task 2 is complete; Task 3 implementation is in progress; Task 4 is not started.
 
 ## Phase 1 — Repository setup and calendar health
 
@@ -72,9 +72,11 @@ Current status: Phases 1–4 and final hardening are complete; Task 2 confidence
 
 ## Task 3 — FOMC and PPI signal diagnosis and indicator coverage
 
-- [ ] Diagnose every UNSURE reason by release type before changing any thresholds.
-- [ ] Verify the fixed FRED indicator coverage and document the deterministic FOMC statement-tone method.
-- [ ] Add separate daily history where the primary hourly measure is underpowered, without blending measures.
+- [x] Diagnose every UNSURE reason by release type before changing any thresholds; current score, vote, and missing-data thresholds remain unchanged.
+- [x] Verify the fixed FRED indicator coverage and document the deterministic FOMC statement-tone method in `data/fomc_tone_terms.json`.
+- [x] Add separate daily history where the primary hourly measure is underpowered, without blending measures; display both measure counts.
+- [x] Add the verified FOMC expectations, inflation, labor, real-yield, PPI cost, import-price, commodity-price, and prior-PPI inputs to the shared engine.
+- [x] Retain and report the 2026-12-04 NFP SELL miss; its exact vote pattern recurred four times, but three earlier matches had no usable reaction and therefore provide no demonstrated replacement rule.
 
 ## Task 4 — additional features
 

@@ -141,6 +141,21 @@ def calibration(records: list[dict], contexts: dict[str, dict], minimum_cases: i
     return output
 
 
+def measure_summary(records: list[dict]) -> dict[str, dict]:
+    output: dict[str, dict] = {}
+    for release_type in sorted({str(item.get("release_type")) for item in records}):
+        items = [item for item in records if item.get("release_type") == release_type]
+        hourly = [item for item in items if (item.get("hourly_reaction") or {}).get("direction") in {"up", "down"}]
+        daily = [item for item in items if (item.get("daily_reaction") or {}).get("direction") in {"up", "down"}]
+        output[release_type] = {
+            "hourly_N": len(hourly),
+            "daily_N": len(daily),
+            "selected_measure": "hourly_60m" if len(hourly) >= 8 else "daily_close_to_close",
+            "selection_rule": "Use hourly_60m when its directional N is at least 8; otherwise use daily_close_to_close.",
+        }
+    return output
+
+
 def main() -> int:
     config = read_json(CONFIG_PATH, {})
     signals = read_json(SIGNALS_PATH, {})
@@ -154,9 +169,12 @@ def main() -> int:
         if not isinstance(item, dict) or item.get("mode") != "historical_reconstruction":
             continue
         reaction_record = history_by_id.get(str(item.get("event_id")), {})
-        historical.append({**item, "price_reaction": reaction_record.get("price_reaction"), "grade": reaction_record.get("grade", item.get("grade"))})
+        win_measure = item.get("win_measure") or "hourly_60m"
+        selected_reaction = reaction_record.get("price_reaction") if win_measure == "hourly_60m" else reaction_record.get("daily_reaction")
+        historical.append({**item, "price_reaction": selected_reaction, "win_measure": win_measure, "grade": reaction_record.get("grade", item.get("grade"))})
     upcoming = [item for item in signals.get("records", []) if isinstance(item, dict) and item.get("mode") == "live_candidate"]
     rule_map = series_rule_map(config)
+    measure_counts = measure_summary([history_by_id[key] for key in history_by_id])
     generated_at = datetime.now(timezone.utc).isoformat()
     bundle = {key: signals.get(key) for key in ("bundle_generated_at", "bundle_run_id") if signals.get(key)} or bundle_metadata()
     contexts: dict[str, dict] = {}
@@ -192,6 +210,7 @@ def main() -> int:
         "formula": {"p": "(wins + 5) / (N + 10)", "edge": "max(0, p - 0.5) x 200", "sufficiency": "min(1, N / 20)", "conviction": "edge x sufficiency", "similar_cases": "same release type, same BUY/SELL direction, model score within configured range"},
         "limitations": [config["confidence"]["p_value_note"], "GC=F is a COMEX futures proxy, not spot XAUUSD.", "Estimated from historical data. Not a guarantee.", "Underpowered indicators are unvalidated and use neutral default multiplier 1.0."],
         "indicator_reliability": reliability_table,
+        "measure_summary": measure_counts,
         "validation": {"in_sample": validation_summary(historical, in_sample_contexts, walk_forward=False), "walk_forward_out_of_sample": validation_summary(historical, contexts, walk_forward=True), "walk_forward_method": "For each historical release, only strictly earlier same-type releases supply similar-case outcomes and correlation weights. In-sample uses the full historical set excluding the current event for comparison.", "comparison_note": "Aggregate results can match when the same directional grades and eligibility set produce the same wins and losses, even when individual contexts differ.", "calibration": calibration(historical, contexts, int(config["confidence"]["calibration_min_cases"]))},
         "records": contexts,
     }, bundle)
@@ -200,7 +219,7 @@ def main() -> int:
     status = read_json(STATUS_PATH, {})
     prior_sources = status.get("sources") if isinstance(status, dict) else {}
     sources = dict(prior_sources) if isinstance(prior_sources, dict) else {}
-    sources["confidence_engine"] = {"name": "Confidence and conviction engine", "url": "data/confidence.json", "state": "ok" if contexts else "unavailable", "last_checked": generated_at, "records": len(contexts), "detail": f"Built confidence contexts for {len(contexts)} signals with correlation weights, exact conviction, binomial validation, and calibration outputs.", "mode": "task2"}
+    sources["confidence_engine"] = {"name": "Confidence and conviction engine", "url": "data/confidence.json", "state": "ok" if contexts else "unavailable", "last_checked": generated_at, "records": len(contexts), "detail": f"Built confidence contexts for {len(contexts)} signals with correlation weights, exact conviction, binomial validation, and calibration outputs.", "mode": "task3"}
     write_json_atomic(STATUS_PATH, add_bundle_metadata({"schema_version": 1, "generated_at": generated_at, "sources": sources}, bundle))
     print(json.dumps({"generated_at": generated_at, "historical": len(historical), "upcoming": len(upcoming), "contexts": len(contexts), "in_sample": confidence_output["validation"]["in_sample"], "walk_forward": confidence_output["validation"]["walk_forward_out_of_sample"]}, indent=2))
     return 0

@@ -1,6 +1,6 @@
 # Gold Macro Signal
 
-A free, calendar-driven research site for US macro releases that may matter to gold. Current status: **Task 2 / confidence-engine audit in progress**. Phases 1–4 and final hardening are complete; Tasks 3 and 4 are not started. Missing or underpowered data remains UNSURE.
+A free, calendar-driven research site for US macro releases that may matter to gold. Current status: **Task 3 / FOMC and PPI coverage implementation in progress**. Phases 1–4 and final hardening are complete; Task 2 is complete; Task 4 is not started. Missing or underpowered data remains UNSURE.
 
 ## What Phase 1 and Phase 2 do
 
@@ -21,6 +21,8 @@ Phase 4 adds **Track Record** and **Release Detail** views. Only a signal captur
 Final hardening adds the **Methodology** page and Track Record filters for all, NFP, CPI, PPI, and FOMC. The live ledger and reconstructed research archive are deliberately separate. Every generated JSON file carries a shared `bundle_generated_at` and `bundle_run_id` when produced by one workflow run.
 
 Task 2 adds `data/confidence.json` through `scripts/build_confidence.py` and shares calculations with `scripts/build_signals.py`. Positive correlation-derived weights feed the directional score; the original unweighted integer remains as `vote_strength`. Non-positive relationships and underpowered indicators are labeled explicitly and use a neutral multiplier of 1.0. Similar cases use the same release type, same direction, and configured model-score range. The exact formula is `p=(wins+5)/(N+10)`, `edge=max(0,p-0.5)x200`, `sufficiency=min(1,N/20)`, and `conviction=edgexsufficiency`. Release Detail shows direction, conviction, hit rate, N, win measure, and the correlation table. Historical walk-forward contexts use only earlier releases for outcomes and weights. These are estimated from historical data, not guarantees.
+
+Task 3 keeps the score thresholds unchanged and reports the actual reason for every UNSURE signal. It verifies the fixed FRED inputs, adds the FOMC DGS2-minus-DFF spread, inflation/labor/real-yield context, PPI cost and price inputs, and a deterministic versioned FOMC statement-term score when official statements are available. Hourly and daily GC=F reactions remain separate. The expanded bundle contains 379 historical and 47 upcoming records. Current directional validation is 91 wins and 86 losses from N=177, a 51.41% hit rate, p-value 0.763774: **No demonstrated edge yet at this sample size.**
 
 ## Owner setup from a phone
 
@@ -57,7 +59,7 @@ A missing `FRED_API_KEY` is expected on a fresh checkout. In that case the pipel
 
 ## Current phase boundary
 
-The site is hosted on GitHub Pages at `https://victorrufus333-jpg.github.io/Goldmacro/`. GitHub Actions, not the Manus sandbox, performs automatic refreshes: the calendar/history/signal/confidence workflow runs daily, the lock-window workflow captures live locks, and the Pages workflow redeploys after generated JSON commits. The ledger starts empty until a real signal passes through the live lock window; historical reconstructions are never backfilled into it. `GC=F` remains a gold-futures proxy, not spot XAUUSD. Task 3 and Task 4 are not started.
+The site is hosted on GitHub Pages at `https://victorrufus333-jpg.github.io/Goldmacro/`. GitHub Actions, not the Manus sandbox, performs automatic refreshes: the calendar/history/signal/confidence workflow runs daily, the lock-window workflow captures live locks, and the Pages workflow redeploys after generated JSON commits. The ledger starts empty until a real signal passes through the live lock window; historical reconstructions are never backfilled into it. `GC=F` remains a gold-futures proxy, not spot XAUUSD. Task 3 is in progress and Task 4 is not started.
 
 ## Disclaimer
 

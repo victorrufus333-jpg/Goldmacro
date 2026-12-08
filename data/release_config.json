@@ -7,7 +7,7 @@
   "sources": {
     "fred_releases": {
       "name": "FRED release dates API",
-      "url": "https://api.stlouisfed.org/fred/releases/dates",
+      "url": "https://api.stlouisfed.org/fred/release/dates",
       "documentation_url": "https://fred.stlouisfed.org/docs/api/fred/releases_dates.html"
     },
     "bls_schedules": {
@@ -29,10 +29,10 @@
     }
   },
   "history": {
-    "start_date": "2026-01-01",
-    "max_fred_pages": 20,
+    "start_date": "2018-01-01",
+    "max_fred_pages": 100,
     "fred_page_size": 1000,
-    "notes": "Phase 2 starts with the current calendar year to keep the free FRED API pull bounded. Extend only by changing this file and rerunning the same pipeline."
+    "notes": "Task 3 extends the daily reaction history to 2018-01-01 where free Yahoo/FRED history is available; hourly GC=F remains limited by Yahoo's interval history."
   },
   "gold_price": {
     "provider": "Yahoo Finance via yfinance",
@@ -78,10 +78,14 @@
       "DCOILWTICO": {"title": "Crude Oil Prices: West Texas Intermediate", "frequency": "Daily", "units": "Dollars per Barrel", "verified_at": "2026-11-10"},
       "GASREGW": {"title": "US Regular All Formulations Gas Price", "frequency": "Weekly, Ending Monday", "units": "Dollars per Gallon", "verified_at": "2026-11-10"},
       "PCEPI": {"title": "Personal Consumption Expenditures: Chain-type Price Index", "frequency": "Monthly", "units": "Index 2017=100", "verified_at": "2026-11-10"},
-      "PCEPILFE": {"title": "Personal Consumption Expenditures Excluding Food and Energy", "frequency": "Monthly", "units": "Index 2017=100", "verified_at": "2026-11-10"},
-      "FEDFUNDS": {"title": "Federal Funds Effective Rate", "frequency": "Monthly", "units": "Percent", "verified_at": "2026-11-10"},
-      "DGS2": {"title": "2-Year Treasury Constant Maturity", "frequency": "Daily", "units": "Percent", "verified_at": "2026-11-10"},
-      "SOFR": {"title": "Secured Overnight Financing Rate", "frequency": "Daily", "units": "Percent", "verified_at": "2026-11-10"}
+      "DFF": {"title": "Federal Funds Effective Rate", "frequency": "Daily, 7-Day", "units": "Percent", "verified_at": "2026-12-05", "source_url": "https://fred.stlouisfed.org/series/DFF"},
+      "DGS2": {"title": "2-Year Treasury Constant Maturity", "frequency": "Daily", "units": "Percent", "verified_at": "2026-12-05"},
+      "SOFR": {"title": "Secured Overnight Financing Rate", "frequency": "Daily", "units": "Percent", "verified_at": "2026-12-05"},
+      "PCEPILFE": {"title": "Personal Consumption Expenditures Excluding Food and Energy", "frequency": "Monthly", "units": "Index 2017=100", "verified_at": "2026-12-05"},
+      "DFII10": {"title": "10-Year Treasury Inflation-Indexed Security", "frequency": "Daily", "units": "Percent", "verified_at": "2026-12-05"},
+      "PPIACO": {"title": "Producer Price Index by Commodity: All Commodities", "frequency": "Monthly", "units": "Index 1982=100", "verified_at": "2026-12-05"},
+      "DGS2_DFF_SPREAD": {"title": "2-year Treasury yield minus effective fed funds rate", "frequency": "Daily derived", "units": "Percentage points", "verified_at": "2026-12-05", "source_url": "https://fred.stlouisfed.org/series/DGS2"},
+      "FOMC_TONE_CHANGE": {"title": "FOMC statement tone change", "frequency": "Per FOMC statement", "units": "Deterministic term-score points", "verified_at": "2026-12-05", "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"}
     },
     "rules": {
       "nfp": [
@@ -99,15 +103,22 @@
         {"series_id": "GASREGW", "method": "delta", "lookback": 4, "threshold": 0.05, "buy_when": "positive", "label": "Gasoline prices rose"}
       ],
       "ppi": [
-        {"series_id": "PPIFIS", "method": "delta", "lookback": 12, "threshold": 0.2, "buy_when": "positive", "label": "Final demand PPI rose"},
-        {"series_id": "PPIFES", "method": "delta", "lookback": 12, "threshold": 0.2, "buy_when": "positive", "label": "Core final demand PPI rose"},
-        {"series_id": "DCOILWTICO", "method": "delta", "lookback": 20, "threshold": 3, "buy_when": "positive", "label": "WTI rose"},
-        {"series_id": "GASREGW", "method": "delta", "lookback": 4, "threshold": 0.05, "buy_when": "positive", "label": "Gasoline prices rose"}
+        {"series_id": "DCOILWTICO", "method": "delta", "lookback": 20, "threshold": 3, "buy_when": "positive", "label": "WTI rose over the month", "rationale": "Energy costs can raise inflation expectations and affect real yields; a positive move is treated as the configured gold-bias vote."},
+        {"series_id": "GASREGW", "method": "delta", "lookback": 4, "threshold": 0.05, "buy_when": "positive", "label": "Gasoline prices rose", "rationale": "Retail gasoline is a timely energy-cost proxy linked to inflation expectations."},
+        {"series_id": "IR", "method": "delta", "lookback": 12, "threshold": 0.2, "buy_when": "positive", "label": "Import prices rose", "rationale": "Import prices capture upstream external price pressure relevant to inflation."},
+        {"series_id": "PPIACO", "method": "delta", "lookback": 12, "threshold": 0.2, "buy_when": "positive", "label": "All-commodity PPI rose", "rationale": "The verified all-commodity PPI broadens the producer-price context without inventing a forecast."},
+        {"series_id": "CPIAUCSL", "method": "delta", "lookback": 12, "threshold": 0.2, "buy_when": "positive", "label": "Last CPI trend rose", "rationale": "The latest available CPI trend is a documented inflation-context input for PPI releases."},
+        {"series_id": "PPIFIS", "method": "delta", "lookback": 1, "threshold": 0.2, "buy_when": "positive", "label": "Previous final-demand PPI trend rose", "rationale": "The previous PPI trend supplies release-type continuity without using the current release value."}
       ],
       "fomc": [
-        {"series_id": "FEDFUNDS", "method": "delta", "lookback": 1, "threshold": 0.1, "buy_when": "negative", "label": "Effective policy rate fell"},
-        {"series_id": "DGS2", "method": "delta", "lookback": 10, "threshold": 0.1, "buy_when": "negative", "label": "Two-year yield fell"},
-        {"series_id": "SOFR", "method": "delta", "lookback": 10, "threshold": 0.1, "buy_when": "negative", "label": "Funding rate fell"}
+        {"series_id": "DGS2_DFF_SPREAD", "method": "spread_delta", "source_series": ["DGS2", "DFF"], "lookback": 10, "threshold": 0.1, "buy_when": "negative", "label": "Two-year yield minus policy rate fell", "rationale": "The verified 2-year minus effective-rate spread is a market-expectations proxy."},
+        {"series_id": "CPIAUCSL", "method": "delta", "lookback": 12, "threshold": 0.2, "buy_when": "positive", "label": "Latest CPI trend rose", "rationale": "Inflation trend is a documented monetary-policy context input."},
+        {"series_id": "PCEPILFE", "method": "delta", "lookback": 12, "threshold": 0.15, "buy_when": "positive", "label": "Core PCE trend rose", "rationale": "Core PCE is the verified preferred inflation measure specified for FOMC context."},
+        {"series_id": "UNRATE", "method": "delta", "lookback": 1, "threshold": 0.1, "buy_when": "positive", "label": "Unemployment rate rose", "rationale": "Labor-market slack is a documented policy-context input."},
+        {"series_id": "PAYEMS", "method": "delta", "lookback": 1, "threshold": 100, "buy_when": "negative", "label": "Latest NFP growth cooled", "rationale": "The latest available payroll trend is included as the requested NFP context."},
+        {"series_id": "SOFR", "method": "delta", "lookback": 10, "threshold": 0.1, "buy_when": "negative", "label": "SOFR fell", "rationale": "SOFR is the verified overnight funding-rate input already specified."},
+        {"series_id": "DFII10", "method": "delta", "lookback": 10, "threshold": 0.1, "buy_when": "negative", "label": "10-year real yield fell", "rationale": "The verified inflation-indexed 10-year yield is a real-rate context input for gold."},
+        {"series_id": "FOMC_TONE_CHANGE", "method": "tone_change", "lookback": 1, "threshold": 0.5, "buy_when": "negative", "label": "Prior FOMC tone became less hawkish", "rationale": "A deterministic, versioned term-score change is used as one research indicator; unavailable statements remain unavailable."}
       ]
     }
   },

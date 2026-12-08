@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import json
+import html
 import os
+import re
 import sys
 import urllib.parse
+import urllib.request
 from collections import Counter
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
@@ -23,8 +26,10 @@ CALENDAR_PATH = DATA / "calendar.json"
 HISTORY_PATH = DATA / "historical_reactions.json"
 SIGNALS_PATH = DATA / "signals.json"
 STATUS_PATH = DATA / "status.json"
+TONE_TERMS_PATH = DATA / "fomc_tone_terms.json"
 FRED_OBSERVATIONS_URL = "https://api.stlouisfed.org/fred/series/observations"
 FRED_SERIES_URL = "https://api.stlouisfed.org/fred/series"
+FED_STATEMENT_BASE = "https://www.federalreserve.gov/newsevents/pressreleases/"
 ET_ZONE = ZoneInfo("America/New_York")
 
 
@@ -90,6 +95,72 @@ def fetch_vintage_series(series_id: str, vintage_dates: list[date], observation_
     return series_by_vintage, {"series_id": series_id, "observations": len(observations), "vintage_dates": len(vintage_dates)}
 
 
+def statement_urls(event_date: date) -> list[str]:
+    stamp = event_date.strftime("%Y%m%d")
+    return [f"{FED_STATEMENT_BASE}monetary{stamp}a1.htm", f"{FED_STATEMENT_BASE}monetary{stamp}a.htm"]
+
+
+def fetch_statement(event_date: date) -> dict | None:
+    for url in statement_urls(event_date):
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": "GoldMacroSignal/1.0"})
+            with urllib.request.urlopen(request, timeout=30) as response:
+                raw = response.read().decode("utf-8", errors="replace")
+            text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", raw, flags=re.I | re.S)
+            text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+            text = re.sub(r"\s+", " ", text).strip()
+            if len(text) > 500:
+                return {"date": event_date.isoformat(), "url": url, "retrieved_at": datetime.now(timezone.utc).isoformat(), "text": text}
+        except Exception:
+            continue
+    return None
+
+
+def tone_score(text: str, terms: list[dict]) -> float:
+    lowered = text.lower()
+    total = 0.0
+    for item in terms:
+        term = str(item.get("term", "")).lower().strip()
+        if not term:
+            continue
+        count = len(re.findall(r"(?<![a-z])" + re.escape(term) + r"(?![a-z])", lowered))
+        total += count * float(item.get("weight", 0.0))
+    return round(total, 6)
+
+
+def build_tone_cache(events: list[dict]) -> tuple[dict[date, list[tuple[date, float]]], dict]:
+    terms_payload = read_json(TONE_TERMS_PATH, {})
+    terms = terms_payload.get("terms", []) if isinstance(terms_payload, dict) else []
+    fomc_dates = sorted({parse_date(str(event["date"])) for event in events if event.get("release_type") == "fomc"})
+    statements = [item for item in (fetch_statement(item_date) for item_date in fomc_dates) if item]
+    scored = [{**item, "score": tone_score(item["text"], terms)} for item in statements]
+    points: list[tuple[date, float]] = []
+    for index in range(1, len(scored)):
+        points.append((parse_date(scored[index]["date"]), round(scored[index]["score"] - scored[index - 1]["score"], 6)))
+    cache = {event_date: points for event_date in fomc_dates}
+    manifest = {
+        "terms_version": terms_payload.get("schema_version") if isinstance(terms_payload, dict) else None,
+        "statement_count": len(scored),
+        "backtest_score_count": len(points),
+        "statements": [{key: item[key] for key in ("date", "url", "retrieved_at", "score")} for item in scored],
+        "latest": {key: scored[-1][key] for key in ("date", "url", "retrieved_at", "score")} if scored else None,
+        "previous": {key: scored[-2][key] for key in ("date", "url", "retrieved_at", "score")} if len(scored) > 1 else None,
+        "source": "Federal Reserve statement pages; unavailable statements are not replaced with guesses.",
+    }
+    return cache, manifest
+
+
+def derive_spread_cache(series_cache: dict[str, dict[date, list[tuple[date, float]]]], cutoffs: list[date]) -> None:
+    left = series_cache.get("DGS2", {})
+    right = series_cache.get("DFF", {})
+    derived: dict[date, list[tuple[date, float]]] = {}
+    for cutoff in cutoffs:
+        lvalues = {day: value for day, value in left.get(cutoff, [])}
+        rvalues = {day: value for day, value in right.get(cutoff, [])}
+        derived[cutoff] = sorted((day, lvalues[day] - rvalues[day]) for day in lvalues.keys() & rvalues.keys())
+    series_cache["DGS2_DFF_SPREAD"] = derived
+
+
 def latest_delta(values: list[tuple[date, float]], cutoff: date, lookback: int) -> dict:
     usable = [(observation_date, value) for observation_date, value in values if observation_date <= cutoff]
     if not usable:
@@ -149,6 +220,29 @@ def score_indicator(rule: dict, series_values: list[tuple[date, float]], cutoff:
     return base
 
 
+def score_tone_indicator(rule: dict, series_values: list[tuple[date, float]], cutoff: date, catalog: dict) -> dict:
+    base = {
+        "series_id": rule["series_id"], "label": rule["label"], "method": rule["method"],
+        "lookback": rule.get("lookback", 1), "threshold": rule["threshold"], "buy_when": rule["buy_when"],
+        "units": catalog.get(rule["series_id"], {}).get("units"), "frequency": catalog.get(rule["series_id"], {}).get("frequency"),
+        "source_url": FED_STATEMENT_BASE, "cutoff_vintage": cutoff.isoformat()
+    }
+    usable = [(day, value) for day, value in series_values if day <= cutoff]
+    if not usable:
+        base.update({"status": "unavailable", "reason": "No prior Federal Reserve statement tone score was available by the cutoff.", "vote": None})
+        return base
+    day, value = usable[-1]
+    base.update({"status": "ok", "observation_date": day.isoformat(), "value": value, "delta": value, "direction": "positive" if value > 0 else "negative" if value < 0 else "flat"})
+    threshold = float(rule["threshold"])
+    if abs(value) < threshold:
+        base.update({"vote": 0, "vote_label": "NEUTRAL"})
+    else:
+        positive = value > 0
+        is_buy = positive == (rule["buy_when"] == "positive")
+        base.update({"vote": 1 if is_buy else -1, "vote_label": "BUY" if is_buy else "SELL"})
+    return base
+
+
 def evaluate_event(event: dict, config: dict, series_cache: dict[str, dict[date, list[tuple[date, float]]]], today: date, now: datetime, mode: str, prior_records: list[dict]) -> dict:
     engine = config["signal_engine"]
     release_type = event["release_type"]
@@ -177,6 +271,8 @@ def evaluate_event(event: dict, config: dict, series_cache: dict[str, dict[date,
                 "cutoff_vintage": cutoff.isoformat(),
                 "source_url": FRED_OBSERVATIONS_URL,
             }
+        elif rule.get("method") == "tone_change":
+            item = score_tone_indicator(rule, values, cutoff, catalog)
         else:
             item = score_indicator(rule, values, cutoff, max_staleness, catalog)
         indicators.append(item)
@@ -278,6 +374,19 @@ def grade_signal(signal: str, reaction_direction: str | None) -> tuple[str, str]
     return "LOSS", "Signal direction did not match the measured gold direction."
 
 
+def measure_by_release_type(records: list[dict], minimum_hourly_N: int = 8) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for release_type in sorted({str(item.get("release_type")) for item in records}):
+        hourly_n = sum(
+            1 for item in records
+            if item.get("release_type") == release_type
+            and (item.get("price_reaction") or {}).get("measure") == "hourly_60m"
+            and (item.get("price_reaction") or {}).get("direction") in {"up", "down"}
+        )
+        result[release_type] = "hourly_60m" if hourly_n >= minimum_hourly_N else "daily_close_to_close"
+    return result
+
+
 def track_record_metrics(signals: list[dict]) -> dict[str, dict]:
     metrics: dict[str, dict] = {}
     for release_type in sorted({item["release_type"] for item in signals}):
@@ -343,11 +452,12 @@ def main() -> int:
     history_start = parse_date(str(config.get("history", {}).get("start_date", today.isoformat())))
     max_lookback = max(int(rule["lookback"]) for rules in config["signal_engine"]["rules"].values() for rule in rules)
     observation_start = history_start - timedelta(days=max(450, max_lookback * 35))
-    series_ids = sorted({rule["series_id"] for rules in config["signal_engine"]["rules"].values() for rule in rules})
+    series_ids = sorted({source_id for rules in config["signal_engine"]["rules"].values() for rule in rules for source_id in rule.get("source_series", [rule["series_id"]]) if rule.get("method") != "tone_change"})
     rules_by_series: dict[str, set[str]] = {}
     for release_type, rules in config["signal_engine"]["rules"].items():
         for rule in rules:
-            rules_by_series.setdefault(rule["series_id"], set()).add(release_type)
+            for source_id in rule.get("source_series", [rule["series_id"]]):
+                rules_by_series.setdefault(source_id, set()).add(release_type)
     series_cache: dict[str, dict[date, list[tuple[date, float]]]] = {}
     source_errors: dict[str, str] = {}
     source_records = 0
@@ -360,16 +470,25 @@ def main() -> int:
             source_errors[series_id] = str(exc)
             series_cache[series_id] = {}
 
+    derive_spread_cache(series_cache, vintage_dates)
+    tone_cache, tone_manifest = build_tone_cache(all_events)
+    tone_points = next(iter(tone_cache.values()), [])
+    series_cache["FOMC_TONE_CHANGE"] = {cutoff: tone_points for cutoff in vintage_dates}
     historical_signals = [
         evaluate_event(event, config, series_cache, today, checked_at, "historical", [record for record in historical_records if str(record.get("release_date", "")) < event["date"]])
         for event in historical_events
     ]
     upcoming_signals = [evaluate_event(event, config, series_cache, today, checked_at, "upcoming", historical_records) for event in upcoming_events]
     history_by_id = {record["event_id"]: record for record in historical_records}
+    selected_measures = measure_by_release_type(historical_records)
     for item in historical_signals:
-        grade, reason = grade_signal(item["signal"], history_by_id[item["event_id"]].get("price_reaction", {}).get("direction"))
+        history_record = history_by_id[item["event_id"]]
+        selected_measure = selected_measures.get(item["release_type"], "hourly_60m")
+        selected_reaction = history_record.get("price_reaction", {}) if selected_measure == "hourly_60m" else history_record.get("daily_reaction")
+        grade, reason = grade_signal(item["signal"], (selected_reaction or {}).get("direction"))
         item["grade"] = grade
         item["grade_reason"] = reason
+        item["win_measure"] = selected_measure
     metrics = track_record_metrics(historical_signals)
     for item in historical_signals + upcoming_signals:
         item["historical_context"] = metrics.get(item["release_type"], {"N": 0, "wins": 0, "losses": 0, "skipped": 0, "win_rate": None})
@@ -392,6 +511,7 @@ def main() -> int:
             updated["signal_revised_data_warning"] = signal["revised_data_warning"]
             updated["grade"] = signal["grade"]
             updated["grade_reason"] = signal["grade_reason"]
+            updated["win_measure"] = signal.get("win_measure")
             updated["historical_context"] = signal["historical_context"]
             updated["phase_note"] = "Phase 3 signal reconstruction uses FRED vintage_dates and is not a licensed real-time consensus backtest."
         updated_records.append(updated)
@@ -422,6 +542,7 @@ def main() -> int:
             "track_record": metrics,
         },
         "source_errors": source_errors,
+        "fomc_tone": tone_manifest,
         "records": all_signals,
     }
     signal_output.update(bundle)
@@ -432,6 +553,7 @@ def main() -> int:
     source_state = "ok" if not source_errors and all_signals else "unavailable" if not all_signals else "fallback"
     phase_status = {
         "fred_indicators": source_status("FRED indicator observations", FRED_OBSERVATIONS_URL, "unavailable" if source_errors else "ok", checked_at.isoformat(), f"Retrieved {len(series_ids) - len(source_errors)} of {len(series_ids)} configured indicator series using vintage_dates.", records=source_records, mode="vintage"),
+        "fomc_tone": source_status("Deterministic FOMC statement tone", "data/fomc_tone_terms.json", "ok" if tone_manifest.get("statement_count") else "unavailable", checked_at.isoformat(), f"Scored {tone_manifest.get('statement_count', 0)} official statements using version {tone_manifest.get('terms_version', 'unknown')} terms; {tone_manifest.get('backtest_score_count', 0)} tone-change points are available.", records=tone_manifest.get("statement_count", 0), mode="versioned_terms"),
         "signal_engine": source_status("Configurable signal engine", "data/signals.json", source_state, checked_at.isoformat(), f"Built {len(historical_signals)} historical reconstructions and {len(upcoming_signals)} upcoming signal records.", records=len(all_signals), mode="phase3"),
     }
     merged_sources = {**(prior_sources if isinstance(prior_sources, dict) else {}), **phase_status}

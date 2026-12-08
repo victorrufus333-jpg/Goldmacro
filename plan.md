@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Task 1 / correctness fixes.** Phases 1–4 and final hardening are complete. Task 2 is under audit. Tasks 3 and 4 are not started. The public ledger remains append-only and historical reconstructions remain separate from live locked calls.
+**Task 3 / coverage and signal diagnostics.** Phases 1–4 and final hardening are complete. Task 2 is complete; Task 3 implementation and final validation are in progress. Task 4 is not started. The public ledger remains append-only and historical reconstructions remain separate from live locked calls.
 
 ## Scope
 
@@ -99,8 +99,8 @@ The client adds a Methodology page and Track Record filters for all release type
 
 ## Task 2 extension — confidence and conviction
 
-Task 2 / confidence-engine audit is in progress. `scripts/confidence_core.py` is shared by `build_signals.py` and `build_confidence.py`. Historical reaction records are joined before correlation research. Positive measured relationships feed the directional score; non-positive and underpowered rows are labeled and use neutral multiplier 1.0. Similar cases are same release type, same BUY/SELL direction, and within the configured score range. The exact formula is `p=(wins+5)/(N+10)`, `edge=max(0,p-0.5)x200`, `sufficiency=min(1,N/20)`, and `conviction=edgexsufficiency`. The output reports in-sample and walk-forward validation separately, binomial tests versus 50%, and conviction calibration buckets. Thresholds remain unchanged. Tasks 3 and 4 have not started.
+Task 2 is complete. `scripts/confidence_core.py` is shared by `build_signals.py` and `build_confidence.py`. Historical reaction records are joined before correlation research. Positive measured relationships feed the directional score; non-positive and underpowered rows are labeled and use neutral multiplier 1.0. Similar cases are same release type, same BUY/SELL direction, and within the configured score range. The exact formula is `p=(wins+5)/(N+10)`, `edge=max(0,p-0.5)x200`, `sufficiency=min(1,N/20)`, and `conviction=edgexsufficiency`. The output reports in-sample and walk-forward validation separately, binomial tests versus 50%, and conviction calibration buckets. Thresholds remain unchanged.
 
 ## Task 3 and Task 4 boundary
 
-Task 3 will diagnose FOMC and PPI UNSURE outcomes, verify fixed indicator coverage, implement deterministic FOMC statement-tone evidence, and add a separate daily history measure when the primary hourly sample is underpowered. Task 4 will add official post-release actual/previous data, honest forecast-unavailable states, separate reaction statistics and first-60-minute excursion fields, DGS10 verification, and PWA support. Neither task has started.
+Task 3 diagnoses FOMC and PPI UNSURE outcomes, verifies fixed indicator coverage, implements deterministic FOMC statement-tone evidence, and adds a separate daily history measure without blending it with hourly results. Final validation and reporting are in progress. Task 4 will add official post-release actual/previous data, honest forecast-unavailable states, separate reaction statistics and first-60-minute excursion fields, DGS10 verification, and PWA support; it has not started.
