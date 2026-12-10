@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T06:47:25.790037+00:00",
+  "generated_at": "2026-12-10T07:28:59.345691+00:00",
   "sources": {
     "fred_history": {
       "name": "FRED release dates API",
@@ -51,7 +51,7 @@
       "name": "FRED indicator observations",
       "url": "https://api.stlouisfed.org/fred/series/observations",
       "state": "ok",
-      "last_checked": "2026-12-10T06:46:56.390086+00:00",
+      "last_checked": "2026-12-10T07:28:30.368779+00:00",
       "records": 17280,
       "detail": "Retrieved 18 of 18 configured indicator series using vintage_dates.",
       "mode": "vintage"
@@ -60,7 +60,7 @@
       "name": "Configurable signal engine",
       "url": "data/signals.json",
       "state": "ok",
-      "last_checked": "2026-12-10T06:46:56.390086+00:00",
+      "last_checked": "2026-12-10T07:28:30.368779+00:00",
       "records": 426,
       "detail": "Built 380 historical reconstructions and 46 upcoming signal records.",
       "mode": "phase3"
@@ -69,7 +69,7 @@
       "name": "Confidence and conviction engine",
       "url": "data/confidence.json",
       "state": "ok",
-      "last_checked": "2026-12-10T06:47:25.790037+00:00",
+      "last_checked": "2026-12-10T07:28:59.345691+00:00",
       "records": 426,
       "detail": "Built confidence contexts for 426 signals with correlation weights, exact conviction, binomial validation, and calibration outputs.",
       "mode": "task3"
@@ -78,7 +78,7 @@
       "name": "Deterministic FOMC statement tone",
       "url": "data/fomc_tone_terms.json",
       "state": "ok",
-      "last_checked": "2026-12-10T06:46:56.390086+00:00",
+      "last_checked": "2026-12-10T07:28:30.368779+00:00",
       "records": 46,
       "detail": "Scored 46 official statements using version 1 terms; 45 tone-change points are available.",
       "mode": "versioned_terms"
@@ -120,6 +120,6 @@
       "mode": "automatic_check"
     }
   },
-  "bundle_generated_at": "2026-12-10T06:46:56Z",
-  "bundle_run_id": "48490130557-1"
+  "bundle_generated_at": "2026-12-10T07:28:28Z",
+  "bundle_run_id": "48495907118-1"
 }
