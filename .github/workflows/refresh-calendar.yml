@@ -38,6 +38,9 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python3 scripts/build_historical.py
 
+      - name: Build Task 4 first-60-minute excursions
+        run: python3 scripts/build_excursions.py
+
       - name: Build Task 3 signals and tone evidence
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
@@ -48,6 +51,9 @@ jobs:
 
       - name: Build Task 3 confidence and conviction
         run: python3 scripts/build_confidence.py
+
+      - name: Build Task 4 outcomes and reaction statistics
+        run: python3 scripts/build_task4.py
 
       - name: Capture live locked signals
         run: python3 scripts/capture_locked_signals.py
@@ -62,7 +68,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/calendar.json data/status.json data/historical_reactions.json data/signals.json data/confidence.json data/locked_signals.json data/track_record.json data/chained_cases.json
+          git add data/calendar.json data/status.json data/historical_reactions.json data/signals.json data/confidence.json data/release_outcomes.json data/reaction_statistics.json data/locked_signals.json data/track_record.json data/chained_cases.json
           if git diff --cached --quiet; then
             echo "No generated data changes to commit."
           else

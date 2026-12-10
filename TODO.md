@@ -1,6 +1,6 @@
-# Gold Macro Signal — Task 3 / FOMC + PPI Coverage
+# Gold Macro Signal — Task 4 / Outcomes + Offline Shell
 
-Current status: Phases 1–4 and final hardening are complete; Task 2 is complete; Task 3 implementation is in progress; Task 4 is not started.
+Current status: Phases 1–4 and final hardening plus Tasks 2 and 3 are complete; Task 4 implementation and final validation are in progress.
 
 ## Phase 1 — Repository setup and calendar health
 
@@ -80,7 +80,8 @@ Current status: Phases 1–4 and final hardening are complete; Task 2 is complet
 
 ## Task 4 — additional features
 
-- [ ] Add official actual/previous data and honest forecast-unavailable states.
-- [ ] Add separate hourly/daily gold reaction statistics and first-60-minute OHLC excursions.
-- [ ] Verify and integrate DGS10 only with documented rationale and correlation treatment.
-- [ ] Add a base-path-safe PWA manifest, service worker, offline banner, and stale-data behavior.
+- [x] Add official actual/previous data and honest forecast-unavailable states; forecasts remain unavailable unless explicitly supplied as manual data.
+- [x] Add separate hourly/daily gold reaction statistics and first-60-minute OHLC excursions; unavailable hourly bars remain explicit.
+- [x] Verify DGS10 through the FRED API and mark it verified-but-inactive because the active DFII10 rationale is already present and no separate validated rationale was established.
+- [x] Add a base-path-safe PWA manifest, versioned service worker, offline banner, and network-first JSON/last-known behavior.
+- [ ] Complete final Task 4 validation, live deployment verification, and the six-part deviations report before declaring Task 4 complete.

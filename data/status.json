@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T06:42:30.529403+00:00",
+  "generated_at": "2026-12-10T20:25:41.730537+00:00",
   "sources": {
     "fred_history": {
       "name": "FRED release dates API",
@@ -118,6 +118,33 @@
       "records": 45,
       "detail": "Upcoming dates within 12 months by release: {'nfp': 12, 'cpi': 12, 'ppi': 12, 'fomc': 9}.",
       "mode": "automatic_check"
+    },
+    "official_release_outcomes": {
+      "name": "Official BLS/Federal Reserve outcome contracts",
+      "url": "data/release_outcomes.json",
+      "state": "ok",
+      "last_checked": "2026-12-10T20:25:41.730537+00:00",
+      "records": 426,
+      "detail": "Actual and previous values come from official BLS/Federal Reserve artifacts; forecast remains unavailable unless a manual entry is explicitly supplied.",
+      "mode": "task4"
+    },
+    "reaction_statistics": {
+      "name": "GC=F reaction statistics",
+      "url": "data/reaction_statistics.json",
+      "state": "ok",
+      "last_checked": "2026-12-10T20:25:41.730537+00:00",
+      "records": 379,
+      "detail": "Hourly and daily statistics are calculated separately with percentile-defined typical ranges.",
+      "mode": "task4"
+    },
+    "dgs10_verification": {
+      "name": "FRED DGS10 verification",
+      "url": "https://fred.stlouisfed.org/series/DGS10",
+      "state": "ok",
+      "last_checked": "2026-12-10T20:25:41.730537+00:00",
+      "records": 1,
+      "detail": "Verified through the FRED API, but not activated because Task 3 already uses DFII10 for the documented real-yield rationale and adding nominal DGS10 without a separately validated rationale would duplicate rate exposure.",
+      "mode": "verified_but_inactive"
     }
   },
   "bundle_generated_at": "2026-12-05T09:54:51Z",

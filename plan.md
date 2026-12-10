@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Task 3 / coverage and signal diagnostics.** Phases 1–4 and final hardening are complete. Task 2 is complete; Task 3 implementation and final validation are in progress. Task 4 is not started. The public ledger remains append-only and historical reconstructions remain separate from live locked calls.
+**Task 4 / outcomes, reaction statistics, excursions, and offline shell.** Phases 1–4 and final hardening plus Tasks 2 and 3 are complete. Task 4 implementation and final validation are in progress. The public ledger remains append-only and historical reconstructions remain separate from live locked calls.
 
 ## Scope
 
@@ -103,4 +103,4 @@ Task 2 is complete. `scripts/confidence_core.py` is shared by `build_signals.py`
 
 ## Task 3 and Task 4 boundary
 
-Task 3 diagnoses FOMC and PPI UNSURE outcomes, verifies fixed indicator coverage, implements deterministic FOMC statement-tone evidence, and adds a separate daily history measure without blending it with hourly results. Final validation and reporting are in progress. Task 4 will add official post-release actual/previous data, honest forecast-unavailable states, separate reaction statistics and first-60-minute excursion fields, DGS10 verification, and PWA support; it has not started.
+Task 3 diagnoses FOMC and PPI UNSURE outcomes, verifies fixed indicator coverage, implements deterministic FOMC statement-tone evidence, and adds a separate daily history measure without blending it with hourly results. Task 4 now adds official post-release actual/previous contracts, explicit forecast-unavailable states, separate hourly/daily reaction statistics, first-60-minute OHLC excursions, DGS10 verification with an inactive decision where rationale is insufficient, and a base-path-safe PWA shell with last-known offline labeling. Final Task 4 validation and reporting remain in progress.

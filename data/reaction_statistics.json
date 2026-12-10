@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-10T20:25:41.730537+00:00",
+  "measure_definitions": {
+    "hourly_reaction": "Hourly 60-minute close reaction; not a spike statistic.",
+    "daily_reaction": "Daily close-to-close reaction; never mixed with hourly.",
+    "typical_range": "25th to 75th percentile inclusive."
+  },
+  "source": {
+    "provider": "Yahoo Finance via yfinance",
+    "symbol": "GC=F",
+    "instrument_label": "COMEX gold futures front-month proxy; not spot XAUUSD",
+    "source_url": "https://finance.yahoo.com/quote/GC=F/history",
+    "retrieved_at": "2026-12-05T10:17:56.432913+00:00",
+    "adjustment": "unadjusted OHLC close",
+    "hourly_interval": "1h",
+    "daily_interval": "1d",
+    "hourly_rows": 13793,
+    "daily_rows": 2250
+  },
+  "limits": [
+    "GC=F is a COMEX gold-futures proxy, not spot XAUUSD.",
+    "Yahoo hourly history is limited to approximately 730 days.",
+    "Unavailable observations are excluded from N and never converted to zero."
+  ],
+  "by_release_type": {
+    "cpi": {
+      "hourly_reaction": {
+        "N": 27,
+        "average_pct": -0.006522398719880813,
+        "median_pct": 0.03388669570424089,
+        "minimum_pct": -0.7695604066758577,
+        "maximum_pct": 1.057390619006656,
+        "typical_range_pct": {
+          "definition": "25th to 75th percentile inclusive",
+          "p25": -0.2983072035557712,
+          "p75": 0.18173821560462824
+        },
+        "release_type": "cpi",
+        "measure": "hourly_reaction"
+      },
+      "daily_reaction": {
+        "N": 98,
+        "average_pct": 0.07950445530749915,
+        "median_pct": 0.11101500240954001,
+        "minimum_pct": -3.174118119349721,
+        "maximum_pct": 3.106744556558683,
+        "typical_range_pct": {
+          "definition": "25th to 75th percentile inclusive",
+          "p25": -0.4605405993783004,
+          "p75": 0.6710772897280375
+        },
+        "release_type": "cpi",
+        "measure": "daily_reaction"
+      }
+    },
+    "fomc": {
+      "hourly_reaction": {
+        "N": 20,
+        "average_pct": -0.36313476712347403,
+        "median_pct": -0.23262638113860892,
+        "minimum_pct": -3.3355363366292585,
+        "maximum_pct": 1.7320839719260999,
+        "typical_range_pct": {
+          "definition": "25th to 75th percentile inclusive",
+          "p25": -0.9799282278004969,
+          "p75": 0.3950396385275227
+        },
+        "release_type": "fomc",
+        "measure": "hourly_reaction"
+      },
+      "daily_reaction": {
+        "N": 43,
+        "average_pct": -0.018746367172849162,
+        "median_pct": 0.2790520479483414,
+        "minimum_pct": -5.933172427837356,
+        "maximum_pct": 2.3832160627976657,
+        "typical_range_pct": {
+          "definition": "25th to 75th percentile inclusive",
+          "p25": -1.1980456719467085,
+          "p75": 1.6229302951918603
+        },
+        "release_type": "fomc",
+        "measure": "daily_reaction"
+      }
+    },
+    "nfp": {
+      "hourly_reaction": {
+        "N": 29,
+        "average_pct": -0.09031987244840624,
+        "median_pct": 0.07902828830533841,
+        "minimum_pct": -1.6964043405448783,
+        "maximum_pct": 1.1268678162847716,
+        "typical_range_pct": {
+          "definition": "25th to 75th percentile inclusive",
+          "p25": -0.4882739742157906,
+          "p75": 0.2801362940011058
+        },
+        "release_type": "nfp",
+        "measure": "hourly_reaction"
+      },
+      "daily_reaction": {
+        "N": 7,
+        "average_pct": -0.35602111251798546,
+        "median_pct": 0.10769385148882038,
+        "minimum_pct": -2.9440050535696773,
+        "maximum_pct": 0.9602312751125663,
+        "typical_range_pct": {
+          "definition": "25th to 75th percentile inclusive",
+          "p25": -0.8165700614783279,
+          "p75": 0.508536131149524
+        },
+        "release_type": "nfp",
+        "measure": "daily_reaction"
+      }
+    },
+    "ppi": {
+      "hourly_reaction": {
+        "N": 27,
+        "average_pct": 0.10927429882310015,
+        "median_pct": 0.11674763480480779,
+        "minimum_pct": -0.9060212608857822,
+        "maximum_pct": 0.9816901218822012,
+        "typical_range_pct": {
+          "definition": "25th to 75th percentile inclusive",
+          "p25": -0.2042553828191245,
+          "p75": 0.41661478499173377
+        },
+        "release_type": "ppi",
+        "measure": "hourly_reaction"
+      },
+      "daily_reaction": {
+        "N": 88,
+        "average_pct": 0.016977479808600256,
+        "median_pct": 0.08765241082634677,
+        "minimum_pct": -5.933172427837356,
+        "maximum_pct": 3.0335392486023336,
+        "typical_range_pct": {
+          "definition": "25th to 75th percentile inclusive",
+          "p25": -0.3320174824913142,
+          "p75": 0.597534976562228
+        },
+        "release_type": "ppi",
+        "measure": "daily_reaction"
+      }
+    }
+  },
+  "bundle_generated_at": "2026-12-05T09:54:51Z",
+  "bundle_run_id": "task3-20261205T095451Z"
+}

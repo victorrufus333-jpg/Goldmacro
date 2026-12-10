@@ -1,6 +1,6 @@
 # Gold Macro Signal
 
-A free, calendar-driven research site for US macro releases that may matter to gold. Current status: **Task 3 / FOMC and PPI coverage implementation in progress**. Phases 1–4 and final hardening are complete; Task 2 is complete; Task 4 is not started. Missing or underpowered data remains UNSURE.
+A free, calendar-driven research site for US macro releases that may matter to gold. Current status: **Task 4 / outcomes, reaction statistics, excursions, and offline shell in progress**. Tasks 0–3 are complete; Task 4 remains in implementation and validation. Missing or underpowered data remains UNSURE.
 
 ## What Phase 1 and Phase 2 do
 
@@ -23,6 +23,8 @@ Final hardening adds the **Methodology** page and Track Record filters for all, 
 Task 2 adds `data/confidence.json` through `scripts/build_confidence.py` and shares calculations with `scripts/build_signals.py`. Positive correlation-derived weights feed the directional score; the original unweighted integer remains as `vote_strength`. Non-positive relationships and underpowered indicators are labeled explicitly and use a neutral multiplier of 1.0. Similar cases use the same release type, same direction, and configured model-score range. The exact formula is `p=(wins+5)/(N+10)`, `edge=max(0,p-0.5)x200`, `sufficiency=min(1,N/20)`, and `conviction=edgexsufficiency`. Release Detail shows direction, conviction, hit rate, N, win measure, and the correlation table. Historical walk-forward contexts use only earlier releases for outcomes and weights. These are estimated from historical data, not guarantees.
 
 Task 3 keeps the score thresholds unchanged and reports the actual reason for every UNSURE signal. It verifies the fixed FRED inputs, adds the FOMC DGS2-minus-DFF spread, inflation/labor/real-yield context, PPI cost and price inputs, and a deterministic versioned FOMC statement-term score when official statements are available. Hourly and daily GC=F reactions remain separate. The expanded bundle contains 379 historical and 47 upcoming records. Current directional validation is 91 wins and 86 losses from N=177, a 51.41% hit rate, p-value 0.763774: **No demonstrated edge yet at this sample size.**
+
+Task 4 adds `data/release_outcomes.json` with official actual/previous contracts for historical BLS/Federal Reserve releases and explicit forecast-unavailable reasons. It adds `data/reaction_statistics.json` with average, median, minimum, maximum, and 25th–75th percentile typical ranges for hourly and daily measures separately. Historical records now carry a separate first-60-minute OHLC excursion object when Yahoo provides the required hourly bars; unavailable cases remain unavailable. DGS10 is verified through FRED but marked verified-but-inactive because adding nominal-rate exposure without a separately validated rationale would duplicate the active DFII10 rationale. The PWA manifest and versioned service worker use network-first JSON refreshes and label offline data as last-known rather than live.
 
 ## Owner setup from a phone
 
@@ -59,7 +61,7 @@ A missing `FRED_API_KEY` is expected on a fresh checkout. In that case the pipel
 
 ## Current phase boundary
 
-The site is hosted on GitHub Pages at `https://victorrufus333-jpg.github.io/Goldmacro/`. GitHub Actions, not the Manus sandbox, performs automatic refreshes: the calendar/history/signal/confidence workflow runs daily, the lock-window workflow captures live locks, and the Pages workflow redeploys after generated JSON commits. The ledger starts empty until a real signal passes through the live lock window; historical reconstructions are never backfilled into it. `GC=F` remains a gold-futures proxy, not spot XAUUSD. Task 3 is in progress and Task 4 is not started.
+The site is hosted on GitHub Pages at `https://victorrufus333-jpg.github.io/Goldmacro/`. GitHub Actions, not the Manus sandbox, performs automatic refreshes: the daily workflow now runs the Task 4 excursion, outcome, and statistics stages, while the lock-window workflow refreshes outcome/statistics JSON without changing append-only ledgers. The ledger starts empty until a real signal passes through the live lock window; historical reconstructions are never backfilled into it. `GC=F` remains a gold-futures proxy, not spot XAUUSD. Task 4 is in progress; no later task exists in this prompt.
 
 ## Disclaimer
 

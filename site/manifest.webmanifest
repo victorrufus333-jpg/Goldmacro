@@ -1,0 +1,14 @@
+{
+  "name": "Gold Macro Signal",
+  "short_name": "XAU/MACRO",
+  "description": "Source-first macro release calendar and research signals for gold.",
+  "start_url": "/Goldmacro/?view=home",
+  "scope": "/Goldmacro/",
+  "display": "standalone",
+  "background_color": "#0a0b0d",
+  "theme_color": "#0a0b0d",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

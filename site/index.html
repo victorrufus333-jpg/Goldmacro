@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0b0d">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png" type="image/png">
   <meta name="description" content="Gold Macro Signal — a pre-release calendar and source-health tool for US macro releases.">
   <title>Gold Macro Signal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,5 +37,6 @@
     </footer>
   </div>
   <script src="./app.js" defer></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});</script>
 </body>
 </html>

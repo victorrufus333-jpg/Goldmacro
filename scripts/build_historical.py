@@ -133,7 +133,24 @@ def close_series(frame: pd.DataFrame, symbol: str) -> pd.Series:
     return series.sort_index()
 
 
-def fetch_gold_history(config: dict, start: date, end: date) -> tuple[pd.Series, pd.Series, dict]:
+def ohlc_frame(frame: pd.DataFrame, symbol: str) -> pd.DataFrame:
+    if frame is None or frame.empty:
+        return pd.DataFrame(columns=["Open", "High", "Low", "Close"])
+    if isinstance(frame.columns, pd.MultiIndex):
+        levels = [list(frame.columns.get_level_values(index)) for index in range(frame.columns.nlevels)]
+        if symbol in levels[-1]:
+            frame = frame.xs(symbol, axis=1, level=-1)
+        elif symbol in levels[0]:
+            frame = frame.xs(symbol, axis=1, level=0)
+    required = [column for column in ("Open", "High", "Low", "Close") if column in frame.columns]
+    if len(required) != 4:
+        return pd.DataFrame(columns=["Open", "High", "Low", "Close"])
+    output = frame[required].apply(pd.to_numeric, errors="coerce").dropna(subset=["High", "Low", "Close"])
+    output.index = pd.to_datetime(output.index, utc=True)
+    return output.sort_index()
+
+
+def fetch_gold_history(config: dict, start: date, end: date) -> tuple[pd.Series, pd.Series, pd.DataFrame, dict]:
     gold = config["gold_price"]
     symbol = gold["symbol"]
     retrieved_at = datetime.now(timezone.utc).isoformat()
@@ -146,9 +163,10 @@ def fetch_gold_history(config: dict, start: date, end: date) -> tuple[pd.Series,
     hourly_period = f"{hourly_days}d"
     hourly_frame = yf.download(symbol, period=hourly_period, interval=gold["hourly_interval"], auto_adjust=False, actions=False, progress=False, threads=False)
     hourly = close_series(hourly_frame, symbol)
+    hourly_ohlc = ohlc_frame(hourly_frame, symbol)
     if daily.empty and hourly.empty:
         raise SourceError(f"Yahoo Finance returned no usable Close data for {symbol}")
-    return hourly, daily, {
+    return hourly, daily, hourly_ohlc, {
         "provider": gold["provider"],
         "symbol": symbol,
         "instrument_label": gold["instrument_label"],
@@ -230,9 +248,42 @@ def daily_reaction(event: dict, daily: pd.Series) -> dict | None:
     }
 
 
-def make_record(event: dict, hourly: pd.Series, daily: pd.Series, gold_manifest: dict) -> dict:
+def first_60m_excursion(event: dict, hourly_ohlc: pd.DataFrame) -> dict | None:
+    if hourly_ohlc is None or hourly_ohlc.empty:
+        return None
+    release = pd.Timestamp(event["times"]["et"]).tz_convert("UTC")
+    window_end = release + pd.Timedelta(minutes=60)
+    before = hourly_ohlc[hourly_ohlc.index < release]
+    window = hourly_ohlc[(hourly_ohlc.index >= release) & (hourly_ohlc.index <= window_end)]
+    if before.empty or window.empty:
+        return None
+    reference_time = pd.Timestamp(before.index[-1])
+    reference_price = float(before.iloc[-1]["Close"])
+    high_time = pd.Timestamp(window["High"].idxmax())
+    low_time = pd.Timestamp(window["Low"].idxmin())
+    high_price = float(window.loc[high_time, "High"])
+    low_price = float(window.loc[low_time, "Low"])
+    if not reference_price:
+        return None
+    return {
+        "measure": "first_60m_excursion",
+        "definition": "First 60 minutes after release using hourly OHLC; separate from close-to-close reaction.",
+        "reference": {"timestamp": reference_time.isoformat(), "price": reference_price},
+        "highest_high": {"timestamp": high_time.isoformat(), "price": high_price},
+        "lowest_low": {"timestamp": low_time.isoformat(), "price": low_price},
+        "upward_excursion_pct": (high_price - reference_price) / reference_price * 100,
+        "downward_excursion_pct": (reference_price - low_price) / reference_price * 100,
+        "high_low_range_pct": (high_price - low_price) / reference_price * 100,
+        "window_start": release.isoformat(),
+        "window_end": window_end.isoformat(),
+        "interval": "1h OHLC",
+    }
+
+
+def make_record(event: dict, hourly: pd.Series, daily: pd.Series, hourly_ohlc: pd.DataFrame, gold_manifest: dict) -> dict:
     hourly_measure = hourly_reaction(event, hourly)
     daily_measure = daily_reaction(event, daily)
+    excursion = first_60m_excursion(event, hourly_ohlc)
     if hourly_measure is None and daily_measure is None:
         fallback = {
             "measure": "unavailable",
@@ -273,6 +324,7 @@ def make_record(event: dict, hourly: pd.Series, daily: pd.Series, gold_manifest:
         "price_reaction": fallback,
         "hourly_reaction": hourly_measure,
         "daily_reaction": daily_measure,
+        "first_60m_excursion": excursion,
         "reaction_status": "hourly_primary" if hourly_measure else "daily_only" if daily_measure else "unavailable",
     }
 
@@ -342,12 +394,13 @@ def main() -> int:
         return 1
 
     try:
-        hourly, daily, gold_manifest = fetch_gold_history(config, start, end)
+        hourly, daily, hourly_ohlc, gold_manifest = fetch_gold_history(config, start, end)
         source_status["gold_price_hourly"] = make_source_status(name=config["gold_price"]["provider"], url=config["gold_price"]["source_url"], state="ok" if not hourly.empty else "unavailable", checked_at=checked_at, detail=f"Loaded {len(hourly)} hourly {config['gold_price']['symbol']} rows; Yahoo hourly history is limited to approximately {config['gold_price']['hourly_history_limit_days']} days.", records=len(hourly), mode="hourly")
         source_status["gold_price_daily"] = make_source_status(name=config["gold_price"]["provider"], url=config["gold_price"]["source_url"], state="ok" if not daily.empty else "unavailable", checked_at=checked_at, detail=f"Loaded {len(daily)} daily {config['gold_price']['symbol']} rows for the daily fallback.", records=len(daily), mode="daily_fallback")
     except Exception as exc:
         hourly = pd.Series(dtype="float64")
         daily = pd.Series(dtype="float64")
+        hourly_ohlc = pd.DataFrame(columns=["Open", "High", "Low", "Close"])
         gold_manifest = {
             "provider": config["gold_price"]["provider"],
             "symbol": config["gold_price"]["symbol"],
@@ -370,7 +423,7 @@ def main() -> int:
             print(json.dumps({"generated_at": checked_at, "records": len(prior_records), "retained": True, "reason": "Gold refresh failed; prior reactions retained.", "sources": source_status}, indent=2))
             return 0
 
-    records = [make_record(event, hourly, daily, gold_manifest) for event in all_events if event.get("release_type") not in stale_types]
+    records = [make_record(event, hourly, daily, hourly_ohlc, gold_manifest) for event in all_events if event.get("release_type") not in stale_types]
     existing_ids = {record.get("event_id") for record in records}
     records.extend(item for item in prior_records if isinstance(item, dict) and item.get("release_type") in stale_types and item.get("event_id") not in existing_ids)
     measures = Counter(record["price_reaction"]["measure"] for record in records)
@@ -385,6 +438,7 @@ def main() -> int:
         "measure_definitions": {
             "hourly_60m": "Primary measure: last hourly Close before the release to the first hourly Close at or after 60 minutes after the release.",
             "daily_close_to_close": "Separate daily measure: previous available trading-day Close to the release-day Close; never blended with hourly results.",
+            "first_60m_excursion": "Separate first-60-minute OHLC measure: pre-release reference, highest high, lowest low, upward/downward excursion, and high-low range; unavailable when hourly OHLC is unavailable.",
             "unavailable": "No usable source observations; never converted to a zero or a guessed result.",
         },
         "summary": {"records": len(records), "by_release_type": dict(by_type), "by_measure": dict(measures)},

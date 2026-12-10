@@ -11,6 +11,8 @@ const SOURCE_LABELS = {
   historical_reactions: "Reaction database",
   fred_indicators: "FRED indicators",
   fomc_tone: "FOMC tone terms",
+  official_release_outcomes: "Official release outcomes",
+  reaction_statistics: "Reaction statistics",
   signal_engine: "Signal engine",
   confidence_engine: "Confidence engine",
 };
@@ -26,6 +28,8 @@ const SOURCE_URLS = {
   historical_reactions: "./data/historical_reactions.json",
   fred_indicators: "https://api.stlouisfed.org/fred/series/observations",
   fomc_tone: "./data/fomc_tone_terms.json",
+  official_release_outcomes: "./data/release_outcomes.json",
+  reaction_statistics: "./data/reaction_statistics.json",
   signal_engine: "./data/signals.json",
   confidence_engine: "./data/confidence.json",
 };
@@ -38,6 +42,8 @@ let reactionHistory = { records: [] };
 let trackRecord = { records: [], summary: {} };
 let chainedCases = { records: [], summary: {} };
 let confidence = { records: {}, validation: {}, indicator_reliability: [] };
+let outcomes = { records: [] };
+let reactionStats = { by_release_type: {} };
 let countdownTimer;
 
 function esc(value) {
@@ -74,8 +80,14 @@ function pageLink(view, label) {
   return `<a class="nav-link" data-view="${view}" href="./?view=${view}">${label}</a>`;
 }
 
+function offlineNotice() {
+  if (navigator.onLine !== false) return "";
+  const generated = status.bundle_generated_at || status.generated_at || "not available";
+  return `<div class="phase-notice" role="status"><span class="phase-number">OFFLINE</span><div><strong>Last-known data only</strong><p>The network is unavailable. This view is cached and is not live. Generated bundle: ${esc(generated)}.</p></div></div>`;
+}
+
 function nav(view) {
-  return `<nav class="nav" aria-label="Primary navigation">
+  return `${offlineNotice()}<nav class="nav" aria-label="Primary navigation">
     ${pageLink("home", "Overview")}
     ${pageLink("calendar", "Calendar")}
     ${pageLink("track", "Track Record")}
@@ -85,7 +97,7 @@ function nav(view) {
 }
 
 function phaseNotice() {
-  return `<aside class="phase-notice"><span class="phase-number">03</span><div><strong>Task 3 / FOMC + PPI signal diagnosis</strong><p>Phases 1–4 and final hardening are complete. Task 3 is in progress; Task 4 is not started. Signals use the GC=F COMEX gold-futures proxy, not spot XAUUSD.</p></div><span class="notice-mark">/ /</span></aside>`;
+  return `<aside class="phase-notice"><span class="phase-number">04</span><div><strong>Task 4 / outcomes, reactions + offline shell</strong><p>Task 3 is complete. Task 4 is in progress: official actual/previous contracts, honest forecast-unavailable states, separate reaction statistics, first-60-minute OHLC excursions, verified-but-inactive DGS10, and a cautious PWA shell. Signals use the GC=F COMEX gold-futures proxy, not spot XAUUSD.</p></div><span class="notice-mark">/ /</span></aside>`;
 }
 
 function sourceSummary() {
@@ -170,7 +182,7 @@ function calendarView() {
 }
 
 function statusView() {
-  const sourceKeys = ["fred_releases", "bls_schedules", "federal_reserve_fomc", "calendar_coverage", "fred_history", "fomc_history", "gold_price_hourly", "gold_price_daily", "historical_reactions", "fred_indicators", "fomc_tone", "signal_engine", "confidence_engine"];
+  const sourceKeys = ["fred_releases", "bls_schedules", "federal_reserve_fomc", "calendar_coverage", "fred_history", "fomc_history", "gold_price_hourly", "gold_price_daily", "historical_reactions", "fred_indicators", "fomc_tone", "official_release_outcomes", "reaction_statistics", "signal_engine", "confidence_engine"];
   return `${nav("status")}<section class="page-heading"><p class="eyebrow">DATA PROVENANCE</p><h1>Status</h1><p>Health is reported per source. Stale means the last known data was kept after a failed refresh; unavailable means no verified records exist.</p></section><div class="status-grid">${sourceKeys.map((key) => {
     const item = status.sources?.[key] || { name: SOURCE_LABELS[key], state: "unavailable", detail: "No status has been recorded yet.", records: 0 };
     const sourceUrl = item.url || SOURCE_URLS[key];
@@ -245,6 +257,39 @@ function currentReleaseId() {
   return match ? decodeURIComponent(match[1]) : null;
 }
 
+function outcomeById(id) {
+  return (outcomes.records || []).find((item) => item.event_id === id);
+}
+
+function outcomeValue(item) {
+  if (!item || item.state !== "available") return `<span class="muted">UNAVAILABLE</span><small>${esc(item?.reason || "No official value is available.")}</small>`;
+  return `<strong>${esc(item.value ?? "—")}</strong><small>${esc(item.observation_date || item.release_timestamp || item.units || "official source")}</small>`;
+}
+
+function outcomePanel(outcome) {
+  if (!outcome) return `<section class="section-block detail-section"><div class="empty-panel">No Task 4 outcome contract is available for this release.</div></section>`;
+  return `<section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">TASK 4 / OFFICIAL RELEASE DATA</p><h2>Actual, previous, forecast</h2></div><span class="status-count">${esc(outcome.retrieved_at || "not retrieved")}</span></div><div class="outcome-grid"><div><span>ACTUAL</span>${outcomeValue(outcome.actual)}</div><div><span>PREVIOUS</span>${outcomeValue(outcome.previous)}</div><div><span>FORECAST</span>${outcomeValue(outcome.forecast)}</div></div><p class="detail-copy">Actual and previous values use official BLS/Federal Reserve artifacts only. Forecast is never fabricated. Source: <a class="source-link" href="${esc(outcome.source_url || outcome.actual?.source_url || "#")}" target="_blank" rel="noreferrer">official source ↗</a></p></section>`;
+}
+
+function excursionPanel(history) {
+  const excursion = history?.first_60m_excursion;
+  if (!excursion) return `<section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">TASK 4 / FIRST 60-MINUTE EXCURSION</p><h2>Unavailable</h2></div></div><p class="detail-copy">Hourly OHLC data was unavailable for this release. No spike value was guessed. This measure is separate from close-to-close reaction and uses GC=F, not spot XAUUSD.</p></section>`;
+  return `<section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">TASK 4 / FIRST 60-MINUTE EXCURSION</p><h2>OHLC range after release</h2></div><span class="status-count">${esc(excursion.interval)}</span></div><div class="outcome-grid"><div><span>REFERENCE</span><strong>${Number(excursion.reference.price).toFixed(3)}</strong><small>${esc(excursion.reference.timestamp)}</small></div><div><span>HIGH / TIME</span><strong>${Number(excursion.highest_high.price).toFixed(3)}</strong><small>${esc(excursion.highest_high.timestamp)}</small></div><div><span>LOW / TIME</span><strong>${Number(excursion.lowest_low.price).toFixed(3)}</strong><small>${esc(excursion.lowest_low.timestamp)}</small></div><div><span>EXCURSIONS</span><strong>+${Number(excursion.upward_excursion_pct).toFixed(3)}% / ${Number(excursion.downward_excursion_pct).toFixed(3)}%</strong><small>high-low ${Number(excursion.high_low_range_pct).toFixed(3)}%</small></div></div><p class="detail-copy">Reference is the last hourly close before release. High, low, and range are first-60-minute OHLC statistics, not the close-to-close reaction. GC=F proxy.</p></section>`;
+}
+
+function reactionStatsTable() {
+  const rows = [];
+  for (const type of RELEASE_ORDER) {
+    const measures = reactionStats.by_release_type?.[type];
+    if (!measures) continue;
+    for (const key of ["hourly_reaction", "daily_reaction"]) {
+      const item = measures[key];
+      rows.push(`<tr><td>${type.toUpperCase()}</td><td>${key === "hourly_reaction" ? "Hourly 60m" : "Daily close-to-close"}</td><td>${esc(item.N)}</td><td>${item.average_pct == null ? "—" : Number(item.average_pct).toFixed(3)}%</td><td>${item.median_pct == null ? "—" : Number(item.median_pct).toFixed(3)}%</td><td>${item.minimum_pct == null ? "—" : Number(item.minimum_pct).toFixed(3)}%</td><td>${item.maximum_pct == null ? "—" : Number(item.maximum_pct).toFixed(3)}%</td><td>${item.typical_range_pct.p25 == null ? "—" : `${Number(item.typical_range_pct.p25).toFixed(3)}% to ${Number(item.typical_range_pct.p75).toFixed(3)}%`}</td></tr>`);
+    }
+  }
+  return `<div class="table-wrap"><table class="evidence-table"><thead><tr><th>Type</th><th>Measure</th><th>N</th><th>Avg</th><th>Median</th><th>Min</th><th>Max</th><th>Typical range</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+}
+
 function releaseDetailView() {
   const id = currentReleaseId();
   const event = eventById(id);
@@ -256,13 +301,14 @@ function releaseDetailView() {
   const indicators = signal?.leading_indicators || historical?.leading_indicators || [];
   const reaction = historical?.price_reaction || record?.reaction;
   const context = signal?.historical_context || historical?.historical_context || record?.historical_context_at_lock;
+  const outcome = outcomeById(id);
   const badge = signal ? `<span class="signal-pill ${signalClass(signal)}">${esc(signal.signal)}</span>` : record ? `<span class="signal-pill ${signalClass(record)}">${esc(record.signal)}</span>` : `<span class="signal-pill unsure">UNSURE</span>`;
   const confidenceData = signal?.confidence || confidence.records?.[id];
   const measureSummary = confidence.measure_summary?.[signal?.release_type || historical?.release_type || ""];
   const unsurenote = signal?.signal === "UNSURE" ? `<p class="detail-copy"><strong>Why UNSURE:</strong> ${esc(signal.reason || "No directional score cleared the unchanged thresholds.")} Usable votes: ${esc(signal.available_votes ?? "—")}/${esc(signal.leading_indicators?.length ?? "—")}; missing or stale: ${esc(signal.missing_indicators ?? "—")}.</p>` : "";
   return `${nav("release")}<section class="page-heading"><p class="eyebrow">RELEASE DETAIL / ${esc(label)}</p><h1>${esc(title)}</h1><p>${event ? `${esc(formatDate(event.times?.et || event.date, "America/New_York"))} · ${esc(formatTime(event.times?.et, "America/New_York"))} ET · ${esc(formatTime(event.times?.wat, "Africa/Lagos"))} WAT` : "No verified calendar record is available for this ID."}</p><p class="detail-copy">Price data is GC=F COMEX gold futures, not spot XAUUSD.</p></section>
     <section class="detail-grid"><article class="detail-card"><div class="detail-card-top"><span class="eyebrow">SIGNAL STATE</span>${badge}</div><h2>${esc(signal?.lock_state?.replaceAll("_", " ") || record?.grade || historical?.signal_state || "Not recorded")}</h2><p>${esc(signal?.reason || record?.grade_reason || historical?.signal_reason || "This release has no live locked record.")}</p>${unsurenote}<dl><div><dt>SCORE</dt><dd>${esc(signal?.model_score ?? record?.model_score ?? historical?.model_score ?? "—")}</dd></div><div><dt>VOTE STRENGTH</dt><dd>${esc(signal?.vote_strength ?? confidenceData?.vote_strength ?? "—")}</dd></div><div><dt>VINTAGE</dt><dd>${esc(signal?.data_vintage || record?.data_vintage || historical?.signal_data_vintage || "—")}</dd></div><div><dt>HISTORICAL N</dt><dd>${esc(context?.N ?? "—")}</dd></div></dl></article><article class="detail-card"><div class="detail-card-top"><span class="eyebrow">POST-RELEASE REACTION</span><span class="status-count">${esc(reaction?.measure || "not graded")}</span></div><h2>${esc(record?.grade || historical?.grade || "UNSURE-skipped")}</h2><p>${reaction ? `Direction ${esc(reaction.direction || "—")} · return ${reaction.return_pct == null ? "—" : `${Number(reaction.return_pct).toFixed(3)}%`}` : "A reaction is only added after the release and a usable gold observation."}</p><p class="detail-copy">Hourly and daily reactions are kept separate. ${measureSummary ? `Type counts: hourly N ${esc(measureSummary.hourly_N)}, daily N ${esc(measureSummary.daily_N)}; selected ${esc(measureSummary.selected_measure)}.` : ""}</p><a class="source-link" href="./?view=track">Open immutable track record ↗</a></article></section>
-    <section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">TASK 3 / CONFIDENCE + COVERAGE EVIDENCE</p><h2>Directional context</h2></div></div>${confidenceSummary(confidenceData)}</section><section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">CORRELATION RESEARCH</p><h2>Indicator reliability for ${esc(label)}</h2></div><span class="status-count">same reaction measure</span></div>${reliabilityTable(confidenceData)}</section><section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">INDICATOR EVIDENCE</p><h2>Votes at the cutoff</h2></div><span class="status-count">${esc(signal?.data_vintage || historical?.signal_data_vintage || "No vintage")}</span></div><div class="indicator-list">${indicators.map((item) => `<article class="indicator-row"><div><strong>${esc(item.series_id)}</strong><span>${esc(item.label || "Indicator")}</span></div><div><span class="indicator-value">${item.value == null ? "—" : esc(item.value)}</span><small>${esc(item.vote_label || item.status || "unavailable")} · ${esc(item.observation_date || "no observation")}</small></div></article>`).join("") || `<div class="empty-panel">No indicator votes are recorded for this release.</div>`}</div></section>`;
+    <section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">TASK 3 / CONFIDENCE + COVERAGE EVIDENCE</p><h2>Directional context</h2></div></div>${confidenceSummary(confidenceData)}</section><section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">CORRELATION RESEARCH</p><h2>Indicator reliability for ${esc(label)}</h2></div><span class="status-count">same reaction measure</span></div>${reliabilityTable(confidenceData)}</section><section class="section-block detail-section"><div class="section-heading"><div><p class="eyebrow">INDICATOR EVIDENCE</p><h2>Votes at the cutoff</h2></div><span class="status-count">${esc(signal?.data_vintage || historical?.signal_data_vintage || "No vintage")}</span></div><div class="indicator-list">${indicators.map((item) => `<article class="indicator-row"><div><strong>${esc(item.series_id)}</strong><span>${esc(item.label || "Indicator")}</span></div><div><span class="indicator-value">${item.value == null ? "—" : esc(item.value)}</span><small>${esc(item.vote_label || item.status || "unavailable")} · ${esc(item.observation_date || "no observation")}</small></div></article>`).join("") || `<div class="empty-panel">No indicator votes are recorded for this release.</div>`}</div></section>${outcomePanel(outcome)}${excursionPanel(historical)}`;
 }
 
 function trackRecordView() {
@@ -290,7 +336,7 @@ function trackRecordViewFinal() {
 }
 
 function methodologyView() {
-  return `${nav("methodology")}<section class="page-heading"><p class="eyebrow">METHOD / CONFIGURATION</p><h1>Methodology</h1><p>Gold Macro Signal is a source-first educational research tool. It refuses to fill missing inputs with guesses.</p></section>${validationBanner()}<section class="method-grid"><article class="method-card"><span class="eyebrow">01 / CALENDAR</span><h2>Release timing</h2><p>NFP, CPI, and PPI use verified FRED release dates at 8:30 AM ET. FOMC uses the Federal Reserve calendar at 2:00 PM ET. Every page shows ET and WAT.</p></article><article class="method-card"><span class="eyebrow">02 / VOTES</span><h2>Indicator rules</h2><p>Each release has configured FRED series, lookbacks, native-unit thresholds, and a gold-bias direction. Every vote carries its vintage and observation date. FOMC also uses a derived DGS2−DFF spread and a deterministic statement-tone change when official statements are available.</p></article><article class="method-card"><span class="eyebrow">03 / SIGNAL</span><h2>BUY / SELL / UNSURE</h2><p>BUY requires weighted score at least 2. SELL requires weighted score at most -2. At least 3 usable votes are required and missing or stale indicators must not exceed 40%. The original unweighted integer is retained as vote strength. These thresholds were not loosened.</p></article><article class="method-card"><span class="eyebrow">04 / CONFIDENCE</span><h2>Exact conviction formula</h2><p>For same-type, same-direction, score-window cases: p=(wins+5)/(N+10); edge=max(0,p−0.5)×200; sufficiency=min(1,N/20); conviction=edge×sufficiency. Hit rate p, direction, N, and the win measure are shown even for UNSURE.</p></article><article class="method-card"><span class="eyebrow">05 / CORRELATION</span><h2>Indicator research</h2><p>Each release detail shows Spearman rho, p-value, N, weight, and validation treatment for every configured indicator. Positive validated relationships increase the directional multiplier; underpowered rows are marked unvalidated.</p></article><article class="method-card"><span class="eyebrow">06 / WALK-FORWARD</span><h2>Point-in-time validation</h2><p>Historical walk-forward contexts use only earlier releases for both case outcomes and correlation weights. In-sample results use the full historical sample for comparison. A binomial two-sided test against 50% is shown separately.</p></article><article class="method-card"><span class="eyebrow">07 / REACTION</span><h2>Gold measurement</h2><p>Hourly 60-minute and daily close-to-close reactions are stored separately. The signal uses hourly when that release type has at least 8 directional hourly cases; otherwise it uses daily and labels that choice. GC=F is a COMEX gold-futures proxy, not spot XAUUSD.</p></article></section><section class="section-block"><div class="section-heading"><div><p class="eyebrow">TASK 3 / DIAGNOSTIC EVIDENCE</p><h2>Why signals are UNSURE</h2></div><span class="status-count">thresholds unchanged</span></div>${task3Table()}</section><section class="method-note"><span class="notice-mark">/ /</span><div><p class="eyebrow">LIMITS</p><h2>Research, not advice.</h2><p>Estimated from historical data. Not a guarantee. FRED vintages are not a licensed real-time consensus feed. GC=F is a COMEX futures proxy, not spot XAUUSD. The recent NFP miss is retained as a loss and is not used as a hand-tuned exception.</p></div></section>`;
+  return `${nav("methodology")}<section class="page-heading"><p class="eyebrow">METHOD / CONFIGURATION</p><h1>Methodology</h1><p>Gold Macro Signal is a source-first educational research tool. It refuses to fill missing inputs with guesses.</p></section>${validationBanner()}<section class="method-grid"><article class="method-card"><span class="eyebrow">01 / CALENDAR</span><h2>Release timing</h2><p>NFP, CPI, and PPI use verified FRED release dates at 8:30 AM ET. FOMC uses the Federal Reserve calendar at 2:00 PM ET. Every page shows ET and WAT.</p></article><article class="method-card"><span class="eyebrow">02 / VOTES</span><h2>Indicator rules</h2><p>Each release has configured FRED series, lookbacks, native-unit thresholds, and a gold-bias direction. Every vote carries its vintage and observation date. FOMC also uses a derived DGS2−DFF spread and a deterministic statement-tone change when official statements are available.</p></article><article class="method-card"><span class="eyebrow">03 / SIGNAL</span><h2>BUY / SELL / UNSURE</h2><p>BUY requires weighted score at least 2. SELL requires weighted score at most -2. At least 3 usable votes are required and missing or stale indicators must not exceed 40%. The original unweighted integer is retained as vote strength. These thresholds were not loosened.</p></article><article class="method-card"><span class="eyebrow">04 / CONFIDENCE</span><h2>Exact conviction formula</h2><p>For same-type, same-direction, score-window cases: p=(wins+5)/(N+10); edge=max(0,p−0.5)×200; sufficiency=min(1,N/20); conviction=edge×sufficiency. Hit rate p, direction, N, and the win measure are shown even for UNSURE.</p></article><article class="method-card"><span class="eyebrow">05 / CORRELATION</span><h2>Indicator research</h2><p>Each release detail shows Spearman rho, p-value, N, weight, and validation treatment for every configured indicator. Positive validated relationships increase the directional multiplier; underpowered rows are marked unvalidated.</p></article><article class="method-card"><span class="eyebrow">06 / WALK-FORWARD</span><h2>Point-in-time validation</h2><p>Historical walk-forward contexts use only earlier releases for both case outcomes and correlation weights. In-sample results use the full historical sample for comparison. A binomial two-sided test against 50% is shown separately.</p></article><article class="method-card"><span class="eyebrow">07 / REACTION</span><h2>Gold measurement</h2><p>Hourly 60-minute and daily close-to-close reactions are stored separately. The signal uses hourly when that release type has at least 8 directional hourly cases; otherwise it uses daily and labels that choice. GC=F is a COMEX gold-futures proxy, not spot XAUUSD.</p></article></section><section class="section-block"><div class="section-heading"><div><p class="eyebrow">TASK 3 / DIAGNOSTIC EVIDENCE</p><h2>Why signals are UNSURE</h2></div><span class="status-count">thresholds unchanged</span></div>${task3Table()}</section><section class="section-block"><div class="section-heading"><div><p class="eyebrow">TASK 4 / REACTION STATISTICS</p><h2>Hourly and daily, never mixed</h2></div><span class="status-count">25th–75th percentile typical range</span></div>${reactionStatsTable()}<p class="detail-copy">Source: Yahoo Finance via yfinance, symbol GC=F, with generated time and interval in <a class="source-link" href="./?view=status">Status</a>. Average, median, minimum, maximum, and typical range are calculated separately for each release type and measure. DGS10 is verified through FRED but remains inactive because its nominal-rate exposure is not separately justified beyond the active DFII10 rationale.</p></section><section class="method-note"><span class="notice-mark">/ /</span><div><p class="eyebrow">LIMITS</p><h2>Research, not advice.</h2><p>Estimated from historical data. Not a guarantee. FRED vintages are not a licensed real-time consensus feed. GC=F is a COMEX futures proxy, not spot XAUUSD. The recent NFP miss is retained as a loss and is not used as a hand-tuned exception. Forecasts remain unavailable unless sourced from an explicit manual entry.</p></div></section>`;
 }
 
 function getView() {
@@ -341,6 +387,8 @@ async function loadData() {
     ["data/track_record.json", "trackRecord"],
     ["data/chained_cases.json", "chainedCases"],
     ["data/confidence.json", "confidence"],
+    ["data/release_outcomes.json", "outcomes"],
+    ["data/reaction_statistics.json", "reactionStats"],
   ];
   try {
     const results = await Promise.all(dataFiles.map(async ([file]) => {
@@ -368,6 +416,8 @@ async function loadData() {
       trackRecord = values["data/track_record.json"];
       chainedCases = values["data/chained_cases.json"];
       confidence = values["data/confidence.json"];
+      outcomes = values["data/release_outcomes.json"];
+      reactionStats = values["data/reaction_statistics.json"];
     }
   } catch (error) {
     calendar = { events: [], source_status: {}, generated_at: null };
@@ -377,6 +427,8 @@ async function loadData() {
     trackRecord = { records: [], summary: {} };
     chainedCases = { records: [], summary: {} };
     confidence = { records: {}, validation: {}, indicator_reliability: [] };
+    outcomes = { records: [] };
+    reactionStats = { by_release_type: {} };
   }
   render();
 }
