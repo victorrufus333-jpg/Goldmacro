@@ -97,7 +97,7 @@ function nav(view) {
 }
 
 function phaseNotice() {
-  return `<aside class="phase-notice"><span class="phase-number">04</span><div><strong>Task 4 / outcomes, reactions + offline shell</strong><p>Task 3 is complete. Task 4 is in progress: official actual/previous contracts, honest forecast-unavailable states, separate reaction statistics, first-60-minute OHLC excursions, verified-but-inactive DGS10, and a cautious PWA shell. Signals use the GC=F COMEX gold-futures proxy, not spot XAUUSD.</p></div><span class="notice-mark">/ /</span></aside>`;
+  return `<aside class="phase-notice"><span class="phase-number">04</span><div><strong>Task 4 / outcomes, reactions + offline shell</strong><p>Task 4 is complete and published: official actual/previous contracts, honest forecast-unavailable states, separate reaction statistics, first-60-minute OHLC excursions, verified-but-inactive DGS10, and a cautious PWA shell. Signals use the GC=F COMEX gold-futures proxy, not spot XAUUSD.</p></div><span class="notice-mark">/ /</span></aside>`;
 }
 
 function sourceSummary() {
@@ -164,7 +164,7 @@ function eventRow(event, compact = false) {
 function homeView() {
   const event = nextEvent();
   const signal = signalFor(event);
-  return `${nav("home")}${phaseNotice()}${sourceSummary()}
+  return `${nav("home")}${sourceSummary()}
     <section class="hero-grid">
       <div class="hero-copy"><p class="eyebrow">GOLD MACRO MONITOR / GC=F PROXY</p><h1>The next verified release.</h1><p class="lede">A source-first calendar for the events that move the gold conversation. Price data is GC=F COMEX gold futures, not spot XAUUSD. Dates are collected before the release; nothing is inferred when a source is missing.</p></div>
       <div class="next-card ${event ? "has-event" : "empty"}">
@@ -173,7 +173,8 @@ function homeView() {
       </div>
     </section>
     <section class="section-block"><div class="section-heading"><div><p class="eyebrow">ALL FOUR RELEASE LANES</p><h2>This week at a glance</h2></div><a class="text-link" data-view="calendar" href="./?view=calendar">Open calendar →</a></div>${releaseStrip()}</section>
-    <section class="section-block"><div class="section-heading"><div><p class="eyebrow">RECENTLY VERIFIED</p><h2>Upcoming timeline</h2></div></div><div class="event-list">${(calendar.events || []).filter((item) => new Date(item.times?.et || item.date) >= new Date(Date.now() - 86400000)).slice(0, 4).map((item) => eventRow(item, true)).join("") || `<div class="empty-panel">No upcoming calendar records are available yet.</div>`}</div></section>`;
+    <section class="section-block"><div class="section-heading"><div><p class="eyebrow">RECENTLY VERIFIED</p><h2>Upcoming timeline</h2></div></div><div class="event-list">${(calendar.events || []).filter((item) => new Date(item.times?.et || item.date) >= new Date(Date.now() - 86400000)).slice(0, 4).map((item) => eventRow(item, true)).join("") || `<div class="empty-panel">No upcoming calendar records are available yet.</div>`}</div></section>
+    ${phaseNotice()}`;
 }
 
 function calendarView() {
