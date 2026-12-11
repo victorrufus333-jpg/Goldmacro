@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T20:25:41.730537+00:00",
+  "generated_at": "2026-12-11T06:07:32.369457+00:00",
   "sources": {
     "fred_history": {
       "name": "FRED release dates API",
@@ -51,8 +51,8 @@
       "name": "FRED indicator observations",
       "url": "https://api.stlouisfed.org/fred/series/observations",
       "state": "ok",
-      "last_checked": "2026-12-08T06:38:23.296241+00:00",
-      "records": 17264,
+      "last_checked": "2026-12-11T06:07:04.403124+00:00",
+      "records": 17287,
       "detail": "Retrieved 18 of 18 configured indicator series using vintage_dates.",
       "mode": "vintage"
     },
@@ -60,25 +60,25 @@
       "name": "Configurable signal engine",
       "url": "data/signals.json",
       "state": "ok",
-      "last_checked": "2026-12-08T06:38:23.296241+00:00",
-      "records": 426,
-      "detail": "Built 379 historical reconstructions and 47 upcoming signal records.",
+      "last_checked": "2026-12-11T06:07:04.403124+00:00",
+      "records": 424,
+      "detail": "Built 379 historical reconstructions and 45 upcoming signal records.",
       "mode": "phase3"
     },
     "confidence_engine": {
       "name": "Confidence and conviction engine",
       "url": "data/confidence.json",
       "state": "ok",
-      "last_checked": "2026-12-08T06:42:05.811711+00:00",
-      "records": 426,
-      "detail": "Built confidence contexts for 426 signals with correlation weights, exact conviction, binomial validation, and calibration outputs.",
+      "last_checked": "2026-12-11T06:07:30.709463+00:00",
+      "records": 424,
+      "detail": "Built confidence contexts for 424 signals with correlation weights, exact conviction, binomial validation, and calibration outputs.",
       "mode": "task3"
     },
     "fomc_tone": {
       "name": "Deterministic FOMC statement tone",
       "url": "data/fomc_tone_terms.json",
       "state": "ok",
-      "last_checked": "2026-12-08T06:38:23.296241+00:00",
+      "last_checked": "2026-12-11T06:07:04.403124+00:00",
       "records": 45,
       "detail": "Scored 45 official statements using version 1 terms; 44 tone-change points are available.",
       "mode": "versioned_terms"
@@ -123,7 +123,7 @@
       "name": "Official BLS/Federal Reserve outcome contracts",
       "url": "data/release_outcomes.json",
       "state": "ok",
-      "last_checked": "2026-12-10T20:25:41.730537+00:00",
+      "last_checked": "2026-12-11T06:07:32.369457+00:00",
       "records": 426,
       "detail": "Actual and previous values come from official BLS/Federal Reserve artifacts; forecast remains unavailable unless a manual entry is explicitly supplied.",
       "mode": "task4"
@@ -132,7 +132,7 @@
       "name": "GC=F reaction statistics",
       "url": "data/reaction_statistics.json",
       "state": "ok",
-      "last_checked": "2026-12-10T20:25:41.730537+00:00",
+      "last_checked": "2026-12-11T06:07:32.369457+00:00",
       "records": 379,
       "detail": "Hourly and daily statistics are calculated separately with percentile-defined typical ranges.",
       "mode": "task4"
@@ -141,12 +141,12 @@
       "name": "FRED DGS10 verification",
       "url": "https://fred.stlouisfed.org/series/DGS10",
       "state": "ok",
-      "last_checked": "2026-12-10T20:25:41.730537+00:00",
+      "last_checked": "2026-12-11T06:07:32.369457+00:00",
       "records": 1,
       "detail": "Verified through the FRED API, but not activated because Task 3 already uses DFII10 for the documented real-yield rationale and adding nominal DGS10 without a separately validated rationale would duplicate rate exposure.",
       "mode": "verified_but_inactive"
     }
   },
-  "bundle_generated_at": "2026-12-05T09:54:51Z",
-  "bundle_run_id": "task3-20261205T095451Z"
+  "bundle_generated_at": "2026-12-11T06:07:04Z",
+  "bundle_run_id": "48725763772-1"
 }
