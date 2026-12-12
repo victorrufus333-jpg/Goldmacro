@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T06:42:30.529403+00:00",
+  "generated_at": "2026-12-12T05:47:33.404426+00:00",
   "events": [
     {
       "id": "fomc-2026-01-28",
@@ -450,7 +450,7 @@
         "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
         "kind": "federal_reserve_live"
       },
-      "raw_label": "March 16-17 2027"
+      "raw_label": "March 16-17* 2027"
     },
     {
       "id": "nfp-2027-04-02",
@@ -612,7 +612,7 @@
         "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
         "kind": "federal_reserve_live"
       },
-      "raw_label": "June 8-9 2027"
+      "raw_label": "June 8-9* 2027"
     },
     {
       "id": "cpi-2027-06-10",
@@ -846,7 +846,7 @@
         "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
         "kind": "federal_reserve_live"
       },
-      "raw_label": "September 14-15 2027"
+      "raw_label": "September 14-15* 2027"
     },
     {
       "id": "nfp-2027-10-08",
@@ -990,7 +990,7 @@
         "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
         "kind": "federal_reserve_live"
       },
-      "raw_label": "November 16-17 2027"
+      "raw_label": "November 16-17* 2027"
     },
     {
       "id": "nfp-2027-12-03",
@@ -1052,7 +1052,7 @@
       "name": "FRED release dates API",
       "url": "https://api.stlouisfed.org/fred/release/dates",
       "state": "stale",
-      "last_checked": "2026-12-08T06:42:30.529403+00:00",
+      "last_checked": "2026-12-12T05:47:33.404426+00:00",
       "records": 2,
       "detail": "HTTP Error 400: Bad Request. Prior FRED events were kept.",
       "mode": "unavailable"
@@ -1061,7 +1061,7 @@
       "name": "BLS official release schedules",
       "url": "https://www.bls.gov/schedule/news_release/",
       "state": "ok",
-      "last_checked": "2026-12-08T06:42:30.529403+00:00",
+      "last_checked": "2026-12-12T05:47:33.404426+00:00",
       "records": 42,
       "detail": "Parsed 42 official BLS NFP, CPI, and PPI schedule records.",
       "mode": "live"
@@ -1070,7 +1070,7 @@
       "name": "Federal Reserve FOMC calendar",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "state": "ok",
-      "last_checked": "2026-12-08T06:42:30.529403+00:00",
+      "last_checked": "2026-12-12T05:47:33.404426+00:00",
       "records": 16,
       "detail": "Parsed 16 meetings from the official Federal Reserve page.",
       "mode": "live"
@@ -1079,12 +1079,12 @@
       "name": "12-month calendar coverage check",
       "url": "https://www.bls.gov/schedule/news_release/",
       "state": "ok",
-      "last_checked": "2026-12-08T06:42:30.529403+00:00",
-      "records": 45,
-      "detail": "Upcoming dates within 12 months by release: {'nfp': 12, 'cpi': 12, 'ppi': 12, 'fomc': 9}.",
+      "last_checked": "2026-12-12T05:47:33.404426+00:00",
+      "records": 44,
+      "detail": "Upcoming dates within 12 months by release: {'nfp': 12, 'cpi': 12, 'ppi': 12, 'fomc': 8}.",
       "mode": "automatic_check"
     }
   },
-  "bundle_generated_at": "2026-12-05T09:54:51Z",
-  "bundle_run_id": "task3-20261205T095451Z"
+  "bundle_generated_at": "2026-12-12T05:47:33Z",
+  "bundle_run_id": "48938072580-1"
 }
