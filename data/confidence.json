@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-13T04:20:36.490378+00:00",
+  "generated_at": "2026-12-14T03:44:38.854642+00:00",
   "method": "Point-in-time correlation research and exact Beta-smoothed conviction formula using the same GC=F reaction measure as grading.",
   "formula": {
     "p": "(wins + 5) / (N + 10)",
@@ -57048,6 +57048,6 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     }
   },
-  "bundle_generated_at": "2026-12-13T04:20:04Z",
-  "bundle_run_id": "49066038866-1"
+  "bundle_generated_at": "2026-12-14T03:44:18Z",
+  "bundle_run_id": "49207348027-1"
 }
