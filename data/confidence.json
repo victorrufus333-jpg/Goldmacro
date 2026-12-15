@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T03:44:38.854642+00:00",
+  "generated_at": "2026-12-15T10:00:40.873618+00:00",
   "method": "Point-in-time correlation research and exact Beta-smoothed conviction formula using the same GC=F reaction measure as grading.",
   "formula": {
     "p": "(wins + 5) / (N + 10)",
@@ -51162,24 +51162,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-01-27": {
-      "direction": "UNSURE",
+      "direction": "BUY",
       "confidence_pct": 50.0,
       "conviction_pct": 0.0,
       "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.0,
-      "confidence_label": "UNSURE; no directional case set",
+      "sufficiency": 0.5,
+      "confidence_label": "historical hit rate; not a probability guarantee",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 46,
-      "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_N": 10,
+      "similar_case_candidates": 10,
       "similar_hit_rate_shrunk": 50.0,
-      "similar_wins": 0,
-      "similar_losses": 0,
-      "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.309217,
-      "vote_strength": 1,
+      "similar_wins": 5,
+      "similar_losses": 5,
+      "win_measure": "daily_close_to_close",
+      "weighted_directional_score": 2.309217,
+      "vote_strength": 2,
       "reliability": [
         {
           "release_type": "fomc",
@@ -51286,7 +51286,88 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2021-01-27",
+          "release_date": "2021-01-27",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2021-07-28",
+          "release_date": "2021-07-28",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2022-07-27",
+          "release_date": "2022-07-27",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-06-14",
+          "release_date": "2023-06-14",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-12-13",
+          "release_date": "2023-12-13",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-06-12",
+          "release_date": "2024-06-12",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-09-18",
+          "release_date": "2024-09-18",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-01-29",
+          "release_date": "2025-01-29",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-05-07",
+          "release_date": "2025-05-07",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-08-22",
+          "release_date": "2025-08-22",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        }
+      ],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "nfp-2027-02-05": {
@@ -52174,24 +52255,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-03-17": {
-      "direction": "UNSURE",
+      "direction": "BUY",
       "confidence_pct": 50.0,
       "conviction_pct": 0.0,
       "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.0,
-      "confidence_label": "UNSURE; no directional case set",
+      "sufficiency": 0.5,
+      "confidence_label": "historical hit rate; not a probability guarantee",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 46,
-      "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_N": 10,
+      "similar_case_candidates": 10,
       "similar_hit_rate_shrunk": 50.0,
-      "similar_wins": 0,
-      "similar_losses": 0,
-      "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.309217,
-      "vote_strength": 1,
+      "similar_wins": 5,
+      "similar_losses": 5,
+      "win_measure": "daily_close_to_close",
+      "weighted_directional_score": 2.309217,
+      "vote_strength": 2,
       "reliability": [
         {
           "release_type": "fomc",
@@ -52298,7 +52379,88 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2021-01-27",
+          "release_date": "2021-01-27",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2021-07-28",
+          "release_date": "2021-07-28",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2022-07-27",
+          "release_date": "2022-07-27",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-06-14",
+          "release_date": "2023-06-14",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-12-13",
+          "release_date": "2023-12-13",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-06-12",
+          "release_date": "2024-06-12",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-09-18",
+          "release_date": "2024-09-18",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-01-29",
+          "release_date": "2025-01-29",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-05-07",
+          "release_date": "2025-05-07",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-08-22",
+          "release_date": "2025-08-22",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        }
+      ],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "nfp-2027-04-02": {
@@ -52744,24 +52906,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-04-28": {
-      "direction": "UNSURE",
+      "direction": "BUY",
       "confidence_pct": 50.0,
       "conviction_pct": 0.0,
       "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.0,
-      "confidence_label": "UNSURE; no directional case set",
+      "sufficiency": 0.5,
+      "confidence_label": "historical hit rate; not a probability guarantee",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 46,
-      "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_N": 10,
+      "similar_case_candidates": 10,
       "similar_hit_rate_shrunk": 50.0,
-      "similar_wins": 0,
-      "similar_losses": 0,
-      "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.309217,
-      "vote_strength": 1,
+      "similar_wins": 5,
+      "similar_losses": 5,
+      "win_measure": "daily_close_to_close",
+      "weighted_directional_score": 2.309217,
+      "vote_strength": 2,
       "reliability": [
         {
           "release_type": "fomc",
@@ -52868,7 +53030,88 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2021-01-27",
+          "release_date": "2021-01-27",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2021-07-28",
+          "release_date": "2021-07-28",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2022-07-27",
+          "release_date": "2022-07-27",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-06-14",
+          "release_date": "2023-06-14",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-12-13",
+          "release_date": "2023-12-13",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-06-12",
+          "release_date": "2024-06-12",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-09-18",
+          "release_date": "2024-09-18",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-01-29",
+          "release_date": "2025-01-29",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-05-07",
+          "release_date": "2025-05-07",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-08-22",
+          "release_date": "2025-08-22",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        }
+      ],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "nfp-2027-05-07": {
@@ -53403,24 +53646,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-06-09": {
-      "direction": "UNSURE",
+      "direction": "BUY",
       "confidence_pct": 50.0,
       "conviction_pct": 0.0,
       "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.0,
-      "confidence_label": "UNSURE; no directional case set",
+      "sufficiency": 0.5,
+      "confidence_label": "historical hit rate; not a probability guarantee",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 46,
-      "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_N": 10,
+      "similar_case_candidates": 10,
       "similar_hit_rate_shrunk": 50.0,
-      "similar_wins": 0,
-      "similar_losses": 0,
-      "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.309217,
-      "vote_strength": 1,
+      "similar_wins": 5,
+      "similar_losses": 5,
+      "win_measure": "daily_close_to_close",
+      "weighted_directional_score": 2.309217,
+      "vote_strength": 2,
       "reliability": [
         {
           "release_type": "fomc",
@@ -53527,7 +53770,88 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2021-01-27",
+          "release_date": "2021-01-27",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2021-07-28",
+          "release_date": "2021-07-28",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2022-07-27",
+          "release_date": "2022-07-27",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-06-14",
+          "release_date": "2023-06-14",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-12-13",
+          "release_date": "2023-12-13",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-06-12",
+          "release_date": "2024-06-12",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-09-18",
+          "release_date": "2024-09-18",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-01-29",
+          "release_date": "2025-01-29",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-05-07",
+          "release_date": "2025-05-07",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-08-22",
+          "release_date": "2025-08-22",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        }
+      ],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "cpi-2027-06-10": {
@@ -54326,24 +54650,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-07-28": {
-      "direction": "UNSURE",
+      "direction": "BUY",
       "confidence_pct": 50.0,
       "conviction_pct": 0.0,
       "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.0,
-      "confidence_label": "UNSURE; no directional case set",
+      "sufficiency": 0.5,
+      "confidence_label": "historical hit rate; not a probability guarantee",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 46,
-      "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_N": 10,
+      "similar_case_candidates": 10,
       "similar_hit_rate_shrunk": 50.0,
-      "similar_wins": 0,
-      "similar_losses": 0,
-      "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.309217,
-      "vote_strength": 1,
+      "similar_wins": 5,
+      "similar_losses": 5,
+      "win_measure": "daily_close_to_close",
+      "weighted_directional_score": 2.309217,
+      "vote_strength": 2,
       "reliability": [
         {
           "release_type": "fomc",
@@ -54450,7 +54774,88 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2021-01-27",
+          "release_date": "2021-01-27",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2021-07-28",
+          "release_date": "2021-07-28",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2022-07-27",
+          "release_date": "2022-07-27",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-06-14",
+          "release_date": "2023-06-14",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-12-13",
+          "release_date": "2023-12-13",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-06-12",
+          "release_date": "2024-06-12",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-09-18",
+          "release_date": "2024-09-18",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-01-29",
+          "release_date": "2025-01-29",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-05-07",
+          "release_date": "2025-05-07",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-08-22",
+          "release_date": "2025-08-22",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        }
+      ],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "nfp-2027-08-06": {
@@ -55338,24 +55743,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-09-15": {
-      "direction": "UNSURE",
+      "direction": "BUY",
       "confidence_pct": 50.0,
       "conviction_pct": 0.0,
       "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.0,
-      "confidence_label": "UNSURE; no directional case set",
+      "sufficiency": 0.5,
+      "confidence_label": "historical hit rate; not a probability guarantee",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 46,
-      "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_N": 10,
+      "similar_case_candidates": 10,
       "similar_hit_rate_shrunk": 50.0,
-      "similar_wins": 0,
-      "similar_losses": 0,
-      "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.309217,
-      "vote_strength": 1,
+      "similar_wins": 5,
+      "similar_losses": 5,
+      "win_measure": "daily_close_to_close",
+      "weighted_directional_score": 2.309217,
+      "vote_strength": 2,
       "reliability": [
         {
           "release_type": "fomc",
@@ -55462,7 +55867,88 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2021-01-27",
+          "release_date": "2021-01-27",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2021-07-28",
+          "release_date": "2021-07-28",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2022-07-27",
+          "release_date": "2022-07-27",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-06-14",
+          "release_date": "2023-06-14",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-12-13",
+          "release_date": "2023-12-13",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-06-12",
+          "release_date": "2024-06-12",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-09-18",
+          "release_date": "2024-09-18",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-01-29",
+          "release_date": "2025-01-29",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-05-07",
+          "release_date": "2025-05-07",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-08-22",
+          "release_date": "2025-08-22",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        }
+      ],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "nfp-2027-10-08": {
@@ -55908,24 +56394,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-10-27": {
-      "direction": "UNSURE",
+      "direction": "BUY",
       "confidence_pct": 50.0,
       "conviction_pct": 0.0,
       "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.0,
-      "confidence_label": "UNSURE; no directional case set",
+      "sufficiency": 0.5,
+      "confidence_label": "historical hit rate; not a probability guarantee",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 46,
-      "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_N": 10,
+      "similar_case_candidates": 10,
       "similar_hit_rate_shrunk": 50.0,
-      "similar_wins": 0,
-      "similar_losses": 0,
-      "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.309217,
-      "vote_strength": 1,
+      "similar_wins": 5,
+      "similar_losses": 5,
+      "win_measure": "daily_close_to_close",
+      "weighted_directional_score": 2.309217,
+      "vote_strength": 2,
       "reliability": [
         {
           "release_type": "fomc",
@@ -56032,7 +56518,88 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2021-01-27",
+          "release_date": "2021-01-27",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2021-07-28",
+          "release_date": "2021-07-28",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2022-07-27",
+          "release_date": "2022-07-27",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-06-14",
+          "release_date": "2023-06-14",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-12-13",
+          "release_date": "2023-12-13",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-06-12",
+          "release_date": "2024-06-12",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-09-18",
+          "release_date": "2024-09-18",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-01-29",
+          "release_date": "2025-01-29",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-05-07",
+          "release_date": "2025-05-07",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-08-22",
+          "release_date": "2025-08-22",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        }
+      ],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "nfp-2027-11-05": {
@@ -56478,24 +57045,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-11-17": {
-      "direction": "UNSURE",
+      "direction": "BUY",
       "confidence_pct": 50.0,
       "conviction_pct": 0.0,
       "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.0,
-      "confidence_label": "UNSURE; no directional case set",
+      "sufficiency": 0.5,
+      "confidence_label": "historical hit rate; not a probability guarantee",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 46,
-      "similar_case_N": 0,
-      "similar_case_candidates": 0,
+      "similar_case_N": 10,
+      "similar_case_candidates": 10,
       "similar_hit_rate_shrunk": 50.0,
-      "similar_wins": 0,
-      "similar_losses": 0,
-      "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.309217,
-      "vote_strength": 1,
+      "similar_wins": 5,
+      "similar_losses": 5,
+      "win_measure": "daily_close_to_close",
+      "weighted_directional_score": 2.309217,
+      "vote_strength": 2,
       "reliability": [
         {
           "release_type": "fomc",
@@ -56602,7 +57169,88 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [],
+      "similar_cases": [
+        {
+          "event_id": "fomc-2021-01-27",
+          "release_date": "2021-01-27",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2021-07-28",
+          "release_date": "2021-07-28",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2022-07-27",
+          "release_date": "2022-07-27",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-06-14",
+          "release_date": "2023-06-14",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2023-12-13",
+          "release_date": "2023-12-13",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-06-12",
+          "release_date": "2024-06-12",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "daily_close_to_close"
+        },
+        {
+          "event_id": "fomc-2024-09-18",
+          "release_date": "2024-09-18",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-01-29",
+          "release_date": "2025-01-29",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "WIN",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-05-07",
+          "release_date": "2025-05-07",
+          "signal": "BUY",
+          "model_score": 2.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        },
+        {
+          "event_id": "fomc-2025-08-22",
+          "release_date": "2025-08-22",
+          "signal": "BUY",
+          "model_score": 3.0,
+          "grade": "LOSS",
+          "measure": "hourly_60m"
+        }
+      ],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "nfp-2027-12-03": {
@@ -57048,6 +57696,6 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     }
   },
-  "bundle_generated_at": "2026-12-14T03:44:18Z",
-  "bundle_run_id": "49207348027-1"
+  "bundle_generated_at": "2026-12-15T09:59:57Z",
+  "bundle_run_id": "49513619766-1"
 }

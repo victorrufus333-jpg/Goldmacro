@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T08:54:22.837000+00:00",
+  "generated_at": "2026-12-15T10:00:43.706435+00:00",
   "sources": {
     "fred_history": {
       "name": "FRED release dates API",
       "url": "https://api.stlouisfed.org/fred/release/dates",
       "state": "ok",
-      "last_checked": "2026-12-14T03:44:20.864813+00:00",
-      "records": 335,
-      "detail": "Fetched 335 historical BLS release records across 3 FRED pages.",
+      "last_checked": "2026-12-15T09:59:59.220461+00:00",
+      "records": 336,
+      "detail": "Fetched 336 historical BLS release records across 3 FRED pages.",
       "mode": "live"
     },
     "fomc_history": {
       "name": "Federal Reserve FOMC calendar",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "state": "ok",
-      "last_checked": "2026-12-14T03:44:20.864813+00:00",
+      "last_checked": "2026-12-15T09:59:59.220461+00:00",
       "records": 46,
       "detail": "Parsed 46 historical FOMC events from the official calendar.",
       "mode": "live"
@@ -24,25 +24,25 @@
       "name": "Yahoo Finance via yfinance",
       "url": "https://finance.yahoo.com/quote/GC=F/history",
       "state": "ok",
-      "last_checked": "2026-12-14T03:44:20.864813+00:00",
-      "records": 13744,
-      "detail": "Loaded 13744 hourly GC=F rows; Yahoo hourly history is limited to approximately 730 days.",
+      "last_checked": "2026-12-15T09:59:59.220461+00:00",
+      "records": 13727,
+      "detail": "Loaded 13727 hourly GC=F rows; Yahoo hourly history is limited to approximately 730 days.",
       "mode": "hourly"
     },
     "gold_price_daily": {
       "name": "Yahoo Finance via yfinance",
       "url": "https://finance.yahoo.com/quote/GC=F/history",
       "state": "ok",
-      "last_checked": "2026-12-14T03:44:20.864813+00:00",
-      "records": 2256,
-      "detail": "Loaded 2256 daily GC=F rows for the daily fallback.",
+      "last_checked": "2026-12-15T09:59:59.220461+00:00",
+      "records": 2257,
+      "detail": "Loaded 2257 daily GC=F rows for the daily fallback.",
       "mode": "daily_fallback"
     },
     "historical_reactions": {
       "name": "Historical reaction database",
       "url": "data/historical_reactions.json",
       "state": "ok",
-      "last_checked": "2026-12-14T03:44:20.864813+00:00",
+      "last_checked": "2026-12-15T09:59:59.220461+00:00",
       "records": 381,
       "detail": "Built 381 records across all configured release types using explicit measure labels.",
       "mode": "phase2"
@@ -51,7 +51,7 @@
       "name": "FRED indicator observations",
       "url": "https://api.stlouisfed.org/fred/series/observations",
       "state": "ok",
-      "last_checked": "2026-12-15T08:53:58.198268+00:00",
+      "last_checked": "2026-12-15T10:00:04.266080+00:00",
       "records": 17295,
       "detail": "Retrieved 18 of 18 configured indicator series using vintage_dates.",
       "mode": "vintage"
@@ -60,7 +60,7 @@
       "name": "Configurable signal engine",
       "url": "data/signals.json",
       "state": "ok",
-      "last_checked": "2026-12-15T08:53:58.198268+00:00",
+      "last_checked": "2026-12-15T10:00:04.266080+00:00",
       "records": 426,
       "detail": "Built 381 historical reconstructions and 45 upcoming signal records.",
       "mode": "phase3"
@@ -69,7 +69,7 @@
       "name": "Confidence and conviction engine",
       "url": "data/confidence.json",
       "state": "ok",
-      "last_checked": "2026-12-15T08:54:19.954549+00:00",
+      "last_checked": "2026-12-15T10:00:40.873618+00:00",
       "records": 426,
       "detail": "Built confidence contexts for 426 signals with correlation weights, exact conviction, binomial validation, and calibration outputs.",
       "mode": "task3"
@@ -78,7 +78,7 @@
       "name": "Deterministic FOMC statement tone",
       "url": "data/fomc_tone_terms.json",
       "state": "ok",
-      "last_checked": "2026-12-15T08:53:58.198268+00:00",
+      "last_checked": "2026-12-15T10:00:04.266080+00:00",
       "records": 46,
       "detail": "Scored 46 official statements using version 1 terms; 45 tone-change points are available.",
       "mode": "versioned_terms"
@@ -87,7 +87,7 @@
       "name": "Official BLS/Federal Reserve outcome contracts",
       "url": "data/release_outcomes.json",
       "state": "ok",
-      "last_checked": "2026-12-15T08:54:22.837000+00:00",
+      "last_checked": "2026-12-15T10:00:43.706435+00:00",
       "records": 426,
       "detail": "Actual and previous values come from official BLS/Federal Reserve artifacts; forecast remains unavailable unless a manual entry is explicitly supplied.",
       "mode": "task4"
@@ -96,7 +96,7 @@
       "name": "GC=F reaction statistics",
       "url": "data/reaction_statistics.json",
       "state": "ok",
-      "last_checked": "2026-12-15T08:54:22.837000+00:00",
+      "last_checked": "2026-12-15T10:00:43.706435+00:00",
       "records": 381,
       "detail": "Hourly and daily statistics are calculated separately with percentile-defined typical ranges.",
       "mode": "task4"
@@ -105,7 +105,7 @@
       "name": "FRED DGS10 verification",
       "url": "https://fred.stlouisfed.org/series/DGS10",
       "state": "ok",
-      "last_checked": "2026-12-15T08:54:22.837000+00:00",
+      "last_checked": "2026-12-15T10:00:43.706435+00:00",
       "records": 1,
       "detail": "Verified through the FRED API, but not activated because Task 3 already uses DFII10 for the documented real-yield rationale and adding nominal DGS10 without a separately validated rationale would duplicate rate exposure.",
       "mode": "verified_but_inactive"
@@ -114,7 +114,7 @@
       "name": "FRED release dates API",
       "url": "https://api.stlouisfed.org/fred/release/dates",
       "state": "stale",
-      "last_checked": "2026-12-14T03:44:18.640450+00:00",
+      "last_checked": "2026-12-15T09:59:57.410205+00:00",
       "records": 2,
       "detail": "HTTP Error 400: Bad Request. Prior FRED events were kept.",
       "mode": "unavailable"
@@ -123,7 +123,7 @@
       "name": "BLS official release schedules",
       "url": "https://www.bls.gov/schedule/news_release/",
       "state": "ok",
-      "last_checked": "2026-12-14T03:44:18.640450+00:00",
+      "last_checked": "2026-12-15T09:59:57.410205+00:00",
       "records": 42,
       "detail": "Parsed 42 official BLS NFP, CPI, and PPI schedule records.",
       "mode": "live"
@@ -132,7 +132,7 @@
       "name": "Federal Reserve FOMC calendar",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "state": "ok",
-      "last_checked": "2026-12-14T03:44:18.640450+00:00",
+      "last_checked": "2026-12-15T09:59:57.410205+00:00",
       "records": 16,
       "detail": "Parsed 16 meetings from the official Federal Reserve page.",
       "mode": "live"
@@ -141,12 +141,12 @@
       "name": "12-month calendar coverage check",
       "url": "https://www.bls.gov/schedule/news_release/",
       "state": "ok",
-      "last_checked": "2026-12-14T03:44:18.640450+00:00",
-      "records": 44,
-      "detail": "Upcoming dates within 12 months by release: {'nfp': 12, 'cpi': 12, 'ppi': 12, 'fomc': 8}.",
+      "last_checked": "2026-12-15T09:59:57.410205+00:00",
+      "records": 45,
+      "detail": "Upcoming dates within 12 months by release: {'nfp': 12, 'cpi': 12, 'ppi': 13, 'fomc': 8}.",
       "mode": "automatic_check"
     }
   },
-  "bundle_generated_at": "2026-12-15T08:53:57Z",
-  "bundle_run_id": "49501948345-1"
+  "bundle_generated_at": "2026-12-15T09:59:57Z",
+  "bundle_run_id": "49513619766-1"
 }
