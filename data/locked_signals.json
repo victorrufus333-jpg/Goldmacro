@@ -2,7 +2,107 @@
   "schema_version": 1,
   "append_only": true,
   "eligibility": "Only live locked_pre_release snapshots are included; historical reconstructions are excluded.",
-  "generated_at": null,
-  "summary": {"records": 0},
-  "records": []
+  "generated_at": "2026-12-15T13:17:01.053751+00:00",
+  "summary": {
+    "records": 1
+  },
+  "records": [
+    {
+      "event_id": "ppi-2026-12-15",
+      "release_type": "ppi",
+      "release_label": "PPI",
+      "release_name": "Producer Price Index",
+      "release_date": "2026-12-15",
+      "release_time_et": "08:30",
+      "release_time_wat": "2026-12-15T14:30:00+01:00",
+      "signal": "BUY",
+      "model_score": 2.0,
+      "available_votes": 6,
+      "missing_indicators": 0,
+      "historical_context": {
+        "N": 64,
+        "wins": 33,
+        "losses": 31,
+        "skipped": 48,
+        "win_rate": 51.5625,
+        "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
+      },
+      "data_vintage": "2026-12-14",
+      "lock_state": "locked_pre_release",
+      "lock_time_et": "2026-12-15T07:30:00-05:00",
+      "lock_minutes_before_release": 60,
+      "leading_indicators": [
+        {
+          "series_id": "DCOILWTICO",
+          "label": "WTI rose over the month",
+          "vote": -1,
+          "vote_label": "SELL",
+          "value": 84.21,
+          "delta": -6.190000000000012,
+          "observation_date": "2026-12-08",
+          "cutoff_vintage": "2026-12-14",
+          "status": "ok"
+        },
+        {
+          "series_id": "GASREGW",
+          "label": "Gasoline prices rose",
+          "vote": -1,
+          "vote_label": "SELL",
+          "value": 3.464,
+          "delta": -0.5310000000000001,
+          "observation_date": "2026-12-07",
+          "cutoff_vintage": "2026-12-14",
+          "status": "ok"
+        },
+        {
+          "series_id": "IR",
+          "label": "Import prices rose",
+          "vote": 1,
+          "vote_label": "BUY",
+          "value": 153.8,
+          "delta": 13.0,
+          "observation_date": "2026-10-01",
+          "cutoff_vintage": "2026-12-14",
+          "status": "ok"
+        },
+        {
+          "series_id": "PPIACO",
+          "label": "All-commodity PPI rose",
+          "vote": 1,
+          "vote_label": "BUY",
+          "value": 293.921,
+          "delta": 33.329999999999984,
+          "observation_date": "2026-10-01",
+          "cutoff_vintage": "2026-12-14",
+          "status": "ok"
+        },
+        {
+          "series_id": "CPIAUCSL",
+          "label": "Last CPI trend rose",
+          "vote": 1,
+          "vote_label": "BUY",
+          "value": 337.196,
+          "delta": 12.133000000000038,
+          "observation_date": "2026-11-01",
+          "cutoff_vintage": "2026-12-14",
+          "status": "ok"
+        },
+        {
+          "series_id": "PPIFIS",
+          "label": "Previous final-demand PPI trend rose",
+          "vote": 1,
+          "vote_label": "BUY",
+          "value": 160.254,
+          "delta": 0.5549999999999784,
+          "observation_date": "2026-10-01",
+          "cutoff_vintage": "2026-12-14",
+          "status": "ok"
+        }
+      ],
+      "capture_source": "signals.json live locked snapshot",
+      "captured_at": "2026-12-15T13:17:01.053727+00:00"
+    }
+  ],
+  "bundle_generated_at": "2026-12-15T13:16:26Z",
+  "bundle_run_id": "49548853315-1"
 }

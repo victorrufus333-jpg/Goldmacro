@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T10:00:43.706435+00:00",
+  "generated_at": "2026-12-15T13:17:00.214061+00:00",
   "measure_definitions": {
     "hourly_reaction": "Hourly 60-minute close reaction; not a spike statistic.",
     "daily_reaction": "Daily close-to-close reaction; never mixed with hourly.",
@@ -145,6 +145,6 @@
       }
     }
   },
-  "bundle_generated_at": "2026-12-15T09:59:57Z",
-  "bundle_run_id": "49513619766-1"
+  "bundle_generated_at": "2026-12-15T13:16:26Z",
+  "bundle_run_id": "49548853315-1"
 }
