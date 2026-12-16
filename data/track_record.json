@@ -1,8 +1,65 @@
 {
   "schema_version": 1,
   "append_only": true,
-  "policy": "Existing records are never rewritten. New records are appended only after a live locked_pre_release snapshot has a post-release reaction.",
-  "generated_at": null,
-  "summary": {"N": 0, "wins": 0, "losses": 0, "skipped": 0, "win_rate": null, "by_release_type": {}},
-  "records": []
+  "policy": "Existing records are never rewritten. New records are appended only after a live locked snapshot has a post-release reaction.",
+  "generated_at": "2026-12-16T05:54:06.456407+00:00",
+  "summary": {
+    "N": 1,
+    "wins": 1,
+    "losses": 0,
+    "skipped": 0,
+    "win_rate": 100.0,
+    "by_release_type": {
+      "ppi": {
+        "N": 1,
+        "wins": 1,
+        "losses": 0,
+        "skipped": 0,
+        "win_rate": 100.0
+      }
+    }
+  },
+  "records": [
+    {
+      "event_id": "ppi-2026-12-15",
+      "release_type": "ppi",
+      "release_label": "PPI",
+      "release_name": "Producer Price Index",
+      "release_date": "2026-12-15",
+      "release_time_et": "08:30",
+      "release_time_wat": "2026-12-15T14:30:00+01:00",
+      "signal": "BUY",
+      "model_score": 2.0,
+      "available_votes": 6,
+      "data_vintage": "2026-12-14",
+      "locked_at": "2026-12-15T13:17:01.053727+00:00",
+      "lock_time_et": "2026-12-15T07:30:00-05:00",
+      "grade": "WIN",
+      "grade_reason": "Locked signal direction matched the measured gold direction.",
+      "reaction": {
+        "measure": "hourly_60m",
+        "direction": "up",
+        "return_pct": 0.6358052914990502,
+        "source": {
+          "provider": "Yahoo Finance via yfinance",
+          "symbol": "GC=F",
+          "source_url": "https://finance.yahoo.com/quote/GC=F/history",
+          "retrieved_at": "2026-12-16T05:53:28.454852+00:00",
+          "adjustment": "unadjusted OHLC close"
+        }
+      },
+      "historical_context_at_lock": {
+        "N": 64,
+        "wins": 33,
+        "losses": 31,
+        "skipped": 48,
+        "win_rate": 51.5625,
+        "definition": "N counts only BUY/SELL cases with an available non-flat gold reaction; UNSURE-skipped cases are reported separately."
+      },
+      "record_source": "locked_signals.json joined to historical_reactions.json",
+      "immutable": true
+    }
+  ],
+  "bundle_generated_at": "2026-12-16T05:53:24Z",
+  "bundle_run_id": "49730066477-1"
 }
