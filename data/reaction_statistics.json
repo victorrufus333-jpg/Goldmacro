@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T17:54:11.164404+00:00",
+  "generated_at": "2026-12-18T17:40:59.935840+00:00",
   "measure_definitions": {
     "hourly_reaction": "Hourly 60-minute close reaction; not a spike statistic.",
     "daily_reaction": "Daily close-to-close reaction; never mixed with hourly.",
@@ -11,12 +11,12 @@
     "symbol": "GC=F",
     "instrument_label": "COMEX gold futures front-month proxy; not spot XAUUSD",
     "source_url": "https://finance.yahoo.com/quote/GC=F/history",
-    "retrieved_at": "2026-12-17T17:53:38.463847+00:00",
+    "retrieved_at": "2026-12-18T17:40:32.952002+00:00",
     "adjustment": "unadjusted OHLC close",
     "hourly_interval": "1h",
     "daily_interval": "1d",
-    "hourly_rows": 13741,
-    "daily_rows": 2259
+    "hourly_rows": 13758,
+    "daily_rows": 2260
   },
   "limits": [
     "GC=F is a COMEX gold-futures proxy, not spot XAUUSD.",
@@ -145,6 +145,6 @@
       }
     }
   },
-  "bundle_generated_at": "2026-12-17T17:53:34Z",
-  "bundle_run_id": "50119184638-1"
+  "bundle_generated_at": "2026-12-18T17:40:28Z",
+  "bundle_run_id": "50351889181-1"
 }
