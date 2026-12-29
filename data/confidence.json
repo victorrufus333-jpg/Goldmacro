@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T22:21:38.838443+00:00",
+  "generated_at": "2026-12-29T19:54:05.042707+00:00",
   "method": "Point-in-time correlation research and exact Beta-smoothed conviction formula using the same GC=F reaction measure as grading.",
   "formula": {
     "p": "(wins + 5) / (N + 10)",
@@ -51178,7 +51178,7 @@
       "similar_wins": 5,
       "similar_losses": 5,
       "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.266834,
+      "weighted_directional_score": 2.313111,
       "vote_strength": 2,
       "reliability": [
         {
@@ -52271,7 +52271,7 @@
       "similar_wins": 5,
       "similar_losses": 5,
       "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.266834,
+      "weighted_directional_score": 2.313111,
       "vote_strength": 2,
       "reliability": [
         {
@@ -52922,7 +52922,7 @@
       "similar_wins": 5,
       "similar_losses": 5,
       "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.266834,
+      "weighted_directional_score": 2.313111,
       "vote_strength": 2,
       "reliability": [
         {
@@ -53662,7 +53662,7 @@
       "similar_wins": 5,
       "similar_losses": 5,
       "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.266834,
+      "weighted_directional_score": 2.313111,
       "vote_strength": 2,
       "reliability": [
         {
@@ -54666,7 +54666,7 @@
       "similar_wins": 5,
       "similar_losses": 5,
       "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.266834,
+      "weighted_directional_score": 2.313111,
       "vote_strength": 2,
       "reliability": [
         {
@@ -55759,7 +55759,7 @@
       "similar_wins": 5,
       "similar_losses": 5,
       "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.266834,
+      "weighted_directional_score": 2.313111,
       "vote_strength": 2,
       "reliability": [
         {
@@ -56410,7 +56410,7 @@
       "similar_wins": 5,
       "similar_losses": 5,
       "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.266834,
+      "weighted_directional_score": 2.313111,
       "vote_strength": 2,
       "reliability": [
         {
@@ -57061,7 +57061,7 @@
       "similar_wins": 5,
       "similar_losses": 5,
       "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.266834,
+      "weighted_directional_score": 2.313111,
       "vote_strength": 2,
       "reliability": [
         {
@@ -57696,6 +57696,6 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     }
   },
-  "bundle_generated_at": "2026-12-28T22:21:05Z",
-  "bundle_run_id": "52397982625-1"
+  "bundle_generated_at": "2026-12-29T19:53:38Z",
+  "bundle_run_id": "52600965923-1"
 }
