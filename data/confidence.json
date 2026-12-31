@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-30T19:27:16.323546+00:00",
+  "generated_at": "2026-12-31T19:47:35.655692+00:00",
   "method": "Point-in-time correlation research and exact Beta-smoothed conviction formula using the same GC=F reaction measure as grading.",
   "formula": {
     "p": "(wins + 5) / (N + 10)",
@@ -50979,24 +50979,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "ppi-2027-01-14": {
-      "direction": "BUY",
-      "confidence_pct": 45.0,
+      "direction": "UNSURE",
+      "confidence_pct": 50.0,
       "conviction_pct": 0.0,
-      "hit_rate_pct": 45.0,
+      "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.5,
-      "confidence_label": "historical hit rate; not a probability guarantee",
+      "sufficiency": 0.0,
+      "confidence_label": "UNSURE; no directional case set",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 113,
-      "similar_case_N": 10,
-      "similar_case_candidates": 10,
-      "similar_hit_rate_shrunk": 45.0,
-      "similar_wins": 4,
-      "similar_losses": 6,
-      "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.0,
-      "vote_strength": 2,
+      "similar_case_N": 0,
+      "similar_case_candidates": 0,
+      "similar_hit_rate_shrunk": 50.0,
+      "similar_wins": 0,
+      "similar_losses": 0,
+      "win_measure": "hourly_60m",
+      "weighted_directional_score": 1.0,
+      "vote_strength": 1,
       "reliability": [
         {
           "release_type": "ppi",
@@ -51077,88 +51077,7 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [
-        {
-          "event_id": "ppi-2018-02-15",
-          "release_date": "2018-02-15",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-03-14",
-          "release_date": "2018-03-14",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-06-13",
-          "release_date": "2018-06-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-08-09",
-          "release_date": "2018-08-09",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-09-12",
-          "release_date": "2018-09-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-12-11",
-          "release_date": "2018-12-11",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2019-03-13",
-          "release_date": "2019-03-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2020-03-12",
-          "release_date": "2020-03-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-08-12",
-          "release_date": "2021-08-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-12-14",
-          "release_date": "2021-12-14",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        }
-      ],
+      "similar_cases": [],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-01-27": {
@@ -51178,8 +51097,8 @@
       "similar_wins": 0,
       "similar_losses": 0,
       "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.290969,
-      "vote_strength": 1,
+      "weighted_directional_score": 0.256729,
+      "vote_strength": 0,
       "reliability": [
         {
           "release_type": "fomc",
@@ -51549,24 +51468,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "ppi-2027-02-12": {
-      "direction": "BUY",
-      "confidence_pct": 45.0,
+      "direction": "UNSURE",
+      "confidence_pct": 50.0,
       "conviction_pct": 0.0,
-      "hit_rate_pct": 45.0,
+      "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.5,
-      "confidence_label": "historical hit rate; not a probability guarantee",
+      "sufficiency": 0.0,
+      "confidence_label": "UNSURE; no directional case set",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 113,
-      "similar_case_N": 10,
-      "similar_case_candidates": 10,
-      "similar_hit_rate_shrunk": 45.0,
-      "similar_wins": 4,
-      "similar_losses": 6,
-      "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.0,
-      "vote_strength": 2,
+      "similar_case_N": 0,
+      "similar_case_candidates": 0,
+      "similar_hit_rate_shrunk": 50.0,
+      "similar_wins": 0,
+      "similar_losses": 0,
+      "win_measure": "hourly_60m",
+      "weighted_directional_score": 1.0,
+      "vote_strength": 1,
       "reliability": [
         {
           "release_type": "ppi",
@@ -51647,88 +51566,7 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [
-        {
-          "event_id": "ppi-2018-02-15",
-          "release_date": "2018-02-15",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-03-14",
-          "release_date": "2018-03-14",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-06-13",
-          "release_date": "2018-06-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-08-09",
-          "release_date": "2018-08-09",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-09-12",
-          "release_date": "2018-09-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-12-11",
-          "release_date": "2018-12-11",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2019-03-13",
-          "release_date": "2019-03-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2020-03-12",
-          "release_date": "2020-03-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-08-12",
-          "release_date": "2021-08-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-12-14",
-          "release_date": "2021-12-14",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        }
-      ],
+      "similar_cases": [],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "nfp-2027-03-05": {
@@ -51991,24 +51829,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "ppi-2027-03-12": {
-      "direction": "BUY",
-      "confidence_pct": 45.0,
+      "direction": "UNSURE",
+      "confidence_pct": 50.0,
       "conviction_pct": 0.0,
-      "hit_rate_pct": 45.0,
+      "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.5,
-      "confidence_label": "historical hit rate; not a probability guarantee",
+      "sufficiency": 0.0,
+      "confidence_label": "UNSURE; no directional case set",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 113,
-      "similar_case_N": 10,
-      "similar_case_candidates": 10,
-      "similar_hit_rate_shrunk": 45.0,
-      "similar_wins": 4,
-      "similar_losses": 6,
-      "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.0,
-      "vote_strength": 2,
+      "similar_case_N": 0,
+      "similar_case_candidates": 0,
+      "similar_hit_rate_shrunk": 50.0,
+      "similar_wins": 0,
+      "similar_losses": 0,
+      "win_measure": "hourly_60m",
+      "weighted_directional_score": 1.0,
+      "vote_strength": 1,
       "reliability": [
         {
           "release_type": "ppi",
@@ -52089,88 +51927,7 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [
-        {
-          "event_id": "ppi-2018-02-15",
-          "release_date": "2018-02-15",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-03-14",
-          "release_date": "2018-03-14",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-06-13",
-          "release_date": "2018-06-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-08-09",
-          "release_date": "2018-08-09",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-09-12",
-          "release_date": "2018-09-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-12-11",
-          "release_date": "2018-12-11",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2019-03-13",
-          "release_date": "2019-03-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2020-03-12",
-          "release_date": "2020-03-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-08-12",
-          "release_date": "2021-08-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-12-14",
-          "release_date": "2021-12-14",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        }
-      ],
+      "similar_cases": [],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-03-17": {
@@ -52190,8 +51947,8 @@
       "similar_wins": 0,
       "similar_losses": 0,
       "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.290969,
-      "vote_strength": 1,
+      "weighted_directional_score": 0.256729,
+      "vote_strength": 0,
       "reliability": [
         {
           "release_type": "fomc",
@@ -52561,24 +52318,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "ppi-2027-04-14": {
-      "direction": "BUY",
-      "confidence_pct": 45.0,
+      "direction": "UNSURE",
+      "confidence_pct": 50.0,
       "conviction_pct": 0.0,
-      "hit_rate_pct": 45.0,
+      "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.5,
-      "confidence_label": "historical hit rate; not a probability guarantee",
+      "sufficiency": 0.0,
+      "confidence_label": "UNSURE; no directional case set",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 113,
-      "similar_case_N": 10,
-      "similar_case_candidates": 10,
-      "similar_hit_rate_shrunk": 45.0,
-      "similar_wins": 4,
-      "similar_losses": 6,
-      "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.0,
-      "vote_strength": 2,
+      "similar_case_N": 0,
+      "similar_case_candidates": 0,
+      "similar_hit_rate_shrunk": 50.0,
+      "similar_wins": 0,
+      "similar_losses": 0,
+      "win_measure": "hourly_60m",
+      "weighted_directional_score": 1.0,
+      "vote_strength": 1,
       "reliability": [
         {
           "release_type": "ppi",
@@ -52659,88 +52416,7 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [
-        {
-          "event_id": "ppi-2018-02-15",
-          "release_date": "2018-02-15",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-03-14",
-          "release_date": "2018-03-14",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-06-13",
-          "release_date": "2018-06-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-08-09",
-          "release_date": "2018-08-09",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-09-12",
-          "release_date": "2018-09-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-12-11",
-          "release_date": "2018-12-11",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2019-03-13",
-          "release_date": "2019-03-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2020-03-12",
-          "release_date": "2020-03-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-08-12",
-          "release_date": "2021-08-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-12-14",
-          "release_date": "2021-12-14",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        }
-      ],
+      "similar_cases": [],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-04-28": {
@@ -52760,8 +52436,8 @@
       "similar_wins": 0,
       "similar_losses": 0,
       "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.290969,
-      "vote_strength": 1,
+      "weighted_directional_score": 0.256729,
+      "vote_strength": 0,
       "reliability": [
         {
           "release_type": "fomc",
@@ -53131,24 +52807,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "ppi-2027-05-13": {
-      "direction": "BUY",
-      "confidence_pct": 45.0,
+      "direction": "UNSURE",
+      "confidence_pct": 50.0,
       "conviction_pct": 0.0,
-      "hit_rate_pct": 45.0,
+      "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.5,
-      "confidence_label": "historical hit rate; not a probability guarantee",
+      "sufficiency": 0.0,
+      "confidence_label": "UNSURE; no directional case set",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 113,
-      "similar_case_N": 10,
-      "similar_case_candidates": 10,
-      "similar_hit_rate_shrunk": 45.0,
-      "similar_wins": 4,
-      "similar_losses": 6,
-      "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.0,
-      "vote_strength": 2,
+      "similar_case_N": 0,
+      "similar_case_candidates": 0,
+      "similar_hit_rate_shrunk": 50.0,
+      "similar_wins": 0,
+      "similar_losses": 0,
+      "win_measure": "hourly_60m",
+      "weighted_directional_score": 1.0,
+      "vote_strength": 1,
       "reliability": [
         {
           "release_type": "ppi",
@@ -53229,88 +52905,7 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [
-        {
-          "event_id": "ppi-2018-02-15",
-          "release_date": "2018-02-15",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-03-14",
-          "release_date": "2018-03-14",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-06-13",
-          "release_date": "2018-06-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-08-09",
-          "release_date": "2018-08-09",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-09-12",
-          "release_date": "2018-09-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-12-11",
-          "release_date": "2018-12-11",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2019-03-13",
-          "release_date": "2019-03-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2020-03-12",
-          "release_date": "2020-03-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-08-12",
-          "release_date": "2021-08-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-12-14",
-          "release_date": "2021-12-14",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        }
-      ],
+      "similar_cases": [],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "nfp-2027-06-04": {
@@ -53419,8 +53014,8 @@
       "similar_wins": 0,
       "similar_losses": 0,
       "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.290969,
-      "vote_strength": 1,
+      "weighted_directional_score": 0.256729,
+      "vote_strength": 0,
       "reliability": [
         {
           "release_type": "fomc",
@@ -53701,24 +53296,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "ppi-2027-06-11": {
-      "direction": "BUY",
-      "confidence_pct": 45.0,
+      "direction": "UNSURE",
+      "confidence_pct": 50.0,
       "conviction_pct": 0.0,
-      "hit_rate_pct": 45.0,
+      "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.5,
-      "confidence_label": "historical hit rate; not a probability guarantee",
+      "sufficiency": 0.0,
+      "confidence_label": "UNSURE; no directional case set",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 113,
-      "similar_case_N": 10,
-      "similar_case_candidates": 10,
-      "similar_hit_rate_shrunk": 45.0,
-      "similar_wins": 4,
-      "similar_losses": 6,
-      "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.0,
-      "vote_strength": 2,
+      "similar_case_N": 0,
+      "similar_case_candidates": 0,
+      "similar_hit_rate_shrunk": 50.0,
+      "similar_wins": 0,
+      "similar_losses": 0,
+      "win_measure": "hourly_60m",
+      "weighted_directional_score": 1.0,
+      "vote_strength": 1,
       "reliability": [
         {
           "release_type": "ppi",
@@ -53799,88 +53394,7 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [
-        {
-          "event_id": "ppi-2018-02-15",
-          "release_date": "2018-02-15",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-03-14",
-          "release_date": "2018-03-14",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-06-13",
-          "release_date": "2018-06-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-08-09",
-          "release_date": "2018-08-09",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-09-12",
-          "release_date": "2018-09-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-12-11",
-          "release_date": "2018-12-11",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2019-03-13",
-          "release_date": "2019-03-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2020-03-12",
-          "release_date": "2020-03-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-08-12",
-          "release_date": "2021-08-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-12-14",
-          "release_date": "2021-12-14",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        }
-      ],
+      "similar_cases": [],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "nfp-2027-07-02": {
@@ -54143,24 +53657,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "ppi-2027-07-15": {
-      "direction": "BUY",
-      "confidence_pct": 45.0,
+      "direction": "UNSURE",
+      "confidence_pct": 50.0,
       "conviction_pct": 0.0,
-      "hit_rate_pct": 45.0,
+      "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.5,
-      "confidence_label": "historical hit rate; not a probability guarantee",
+      "sufficiency": 0.0,
+      "confidence_label": "UNSURE; no directional case set",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 113,
-      "similar_case_N": 10,
-      "similar_case_candidates": 10,
-      "similar_hit_rate_shrunk": 45.0,
-      "similar_wins": 4,
-      "similar_losses": 6,
-      "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.0,
-      "vote_strength": 2,
+      "similar_case_N": 0,
+      "similar_case_candidates": 0,
+      "similar_hit_rate_shrunk": 50.0,
+      "similar_wins": 0,
+      "similar_losses": 0,
+      "win_measure": "hourly_60m",
+      "weighted_directional_score": 1.0,
+      "vote_strength": 1,
       "reliability": [
         {
           "release_type": "ppi",
@@ -54241,88 +53755,7 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [
-        {
-          "event_id": "ppi-2018-02-15",
-          "release_date": "2018-02-15",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-03-14",
-          "release_date": "2018-03-14",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-06-13",
-          "release_date": "2018-06-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-08-09",
-          "release_date": "2018-08-09",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-09-12",
-          "release_date": "2018-09-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-12-11",
-          "release_date": "2018-12-11",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2019-03-13",
-          "release_date": "2019-03-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2020-03-12",
-          "release_date": "2020-03-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-08-12",
-          "release_date": "2021-08-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-12-14",
-          "release_date": "2021-12-14",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        }
-      ],
+      "similar_cases": [],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-07-28": {
@@ -54342,8 +53775,8 @@
       "similar_wins": 0,
       "similar_losses": 0,
       "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.290969,
-      "vote_strength": 1,
+      "weighted_directional_score": 0.256729,
+      "vote_strength": 0,
       "reliability": [
         {
           "release_type": "fomc",
@@ -54543,24 +53976,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "ppi-2027-08-10": {
-      "direction": "BUY",
-      "confidence_pct": 45.0,
+      "direction": "UNSURE",
+      "confidence_pct": 50.0,
       "conviction_pct": 0.0,
-      "hit_rate_pct": 45.0,
+      "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.5,
-      "confidence_label": "historical hit rate; not a probability guarantee",
+      "sufficiency": 0.0,
+      "confidence_label": "UNSURE; no directional case set",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 113,
-      "similar_case_N": 10,
-      "similar_case_candidates": 10,
-      "similar_hit_rate_shrunk": 45.0,
-      "similar_wins": 4,
-      "similar_losses": 6,
-      "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.0,
-      "vote_strength": 2,
+      "similar_case_N": 0,
+      "similar_case_candidates": 0,
+      "similar_hit_rate_shrunk": 50.0,
+      "similar_wins": 0,
+      "similar_losses": 0,
+      "win_measure": "hourly_60m",
+      "weighted_directional_score": 1.0,
+      "vote_strength": 1,
       "reliability": [
         {
           "release_type": "ppi",
@@ -54641,88 +54074,7 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [
-        {
-          "event_id": "ppi-2018-02-15",
-          "release_date": "2018-02-15",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-03-14",
-          "release_date": "2018-03-14",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-06-13",
-          "release_date": "2018-06-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-08-09",
-          "release_date": "2018-08-09",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-09-12",
-          "release_date": "2018-09-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-12-11",
-          "release_date": "2018-12-11",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2019-03-13",
-          "release_date": "2019-03-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2020-03-12",
-          "release_date": "2020-03-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-08-12",
-          "release_date": "2021-08-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-12-14",
-          "release_date": "2021-12-14",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        }
-      ],
+      "similar_cases": [],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "cpi-2027-08-11": {
@@ -54985,24 +54337,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "ppi-2027-09-10": {
-      "direction": "BUY",
-      "confidence_pct": 45.0,
+      "direction": "UNSURE",
+      "confidence_pct": 50.0,
       "conviction_pct": 0.0,
-      "hit_rate_pct": 45.0,
+      "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.5,
-      "confidence_label": "historical hit rate; not a probability guarantee",
+      "sufficiency": 0.0,
+      "confidence_label": "UNSURE; no directional case set",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 113,
-      "similar_case_N": 10,
-      "similar_case_candidates": 10,
-      "similar_hit_rate_shrunk": 45.0,
-      "similar_wins": 4,
-      "similar_losses": 6,
-      "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.0,
-      "vote_strength": 2,
+      "similar_case_N": 0,
+      "similar_case_candidates": 0,
+      "similar_hit_rate_shrunk": 50.0,
+      "similar_wins": 0,
+      "similar_losses": 0,
+      "win_measure": "hourly_60m",
+      "weighted_directional_score": 1.0,
+      "vote_strength": 1,
       "reliability": [
         {
           "release_type": "ppi",
@@ -55083,88 +54435,7 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [
-        {
-          "event_id": "ppi-2018-02-15",
-          "release_date": "2018-02-15",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-03-14",
-          "release_date": "2018-03-14",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-06-13",
-          "release_date": "2018-06-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-08-09",
-          "release_date": "2018-08-09",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-09-12",
-          "release_date": "2018-09-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-12-11",
-          "release_date": "2018-12-11",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2019-03-13",
-          "release_date": "2019-03-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2020-03-12",
-          "release_date": "2020-03-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-08-12",
-          "release_date": "2021-08-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-12-14",
-          "release_date": "2021-12-14",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        }
-      ],
+      "similar_cases": [],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "cpi-2027-09-14": {
@@ -55354,8 +54625,8 @@
       "similar_wins": 0,
       "similar_losses": 0,
       "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.290969,
-      "vote_strength": 1,
+      "weighted_directional_score": 0.256729,
+      "vote_strength": 0,
       "reliability": [
         {
           "release_type": "fomc",
@@ -55725,24 +54996,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "ppi-2027-10-15": {
-      "direction": "BUY",
-      "confidence_pct": 45.0,
+      "direction": "UNSURE",
+      "confidence_pct": 50.0,
       "conviction_pct": 0.0,
-      "hit_rate_pct": 45.0,
+      "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.5,
-      "confidence_label": "historical hit rate; not a probability guarantee",
+      "sufficiency": 0.0,
+      "confidence_label": "UNSURE; no directional case set",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 113,
-      "similar_case_N": 10,
-      "similar_case_candidates": 10,
-      "similar_hit_rate_shrunk": 45.0,
-      "similar_wins": 4,
-      "similar_losses": 6,
-      "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.0,
-      "vote_strength": 2,
+      "similar_case_N": 0,
+      "similar_case_candidates": 0,
+      "similar_hit_rate_shrunk": 50.0,
+      "similar_wins": 0,
+      "similar_losses": 0,
+      "win_measure": "hourly_60m",
+      "weighted_directional_score": 1.0,
+      "vote_strength": 1,
       "reliability": [
         {
           "release_type": "ppi",
@@ -55823,88 +55094,7 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [
-        {
-          "event_id": "ppi-2018-02-15",
-          "release_date": "2018-02-15",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-03-14",
-          "release_date": "2018-03-14",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-06-13",
-          "release_date": "2018-06-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-08-09",
-          "release_date": "2018-08-09",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-09-12",
-          "release_date": "2018-09-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-12-11",
-          "release_date": "2018-12-11",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2019-03-13",
-          "release_date": "2019-03-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2020-03-12",
-          "release_date": "2020-03-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-08-12",
-          "release_date": "2021-08-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-12-14",
-          "release_date": "2021-12-14",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        }
-      ],
+      "similar_cases": [],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-10-27": {
@@ -55924,8 +55114,8 @@
       "similar_wins": 0,
       "similar_losses": 0,
       "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.290969,
-      "vote_strength": 1,
+      "weighted_directional_score": 0.256729,
+      "vote_strength": 0,
       "reliability": [
         {
           "release_type": "fomc",
@@ -56295,24 +55485,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "ppi-2027-11-12": {
-      "direction": "BUY",
-      "confidence_pct": 45.0,
+      "direction": "UNSURE",
+      "confidence_pct": 50.0,
       "conviction_pct": 0.0,
-      "hit_rate_pct": 45.0,
+      "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.5,
-      "confidence_label": "historical hit rate; not a probability guarantee",
+      "sufficiency": 0.0,
+      "confidence_label": "UNSURE; no directional case set",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 113,
-      "similar_case_N": 10,
-      "similar_case_candidates": 10,
-      "similar_hit_rate_shrunk": 45.0,
-      "similar_wins": 4,
-      "similar_losses": 6,
-      "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.0,
-      "vote_strength": 2,
+      "similar_case_N": 0,
+      "similar_case_candidates": 0,
+      "similar_hit_rate_shrunk": 50.0,
+      "similar_wins": 0,
+      "similar_losses": 0,
+      "win_measure": "hourly_60m",
+      "weighted_directional_score": 1.0,
+      "vote_strength": 1,
       "reliability": [
         {
           "release_type": "ppi",
@@ -56393,88 +55583,7 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [
-        {
-          "event_id": "ppi-2018-02-15",
-          "release_date": "2018-02-15",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-03-14",
-          "release_date": "2018-03-14",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-06-13",
-          "release_date": "2018-06-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-08-09",
-          "release_date": "2018-08-09",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-09-12",
-          "release_date": "2018-09-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-12-11",
-          "release_date": "2018-12-11",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2019-03-13",
-          "release_date": "2019-03-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2020-03-12",
-          "release_date": "2020-03-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-08-12",
-          "release_date": "2021-08-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-12-14",
-          "release_date": "2021-12-14",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        }
-      ],
+      "similar_cases": [],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "fomc-2027-11-17": {
@@ -56494,8 +55603,8 @@
       "similar_wins": 0,
       "similar_losses": 0,
       "win_measure": "hourly_60m",
-      "weighted_directional_score": 1.290969,
-      "vote_strength": 1,
+      "weighted_directional_score": 0.256729,
+      "vote_strength": 0,
       "reliability": [
         {
           "release_type": "fomc",
@@ -56865,24 +55974,24 @@
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     },
     "ppi-2027-12-15": {
-      "direction": "BUY",
-      "confidence_pct": 45.0,
+      "direction": "UNSURE",
+      "confidence_pct": 50.0,
       "conviction_pct": 0.0,
-      "hit_rate_pct": 45.0,
+      "hit_rate_pct": 50.0,
       "edge_pct": 0.0,
-      "sufficiency": 0.5,
-      "confidence_label": "historical hit rate; not a probability guarantee",
+      "sufficiency": 0.0,
+      "confidence_label": "UNSURE; no directional case set",
       "walk_forward": false,
       "walk_forward_eligible": true,
       "prior_case_N": 113,
-      "similar_case_N": 10,
-      "similar_case_candidates": 10,
-      "similar_hit_rate_shrunk": 45.0,
-      "similar_wins": 4,
-      "similar_losses": 6,
-      "win_measure": "daily_close_to_close",
-      "weighted_directional_score": 2.0,
-      "vote_strength": 2,
+      "similar_case_N": 0,
+      "similar_case_candidates": 0,
+      "similar_hit_rate_shrunk": 50.0,
+      "similar_wins": 0,
+      "similar_losses": 0,
+      "win_measure": "hourly_60m",
+      "weighted_directional_score": 1.0,
+      "vote_strength": 1,
       "reliability": [
         {
           "release_type": "ppi",
@@ -56963,91 +56072,10 @@
           "note": "Spearman correlation uses the configured signed indicator delta and the same GC=F reaction measure used for grading. p_value is a deterministic normal approximation."
         }
       ],
-      "similar_cases": [
-        {
-          "event_id": "ppi-2018-02-15",
-          "release_date": "2018-02-15",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-03-14",
-          "release_date": "2018-03-14",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-06-13",
-          "release_date": "2018-06-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-08-09",
-          "release_date": "2018-08-09",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-09-12",
-          "release_date": "2018-09-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2018-12-11",
-          "release_date": "2018-12-11",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2019-03-13",
-          "release_date": "2019-03-13",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2020-03-12",
-          "release_date": "2020-03-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-08-12",
-          "release_date": "2021-08-12",
-          "signal": "BUY",
-          "model_score": 3.0,
-          "grade": "WIN",
-          "measure": "daily_close_to_close"
-        },
-        {
-          "event_id": "ppi-2021-12-14",
-          "release_date": "2021-12-14",
-          "signal": "BUY",
-          "model_score": 2.0,
-          "grade": "LOSS",
-          "measure": "daily_close_to_close"
-        }
-      ],
+      "similar_cases": [],
       "method": "p=(wins+5)/(N+10); edge=max(0,p-0.5)*200; conviction=edge*min(1,N/20). Similar cases are same release type, same BUY/SELL direction, and within the configured model-score range."
     }
   },
-  "bundle_generated_at": "2026-12-30T19:26:41Z",
-  "bundle_run_id": "52823231811-1"
+  "bundle_generated_at": "2026-12-31T19:46:59Z",
+  "bundle_run_id": "53027869535-1"
 }
