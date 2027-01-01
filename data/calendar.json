@@ -1,133 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T19:46:59.122524+00:00",
+  "generated_at": "2027-01-01T19:45:43.291195+00:00",
   "events": [
-    {
-      "id": "fomc-2026-01-28",
-      "release_type": "fomc",
-      "label": "FOMC",
-      "name": "FOMC statement",
-      "date": "2026-01-28",
-      "time_et": "14:00",
-      "times": {
-        "et": "2026-01-28T14:00:00-05:00",
-        "wat": "2026-01-28T20:00:00+01:00"
-      },
-      "source": {
-        "name": "Federal Reserve FOMC calendar",
-        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "kind": "federal_reserve_live"
-      },
-      "raw_label": "January 27-28 2026"
-    },
-    {
-      "id": "fomc-2026-03-18",
-      "release_type": "fomc",
-      "label": "FOMC",
-      "name": "FOMC statement",
-      "date": "2026-03-18",
-      "time_et": "14:00",
-      "times": {
-        "et": "2026-03-18T14:00:00-04:00",
-        "wat": "2026-03-18T19:00:00+01:00"
-      },
-      "source": {
-        "name": "Federal Reserve FOMC calendar",
-        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "kind": "federal_reserve_live"
-      },
-      "raw_label": "March 17-18* 2026"
-    },
-    {
-      "id": "fomc-2026-04-29",
-      "release_type": "fomc",
-      "label": "FOMC",
-      "name": "FOMC statement",
-      "date": "2026-04-29",
-      "time_et": "14:00",
-      "times": {
-        "et": "2026-04-29T14:00:00-04:00",
-        "wat": "2026-04-29T19:00:00+01:00"
-      },
-      "source": {
-        "name": "Federal Reserve FOMC calendar",
-        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "kind": "federal_reserve_live"
-      },
-      "raw_label": "April 28-29 2026"
-    },
-    {
-      "id": "fomc-2026-06-17",
-      "release_type": "fomc",
-      "label": "FOMC",
-      "name": "FOMC statement",
-      "date": "2026-06-17",
-      "time_et": "14:00",
-      "times": {
-        "et": "2026-06-17T14:00:00-04:00",
-        "wat": "2026-06-17T19:00:00+01:00"
-      },
-      "source": {
-        "name": "Federal Reserve FOMC calendar",
-        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "kind": "federal_reserve_live"
-      },
-      "raw_label": "June 16-17* 2026"
-    },
-    {
-      "id": "fomc-2026-07-29",
-      "release_type": "fomc",
-      "label": "FOMC",
-      "name": "FOMC statement",
-      "date": "2026-07-29",
-      "time_et": "14:00",
-      "times": {
-        "et": "2026-07-29T14:00:00-04:00",
-        "wat": "2026-07-29T19:00:00+01:00"
-      },
-      "source": {
-        "name": "Federal Reserve FOMC calendar",
-        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "kind": "federal_reserve_live"
-      },
-      "raw_label": "July 28-29 2026"
-    },
-    {
-      "id": "fomc-2026-09-16",
-      "release_type": "fomc",
-      "label": "FOMC",
-      "name": "FOMC statement",
-      "date": "2026-09-16",
-      "time_et": "14:00",
-      "times": {
-        "et": "2026-09-16T14:00:00-04:00",
-        "wat": "2026-09-16T19:00:00+01:00"
-      },
-      "source": {
-        "name": "Federal Reserve FOMC calendar",
-        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "kind": "federal_reserve_live"
-      },
-      "raw_label": "September 15-16* 2026"
-    },
-    {
-      "id": "fomc-2026-10-28",
-      "release_type": "fomc",
-      "label": "FOMC",
-      "name": "FOMC statement",
-      "date": "2026-10-28",
-      "time_et": "14:00",
-      "times": {
-        "et": "2026-10-28T14:00:00-04:00",
-        "wat": "2026-10-28T19:00:00+01:00"
-      },
-      "source": {
-        "name": "Federal Reserve FOMC calendar",
-        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "kind": "federal_reserve_live"
-      },
-      "raw_label": "October 27-28 2026"
-    },
     {
       "id": "nfp-2026-11-06",
       "release_type": "nfp",
@@ -199,24 +73,6 @@
         "kind": "bls_schedule"
       },
       "raw_label": "November 2026"
-    },
-    {
-      "id": "fomc-2026-12-09",
-      "release_type": "fomc",
-      "label": "FOMC",
-      "name": "FOMC statement",
-      "date": "2026-12-09",
-      "time_et": "14:00",
-      "times": {
-        "et": "2026-12-09T14:00:00-05:00",
-        "wat": "2026-12-09T20:00:00+01:00"
-      },
-      "source": {
-        "name": "Federal Reserve FOMC calendar",
-        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        "kind": "federal_reserve_live"
-      },
-      "raw_label": "December 8-9* 2026"
     },
     {
       "id": "cpi-2026-12-10",
@@ -1052,7 +908,7 @@
       "name": "FRED release dates API",
       "url": "https://api.stlouisfed.org/fred/release/dates",
       "state": "stale",
-      "last_checked": "2026-12-31T19:46:59.122524+00:00",
+      "last_checked": "2027-01-01T19:45:43.291195+00:00",
       "records": 2,
       "detail": "HTTP Error 400: Bad Request. Prior FRED events were kept.",
       "mode": "unavailable"
@@ -1061,7 +917,7 @@
       "name": "BLS official release schedules",
       "url": "https://www.bls.gov/schedule/news_release/",
       "state": "ok",
-      "last_checked": "2026-12-31T19:46:59.122524+00:00",
+      "last_checked": "2027-01-01T19:45:43.291195+00:00",
       "records": 42,
       "detail": "Parsed 42 official BLS NFP, CPI, and PPI schedule records.",
       "mode": "live"
@@ -1070,21 +926,21 @@
       "name": "Federal Reserve FOMC calendar",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "state": "ok",
-      "last_checked": "2026-12-31T19:46:59.122524+00:00",
-      "records": 16,
-      "detail": "Parsed 16 meetings from the official Federal Reserve page.",
+      "last_checked": "2027-01-01T19:45:43.291195+00:00",
+      "records": 8,
+      "detail": "Parsed 8 meetings from the official Federal Reserve page.",
       "mode": "live"
     },
     "calendar_coverage": {
       "name": "12-month calendar coverage check",
       "url": "https://www.bls.gov/schedule/news_release/",
       "state": "ok",
-      "last_checked": "2026-12-31T19:46:59.122524+00:00",
+      "last_checked": "2027-01-01T19:45:43.291195+00:00",
       "records": 44,
       "detail": "Upcoming dates within 12 months by release: {'nfp': 12, 'cpi': 12, 'ppi': 12, 'fomc': 8}.",
       "mode": "automatic_check"
     }
   },
-  "bundle_generated_at": "2026-12-31T19:46:59Z",
-  "bundle_run_id": "53027869535-1"
+  "bundle_generated_at": "2027-01-01T19:45:43Z",
+  "bundle_run_id": "53189978501-1"
 }
