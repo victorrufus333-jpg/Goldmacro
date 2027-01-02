@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T19:45:43.291195+00:00",
+  "generated_at": "2027-01-02T18:17:11.291711+00:00",
   "events": [
     {
       "id": "nfp-2026-11-06",
@@ -908,7 +908,7 @@
       "name": "FRED release dates API",
       "url": "https://api.stlouisfed.org/fred/release/dates",
       "state": "stale",
-      "last_checked": "2027-01-01T19:45:43.291195+00:00",
+      "last_checked": "2027-01-02T18:17:11.291711+00:00",
       "records": 2,
       "detail": "HTTP Error 400: Bad Request. Prior FRED events were kept.",
       "mode": "unavailable"
@@ -917,7 +917,7 @@
       "name": "BLS official release schedules",
       "url": "https://www.bls.gov/schedule/news_release/",
       "state": "ok",
-      "last_checked": "2027-01-01T19:45:43.291195+00:00",
+      "last_checked": "2027-01-02T18:17:11.291711+00:00",
       "records": 42,
       "detail": "Parsed 42 official BLS NFP, CPI, and PPI schedule records.",
       "mode": "live"
@@ -926,7 +926,7 @@
       "name": "Federal Reserve FOMC calendar",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "state": "ok",
-      "last_checked": "2027-01-01T19:45:43.291195+00:00",
+      "last_checked": "2027-01-02T18:17:11.291711+00:00",
       "records": 8,
       "detail": "Parsed 8 meetings from the official Federal Reserve page.",
       "mode": "live"
@@ -935,12 +935,12 @@
       "name": "12-month calendar coverage check",
       "url": "https://www.bls.gov/schedule/news_release/",
       "state": "ok",
-      "last_checked": "2027-01-01T19:45:43.291195+00:00",
+      "last_checked": "2027-01-02T18:17:11.291711+00:00",
       "records": 44,
       "detail": "Upcoming dates within 12 months by release: {'nfp': 12, 'cpi': 12, 'ppi': 12, 'fomc': 8}.",
       "mode": "automatic_check"
     }
   },
-  "bundle_generated_at": "2027-01-01T19:45:43Z",
-  "bundle_run_id": "53189978501-1"
+  "bundle_generated_at": "2027-01-02T18:17:11Z",
+  "bundle_run_id": "53337898624-1"
 }
